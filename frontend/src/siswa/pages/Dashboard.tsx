@@ -20,7 +20,7 @@ export default function Dashboard() {
   const [q, setQ] = useState('')
   const [subject, setSubject] = useState('')
   const [tab, setTab] = useState<'all' | 'open' | 'upcoming' | 'done'>('all')
-  const exams = useStudentQuery(['me', 'exams'], myExams, { staleTime: 15_000 })
+  const exams = useStudentQuery(['me', 'exams'], myExams, { staleTime: 15_000, refetchInterval: 30_000 })
   const data: Bucket = exams.data
     ? { open: exams.data.open ?? [], upcoming: exams.data.upcoming ?? [], done: exams.data.done ?? [] }
     : EMPTY
@@ -144,8 +144,9 @@ export default function Dashboard() {
           <Panel title="Petunjuk Peserta" icon={<IconShield size={15} />}>
             <ol className="space-y-2.5">
               {[
-                'Pilih ujian yang berstatus Dibuka.',
-                'Masukkan token dari pengawas, baca tata tertib, lalu mulai.',
+                'Pilih ujian yang berstatus Dibuka. Ujian Terjadwal belum bisa dikerjakan.',
+                'Masukkan Kode Pengawas dari pengawas di lokasi ujian.',
+                'Periksa identitas peserta dan ringkasan ujian, lalu mulai.',
                 'Jawaban tersimpan otomatis — tetap aman saat koneksi putus.',
                 'Tekan Selesai, periksa ringkasan, lalu kirim.',
               ].map((t, i) => (
@@ -160,7 +161,8 @@ export default function Dashboard() {
             <div className="mt-3 flex items-start gap-2 rounded border border-primary-line bg-primary-soft p-2.5 text-[11.5px] leading-relaxed text-text">
               <IconStudents size={14} className="mt-0.5 shrink-0 text-primary" />
               <span>
-                Tidak punya akun? Pilih <b className="font-semibold">Tamu anonim</b> dengan kode ujian + token dan nama tampilan. Sesi tamu selalu identitas baru, tanpa penautan NIS/kartu atau riwayat akun.
+                <b className="font-semibold">Kode Username</b> dan <b className="font-semibold">Password</b> ada di kartu peserta ujian.
+                <b className="font-semibold"> Kode Pengawas</b> diberikan pengawas di lokasi ujian saat ujian akan dimulai.
               </span>
             </div>
           </Panel>
@@ -234,16 +236,28 @@ function ExamRow({ exam, tone }: { exam: StudentExam; tone: 'open' | 'upcoming' 
               <IconTrophy size={11} /> Nilai <span className="mono font-bold">{score}</span>
             </span>
           )}
-          <button
-            type="button"
-            className={`btn btn-sm ${canStart ? 'btn-primary' : 'btn-ghost'}`}
-            onClick={() =>
-              nav(resuming ? `/s/attempt/${exam.active_attempt_id}` : `/s/exams/${exam.id}/start`)
-            }
-          >
-            {canStart ? <IconPlay size={13} /> : <IconRight size={13} />}
-            {canStart ? (resuming ? 'Lanjutkan' : 'Mulai') : tone === 'done' ? 'Lihat' : 'Detail'}
-          </button>
+          {tone === 'upcoming' ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              disabled
+              title={`Belum waktunya — dibuka ${fmtDateTime(exam.open_at)}`}
+            >
+              <IconClock size={13} />
+              Belum waktunya
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={`btn btn-sm ${canStart ? 'btn-primary' : 'btn-ghost'}`}
+              onClick={() =>
+                nav(resuming ? `/s/attempt/${exam.active_attempt_id}` : `/s/exams/${exam.id}/start`)
+              }
+            >
+              {canStart ? <IconPlay size={13} /> : <IconRight size={13} />}
+              {canStart ? (resuming ? 'Lanjutkan' : 'Mulai') : 'Lihat'}
+            </button>
+          )}
         </div>
       </div>
     </li>

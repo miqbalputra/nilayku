@@ -92,7 +92,7 @@ export default function Exams() {
       const res = unwrap(await api(`/exams/${publishing.id}/publish`, { method: 'POST' }))
       const d = asDict(res)
       const token = String(d.token ?? '')
-      if (token) await copyText(token, 'Token ujian disalin')
+      if (token) await copyText(token, 'Kode Pengawas disalin')
       toast(`Ujian dipublish! Kode ujian: ${String(d.exam_code || '—')}`, 'success')
       trackEvent('funnel.exam_published', { props: { page: '/exams' } })
       setPublishing(null)
@@ -118,7 +118,7 @@ export default function Exams() {
   }
 
   function copyToken(t: string) {
-    void copyText(t, 'Token disalin')
+    void copyText(t, 'Kode Pengawas disalin')
   }
 
   return (
@@ -228,7 +228,7 @@ export default function Exams() {
                   <th scope="col" aria-sort={sort ? (sort === 'asc' ? 'ascending' : 'descending') : undefined}>
                     <SortHeader label="Dibuka" active={!!sort} dir={sort ?? 'asc'} onClick={toggleDateSort} />
                   </th>
-                  <th scope="col">Token</th>
+                  <th scope="col">Kode Pengawas</th>
                   <th scope="col">Status</th>
                   <th scope="col" className="num">Aksi</th>
                 </tr>
@@ -251,7 +251,7 @@ export default function Exams() {
                       <td data-th="Dibuka" className="mono whitespace-nowrap text-xs">
                         {fmtDateTime(r.open_at)}
                       </td>
-                      <td data-th="Token">
+                      <td data-th="Kode Pengawas">
                         <div className="space-y-0.5">
                           {typeof r.token === 'string' && r.token ? (
                             <button

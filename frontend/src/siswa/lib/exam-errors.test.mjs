@@ -18,7 +18,7 @@ test('assignment error directs anonymous guests to a newly enrolled session', ()
 
 test('login-mode and token errors remain clear', () => {
   assert.match(examErrorMessage({ code: 'ACCOUNT_LOGIN_REQUIRED' }), /Akun sekolah/)
-  assert.match(examErrorMessage({ code: 'TOKEN_INVALID' }), /Token ujian/)
+  assert.match(examErrorMessage({ code: 'TOKEN_INVALID' }), /Kode Pengawas/)
 })
 
 test('android app requirement errors are actionable', () => {

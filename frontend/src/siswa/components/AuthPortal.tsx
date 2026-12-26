@@ -1,5 +1,5 @@
-// Kerangka halaman masuk Area Siswa — panel penjelasan akun versus tamu anonim
-// serta formulir terbuka. Tidak ada mock/autofill kartu atau klaim matching akun.
+// Kerangka halaman masuk Area Siswa — alur sederhana: Kode Username + Password
+// dari kartu peserta, lalu Kode Pengawas di lokasi ujian.
 import type { ReactNode } from 'react'
 import { LogoMark, IconClock, IconExam, IconInfo, IconShield, IconStudents } from '@/components/icons'
 import { ThemeToggle } from '@/components/ThemeToggle'
@@ -16,8 +16,8 @@ const FEATURES = [
 
 const PREVIEW = {
   exam: 'Tryout Numerasi #1',
-  code: 'DEMO01',
-  token: 'L4EJXB',
+  username: 'siswa2001',
+  password: '••••••••',
 }
 
 export function AuthPortal({
@@ -58,11 +58,15 @@ export function AuthPortal({
                 <div className="mt-3 grid max-w-[46ch] gap-2 text-[13px] leading-relaxed">
                   <p className="flex items-start gap-2 text-ink-muted">
                     <span className="mono mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded border border-ink-line bg-white/5 text-[10px] font-bold text-ink-fg" aria-hidden>1</span>
-                    <span><span className="font-semibold text-ink-fg">Akun sekolah</span> — username, NIS, atau kode siswa + kata sandi; identitas dan riwayat terverifikasi.</span>
+                    <span><span className="font-semibold text-ink-fg">Kode Username &amp; Password</span> — tertera di kartu peserta ujian.</span>
                   </p>
                   <p className="flex items-start gap-2 text-ink-muted">
                     <span className="mono mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded border border-ink-line bg-white/5 text-[10px] font-bold text-ink-fg" aria-hidden>2</span>
-                    <span><span className="font-semibold text-ink-fg">Tamu anonim</span> — kode ujian + token + nama tampilan; identitas baru tanpa penautan NIS/kartu.</span>
+                    <span><span className="font-semibold text-ink-fg">Kode Pengawas</span> — diberikan di lokasi ujian, lalu identitas Anda tampil sebelum mulai.</span>
+                  </p>
+                  <p className="flex items-start gap-2 text-ink-muted">
+                    <span className="mono mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded border border-ink-line bg-white/5 text-[10px] font-bold text-ink-fg" aria-hidden>3</span>
+                    <span><span className="font-semibold text-ink-fg">Tepat waktu</span> — ujian hanya dapat dikerjakan sesuai jadwal yang ditentukan.</span>
                   </p>
                 </div>
               </div>
@@ -78,13 +82,13 @@ export function AuthPortal({
                       <span className="text-[13px] font-semibold">{PREVIEW.exam}</span>
                     </div>
                     <span className="rounded border border-ink-line px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
-                      pilih jalur masuk
+                      kartu peserta
                     </span>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     {[
-                      ['Kode ujian', PREVIEW.code],
-                      ['Token', PREVIEW.token],
+                      ['Kode Username', PREVIEW.username],
+                      ['Password', PREVIEW.password],
                     ].map(([l, v]) => (
                       <div key={l} className="rounded-lg border border-ink-line bg-ink px-2.5 py-1.5">
                         <div className="text-[9.5px] font-semibold uppercase tracking-wide text-ink-muted">{l}</div>
@@ -94,19 +98,19 @@ export function AuthPortal({
                   </div>
                   <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-ink-muted">
                     <IconShield size={12} />
-                    Kode dan token mengakses ujian — bukan kredensial akun siswa.
+                    Kode Pengawas diberikan pengawas di lokasi ujian saat ujian dimulai.
                   </div>
                 </div>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <div className="rounded-lg border border-ink-line bg-ink-2/60 p-3">
                     <IconStudents size={15} className="text-ink-muted" />
-                    <div className="mt-1.5 text-[12px] font-semibold">Akun sekolah</div>
-                    <div className="mt-1 text-[11px] leading-relaxed text-ink-muted">Identitas terverifikasi dan riwayat tertaut.</div>
+                    <div className="mt-1.5 text-[12px] font-semibold">Identitas terverifikasi</div>
+                    <div className="mt-1 text-[11px] leading-relaxed text-ink-muted">Nama, Kode Username, NIS, dan kelas tampil sebelum mulai.</div>
                   </div>
                   <div className="rounded-lg border border-ink-line bg-ink-2/60 p-3">
                     <IconExam size={15} className="text-ink-muted" />
-                    <div className="mt-1.5 text-[12px] font-semibold">Tamu anonim</div>
-                    <div className="mt-1 text-[11px] leading-relaxed text-ink-muted">Identitas baru, tanpa matching akun.</div>
+                    <div className="mt-1.5 text-[12px] font-semibold">Sesuai jadwal</div>
+                    <div className="mt-1 text-[11px] leading-relaxed text-ink-muted">Tombol mulai hanya aktif pada rentang waktu ujian.</div>
                   </div>
                 </div>
               </div>

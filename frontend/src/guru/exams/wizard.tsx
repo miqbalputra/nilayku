@@ -320,7 +320,7 @@ export default function ExamWizard() {
     ? [
         `Halo! Ujian *${form.name}* sudah dibuka ya,`,
         `Kode ujian: *${done.code}*`,
-        `Token: *${done.token}*`,
+        `Kode Pengawas: *${done.token}*`,
         `Dibuka: ${fmtDateTime(form.open_at)} — ditutup: ${fmtDateTime(form.close_at)} (WIB)`,
         'Mau pakai Nilayku. Semangat mengerjakan!',
       ].join('\n')
@@ -1059,7 +1059,7 @@ export default function ExamWizard() {
               <div className="mono mt-1 break-all text-lg font-bold">{done.code}</div>
             </div>
             <div className="rounded-md border border-border bg-canvas p-3">
-              <div className="section-label">Token</div>
+              <div className="section-label">Kode Pengawas</div>
               <div className="mono mt-1 break-all text-lg font-bold">{done.token}</div>
             </div>
           </div>

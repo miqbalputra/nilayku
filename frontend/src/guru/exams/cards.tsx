@@ -172,7 +172,7 @@ export default function ExamCards() {
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard label="Peserta" value={cards.length} icon={<IconStudents size={15} />} />
         <StatCard label="Kode ujian" value={String(exam.exam_code ?? '—')} />
-        <StatCard label="Token" value={String(exam.token ?? '—')} />
+        <StatCard label="Kode Pengawas" value={String(exam.token ?? '—')} />
         {/* Tanggal panjang ("22 Nov 2026") terpotong pada kartu setengah lebar di
             ponsel: tampilkan tanggal ringkas + tahun di baris keterangan. */}
         <StatCard

@@ -81,7 +81,7 @@ func (m *Module) studentLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := m.a.V.Struct(req); err != nil {
-		httpx.Error(w, httpx.NewErr(400, "VALIDATION", "Username dan password wajib diisi"))
+		httpx.Error(w, httpx.NewErr(400, "VALIDATION", "Kode Username dan Password wajib diisi"))
 		return
 	}
 	ip := httpx.ClientIP(r)
@@ -104,7 +104,7 @@ func (m *Module) studentLogin(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if s == nil {
-		httpx.Error(w, httpx.NewErr(401, "INVALID_CREDENTIALS", "Username atau password salah"))
+		httpx.Error(w, httpx.NewErr(401, "INVALID_CREDENTIALS", "Kode Username atau Password salah"))
 		return
 	}
 
@@ -431,7 +431,7 @@ func lockTenantForStudentIssue(ctx context.Context, exec studentSessionTokenExec
 }
 
 func studentInvalidCredentialsError() *httpx.APIError {
-	return httpx.NewErr(http.StatusUnauthorized, "INVALID_CREDENTIALS", "Username atau password salah")
+	return httpx.NewErr(http.StatusUnauthorized, "INVALID_CREDENTIALS", "Kode Username atau Password salah")
 }
 
 // lockStudentForIssueExpected menegakkan lock order tenant SHARE -> student

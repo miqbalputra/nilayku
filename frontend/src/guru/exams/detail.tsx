@@ -164,8 +164,8 @@ export default function ExamDetail() {
     try {
       const res = unwrap(await api(`/exams/${id}/token/regenerate`, { method: 'POST' }))
       const token = String(asDict(res).token ?? '')
-      await copyText(token, 'Token baru disalin')
-      toast(`Token baru: ${token}`, 'success')
+      await copyText(token, 'Kode Pengawas baru disalin')
+      toast(`Kode Pengawas baru: ${token}`, 'success')
       refresh()
     } catch (err) {
       toast(errMessage(err), 'error')
@@ -416,9 +416,9 @@ export default function ExamDetail() {
 
         {/* kanan: token + aksi pengawas */}
         <div className="space-y-4">
-          <Panel title="Token Ujian" icon={<IconKey size={15} />} bodyClassName="space-y-2.5">
+          <Panel title="Kode Pengawas" icon={<IconKey size={15} />} bodyClassName="space-y-2.5">
             <div className="rounded-md border border-border bg-canvas px-3 py-2.5">
-              <div className="section-label">Token aktif</div>
+              <div className="section-label">Kode Pengawas aktif</div>
               <div className="mono mt-1 break-all text-xl font-bold tracking-[0.12em]">{token || '—'}</div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -426,18 +426,18 @@ export default function ExamDetail() {
                 type="button"
                 className="btn-ghost"
                 disabled={!token}
-                onClick={() => void copyText(token, 'Token disalin')}
+                onClick={() => void copyText(token, 'Kode Pengawas disalin')}
                 title="Salin token"
               >
-                <IconCopy size={13} /> Salin token
+                <IconCopy size={13} /> Salin Kode Pengawas
               </button>
               {isPublished && (
                 <button type="button" className="btn-ghost" disabled={busy} onClick={() => void regenToken()}>
-                  <IconRefresh size={14} /> Generate ulang token
+                  <IconRefresh size={14} /> Generate ulang kode
                 </button>
               )}
             </div>
-            <p className="hint">Peserta memasukkan token ini sebelum menekan Mulai.</p>
+            <p className="hint">Peserta memasukkan Kode Pengawas ini di lokasi ujian, memeriksa identitas, lalu menekan Mulai.</p>
           </Panel>
 
           <Panel title="Aksi Pengawas" icon={<IconShield size={15} />} bodyClassName="space-y-2">

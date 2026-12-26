@@ -131,6 +131,52 @@ export async function examDetail(examId: string): Promise<Record<string, unknown
   return unwrapData<Record<string, unknown> | null>(raw)
 }
 
+export interface SupervisorVerification {
+  student: {
+    id: string
+    name: string
+    nis: string
+    username: string
+    student_code: string
+    gender: string
+    class_id: string
+    class_name: string
+  }
+  exam: {
+    id: string
+    name: string
+    subject_name: string
+    exam_code: string
+    open_at: string
+    close_at: string
+    duration_minutes: number
+    max_attempts: number
+    attempts_used: number
+    active_attempt_id: string | null
+    paused: boolean
+    require_all_answered: boolean
+    free_navigation: boolean
+    question_count: number
+    total_points: number
+  }
+  rules: Record<string, unknown>
+  resume: boolean
+}
+
+/** Verifikasi Kode Pengawas: kembalikan identitas peserta tanpa memulai timer. */
+export async function verifySupervisorCode(examId: string, code: string): Promise<SupervisorVerification> {
+  const raw = await studentRequest<unknown>(`/student/exams/${examId}/verify-supervisor-code`, {
+    method: 'POST',
+    scope: 'student',
+    body: { token: code },
+  })
+  const data = unwrapData<SupervisorVerification>(raw)
+  if (!data || !data.student || !data.exam) {
+    throw new Error('Respons verifikasi Kode Pengawas tidak valid.')
+  }
+  return data
+}
+
 export interface DeviceReadinessResult {
   ready: boolean
   checked_at?: string

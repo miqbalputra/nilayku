@@ -14,7 +14,7 @@ export function examErrorMessage(error: unknown, isGuest = false): string {
   const code = examErrorCode(error)
   switch (code) {
     case 'NOT_OPEN':
-      return 'Ujian belum dibuka atau belum dipublikasikan. Periksa jadwal dengan pengawas lalu muat ulang halaman ini.'
+      return 'Ujian belum dibuka atau belum dipublikasikan. Ujian hanya dapat dikerjakan sesuai jadwal; periksa jadwal dengan pengawas lalu muat ulang halaman ini.'
     case 'EXAM_CLOSED':
       return 'Waktu ujian sudah ditutup. Hubungi pengawas jika Anda memerlukan kebijakan perpanjangan atau pengiriman khusus.'
     case 'NOT_ASSIGNED':
@@ -22,7 +22,7 @@ export function examErrorMessage(error: unknown, isGuest = false): string {
         ? 'Sesi tamu anonim ini tidak terdaftar untuk ujian tersebut. Kembali ke login tamu dan masukkan kode serta token ujian yang benar agar sesi dan pendaftaran baru dibuat untuk ujian ini.'
         : 'Anda tidak terdaftar pada ujian ini. Hubungi pengawas untuk memeriksa penugasan akun atau kelas Anda.'
     case 'TOKEN_INVALID':
-      return 'Token ujian salah atau sudah dinonaktifkan. Periksa token dari pengawas lalu coba lagi.'
+      return 'Kode Pengawas salah atau sudah dinonaktifkan. Periksa Kode Pengawas dari pengawas lalu coba lagi.'
     case 'EXAM_PAUSED':
       return 'Ujian sedang dijeda pengawas. Tunggu instruksi sebelum melanjutkan.'
     case 'ACCOUNT_LOGIN_REQUIRED':

@@ -6,13 +6,14 @@ import { useQuery } from '@tanstack/react-query'
 export function useStudentQuery<T>(
   key: readonly unknown[],
   queryFn: () => Promise<T>,
-  options: { enabled?: boolean; staleTime?: number } = {},
+  options: { enabled?: boolean; staleTime?: number; refetchInterval?: number } = {},
 ) {
   return useQuery<T>({
     queryKey: ['student', ...key],
     queryFn,
     enabled: options.enabled ?? true,
     staleTime: options.staleTime ?? 15_000,
+    refetchInterval: options.refetchInterval,
     refetchOnWindowFocus: false,
   })
 }

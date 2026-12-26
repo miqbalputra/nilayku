@@ -216,8 +216,8 @@ test('H1/M2/M3 binding dan strict cleanup siswa pada Chromium+IndexedDB nyata', 
       await acknowledgment.click()
       await page.waitForURL('**/s/login', { timeout: 10000 })
       await page.goto(`${base}/s/exams/start-id/start`, { waitUntil: 'domcontentloaded' })
-      await page.getByLabel('Masukkan token').waitFor({ timeout: 10000 })
-      assert.equal(await page.getByLabel('Masukkan token').inputValue(), '')
+      await page.getByLabel('Kode Pengawas').waitFor({ timeout: 10000 })
+      assert.equal(await page.getByLabel('Kode Pengawas').inputValue(), '')
       const start = await page.evaluate(() => ({
         path: location.pathname,
         inputs: [...document.querySelectorAll('input')].map(input => input.value),

@@ -217,7 +217,7 @@ func (m *Module) studentStart(w http.ResponseWriter, r *http.Request) {
 			return httpx.NewErr(http.StatusForbidden, "NOT_OPEN", "Ujian tidak sedang terbuka")
 		}
 		if !e.TokenActive || normalizeToken(e.Token) != normalizeToken(req.Token) {
-			return httpx.NewErr(http.StatusForbidden, "TOKEN_INVALID", "Token ujian salah atau sudah dimatikan")
+			return httpx.NewErr(http.StatusForbidden, "TOKEN_INVALID", "Kode Pengawas salah atau sudah dinonaktifkan")
 		}
 		if e.Paused {
 			return httpx.NewErr(http.StatusConflict, "EXAM_PAUSED",
