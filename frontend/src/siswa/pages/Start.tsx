@@ -13,6 +13,7 @@ import {
 import { isMobileBrowser, isNativeAndroidApp, openNativeDeviceCheck, readNativeDeviceStatus } from '../lib/device-bridge'
 import { fmtDateTime, getProfile, lastExamToken } from '../lib/util'
 import { examErrorCode, examErrorMessage } from '../lib/exam-errors'
+import { studentExamRuleItems as ruleItems } from '../lib/examRules'
 import { preloadStudentMedia } from '../lib/student-media'
 import { SiswaLayout, Panel, MetaRow, TextField } from '../components/SiswaLayout'
 import { toast } from '@/components/toast'
@@ -637,41 +638,4 @@ export default function Start() {
       </p>
     </SiswaLayout>
   )
-}
-
-/** Susun butir tata tertib dari konfigurasi anti-cheat + aturan umum. */
-function ruleItems(rules: RulesCfg): { text: string; forbidden: boolean }[] {
-  const items: { text: string; forbidden: boolean }[] = [
-    { text: 'Kerjakan sendiri. Bertanya atau bekerja sama dengan peserta lain tidak diperbolehkan.', forbidden: true },
-  ]
-  if (rules.require_android_app) {
-    items.push({
-      text: 'Di ponsel, ujian wajib dibuka melalui aplikasi Android Nilayku dengan Status Perangkat yang siap.',
-      forbidden: false,
-    })
-  }
-  if (rules.anti_cheat_enabled !== false) {
-    const tol = Number(rules.tolerance_seconds ?? 3)
-    const penalty = Number(rules.penalty_points ?? 5)
-    const maxPenalty = Number(rules.max_penalty ?? 30)
-    const threshold = Number(rules.flag_threshold ?? 3)
-    items.push({
-      text: `Jangan meninggalkan halaman ujian lebih dari ${tol} detik. Pelanggaran dicatat dan dapat mengurangi nilai (${penalty} poin per pelanggaran, maksimal ${maxPenalty} poin).`,
-      forbidden: true,
-    })
-    items.push({
-      text: `Setelah ${threshold} pelanggaran, ujian dilaporkan kepada pengawas${rules.auto_submit ? ' dan dapat diakhiri otomatis' : ''}.`,
-      forbidden: true,
-    })
-  }
-  if (rules.camera_enabled) {
-    items.push({
-      text: 'Kamera mengambil foto berkala sebagai bukti kehadiran. Tidak ada rekaman video atau audio.',
-      forbidden: false,
-    })
-  }
-  items.push({ text: 'Jawaban tersimpan otomatis di perangkat. Jangan menutup peramban atau menghapus data situs.', forbidden: false })
-  items.push({ text: 'Waktu mengikuti server. Ujian berakhir otomatis saat waktu habis.', forbidden: false })
-  items.push({ text: 'Hubungi pengawas bila perangkat bermasalah — jangan memulai ulang sendiri.', forbidden: false })
-  return items
 }

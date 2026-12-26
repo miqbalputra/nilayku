@@ -18,6 +18,7 @@ import {
 import { COPY, studentAnswerLabel, submitOutcomeCopy, userFacingErrorMessage } from '@/lib/messageCatalog'
 import { recoverSubmit } from '../lib/submit-recovery'
 import { reportViolation, getServerAttempt, toEpochMs, normalizeQuestions, type ServerAttemptView } from '../lib/student-api'
+import { studentExamRuleItems } from '../lib/examRules'
 import { fmtClock, getProfile } from '../lib/util'
 import {
   QuestionView, StimulusCard, StudentRichContent, type AnswerValue,
@@ -67,6 +68,7 @@ export default function Attempt() {
   const [now, setNow] = useState(Date.now())
   const [sheet, setSheet] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [rulesOpen, setRulesOpen] = useState(false)
   const [violate, setViolate] = useState<{ n: number; left: number } | null>(null)
   const violationAckRef = useRef<HTMLButtonElement>(null)
   const [locked, setLocked] = useState(false)
@@ -572,7 +574,6 @@ export default function Attempt() {
 
   /* ============================ ANTI-CHEAT (FR-5.8A) ============================ */
   const awayRef = useRef<{ startedAt: number; type: 'tab_hidden' | 'blur' | 'fullscreen_exit' } | null>(null)
-  const lastViolationAt = useRef(0)
   const violationN = useRef(0)
 
   useEffect(() => {
@@ -586,9 +587,8 @@ export default function Attempt() {
       awayRef.current = null
       if (!away || locked) return
       const dur = Date.now() - away.startedAt
-      if (dur < tol) return
-      if (Date.now() - lastViolationAt.current < 1500) return
-      lastViolationAt.current = Date.now()
+      // Setiap pindah tab/keluar layar adalah pelanggaran tanpa toleransi durasi.
+      if (away.type !== 'tab_hidden' && dur < tol) return
       const evId = uuid()
       let res: Awaited<ReturnType<typeof reportViolation>>
       try {
@@ -620,8 +620,17 @@ export default function Attempt() {
         await finish(true)
       }
     }
-    function onVis() { document.hidden ? startAway('tab_hidden') : void backOnline() }
-    function onBlur() { startAway('blur') }
+    function onVis() {
+      if (document.hidden) {
+        // Utamakan tab_hidden: blur yang terpicu lebih dulu tetap dihitung
+        // sebagai perpindahan tab dan tidak terkena toleransi.
+        if (awayRef.current) awayRef.current = { ...awayRef.current, type: 'tab_hidden' }
+        else startAway('tab_hidden')
+      } else {
+        void backOnline()
+      }
+    }
+    function onBlur() { if (!document.hidden) startAway('blur') }
     function onFocus() { void backOnline() }
     function onFs() {
       if ((document as any).fullscreenElement) void backOnline()
@@ -647,7 +656,7 @@ export default function Attempt() {
       const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)
       // Dialog modal mengambil alih keyboard. Tidak ada navigasi/jawaban/flag
       // shortcut yang boleh bocor dari panel, tombol, atau input di belakangnya.
-      if (confirmOpen || violate) return
+      if (confirmOpen || violate || rulesOpen) return
       if (sheet) {
         if (e.key === 'Escape') setSheet(false)
         return
@@ -685,7 +694,7 @@ export default function Attempt() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [sheet, confirmOpen, violate, locked, qs.length, q, id, answers, saveAnswer, toggleFlag])
+  }, [sheet, confirmOpen, violate, rulesOpen, locked, qs.length, q, id, answers, saveAnswer, toggleFlag])
 
   const fsVal = FS_STEPS[Math.min(Math.max(0, fsStep), FS_STEPS.length - 1)]
   useEffect(() => {
@@ -850,6 +859,10 @@ export default function Attempt() {
         </div>
       </div>
 
+      <div className="shrink-0 border-b border-warn-line bg-warn-soft px-3 py-1.5 text-center text-[11px] font-medium leading-snug text-warn" role="note">
+        <b>Aturan Ujian:</b> setiap pindah tab atau keluar dari layar ujian adalah pelanggaran dan ada peringatan; nilai akan dikurangi setiap pelanggaran. Setiap pelanggaran dilaporkan ke pengawas.{' '}
+        <button type="button" className="font-bold underline" onClick={() => setRulesOpen(true)}>Lihat aturan</button>
+      </div>
       {urgent && !expired && (
         <div className="shrink-0 border-b border-warn-line bg-warn-soft px-3 py-1.5 text-center text-xs font-medium text-warn" role="status">
           Sisa waktu kurang dari 5 menit — periksa jawabanmu dan segera akhiri ujian.
@@ -1020,6 +1033,17 @@ export default function Attempt() {
                 </div>
               </div>
 
+              <div className="border-t border-border px-4 py-2.5">
+                <div className="section-label">Aturan Ujian</div>
+                <ul className="mt-1 space-y-1 text-[10.5px] leading-snug text-muted">
+                  <li>Setiap pindah tab/keluar layar adalah pelanggaran dan ada peringatan.</li>
+                  <li>Nilai dikurangi setiap pelanggaran; semua pelanggaran dilaporkan ke pengawas.</li>
+                </ul>
+                <button type="button" className="mt-1 text-[10.5px] font-bold text-primary underline" onClick={() => setRulesOpen(true)}>
+                  Lihat aturan lengkap
+                </button>
+              </div>
+
               <div className="border-t border-border p-3">
                 <button type="button" className="btn btn-dark btn-block" onClick={() => setConfirmOpen(true)} disabled={locked || finishing}>
                   <IconCheck size={16} />
@@ -1165,15 +1189,36 @@ export default function Attempt() {
         </div>
       </Modal>
 
+      {/* aturan ujian selama pengerjaan */}
+      <Modal open={rulesOpen} onClose={() => setRulesOpen(false)} title="Aturan Ujian">
+        <ul className="space-y-2">
+          {studentExamRuleItems(rules).map((r, i) => (
+            <li key={i} className="flex items-start gap-2 text-[13px] leading-relaxed">
+              <span
+                aria-hidden
+                className="mono mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-[10px] font-bold"
+                style={r.forbidden
+                  ? { background: 'var(--c-danger-soft)', color: 'var(--c-danger)' }
+                  : { background: 'var(--c-primary-soft)', color: 'var(--c-primary)' }}
+              >
+                {i + 1}
+              </span>
+              <span className="min-w-0">{r.text}</span>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="btn-primary btn-block mt-4" onClick={() => setRulesOpen(false)}>
+          Mengerti
+        </button>
+      </Modal>
+
       {/* peringatan pelanggaran (AC-8+ FR-5.8) */}
       <AlertDialog
         open={Boolean(violate)}
         onAcknowledge={() => setViolate(null)}
         title={violate ? `Pelanggaran ke-${violate.n}` : 'Peringatan pelanggaran'}
         description={violate
-          ? `Kamu keluar dari halaman ujian lebih dari ${rules.tolerance_seconds ?? 3} detik.${violate.left > 0
-            ? ` Sisa kesempatan sebelum ujian dilaporkan: ${violate.left}.`
-            : ' Kamu sudah dilaporkan ke pengawas.'}`
+          ? 'Setiap pindah tab atau keluar dari layar ujian adalah pelanggaran. Nilai akan dikurangi setiap pelanggaran dan pelanggaran ini dilaporkan kepada pengawas.'
           : ''}
         initialFocusRef={violationAckRef}
         footer={(

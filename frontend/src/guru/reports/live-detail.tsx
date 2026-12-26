@@ -1,6 +1,6 @@
 // Pantauan live per ujian (FR-9.2..9.5) — Ruang Kendali Ujian: perhatian di atas,
 // baris ringkas yang dapat dibuka, filter yang dipertahankan di URL.
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '@/lib/api'
@@ -227,6 +227,36 @@ export default function ReportLiveExam() {
     row.flagged = !['', 'none', '0', 'false', 'undefined', 'null'].includes(String(row.cheating ?? 'none'))
     return row
   })
+
+  // Notifikasi pengawas saat pelanggaran siswa bertambah (via SSE/polling).
+  const prevViolationRef = useRef<Map<string, number> | null>(null)
+  const prevFilterRef = useRef('')
+  useEffect(() => {
+    const filterKey = `${search}|${classId}`
+    if (prevFilterRef.current !== filterKey) {
+      prevFilterRef.current = filterKey
+      prevViolationRef.current = null
+    }
+    if (!live.data || live.isLoading || live.isError) return
+    const rows = asList(asDict(live.data).students)
+    const next = new Map<string, { name: string; n: number }>()
+    for (const row of rows) {
+      const key = `${String(row.student_id ?? '')}:${String(row.attempt_no ?? row.attempt_id ?? '')}`
+      next.set(key, {
+        name: String(row.name ?? row.student_name ?? 'Siswa'),
+        n: Number(row.violations ?? 0),
+      })
+    }
+    const before = prevViolationRef.current
+    prevViolationRef.current = new Map([...next].map(([key, v]) => [key, v.n]))
+    if (!before) return
+    for (const [key, v] of next) {
+      const old = before.get(key)
+      if (old !== undefined && v.n > old) {
+        toast(`Pelanggaran baru dari ${v.name} (total ${v.n}×).`, 'warn')
+      }
+    }
+  }, [live.data, live.isLoading, live.isError, search, classId])
 
   const classOptions = (() => {
     const seen = new Map<string, string>()

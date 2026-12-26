@@ -1,7 +1,9 @@
 // Laporan real-time (FR-9.1): daftar ujian yang sedang berjalan
 // Update real-time via SSE (FR-9.3); bila SSE gagal → polling tetap jalan.
+import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LiveStatusBadge } from '@/components/LiveStatusBadge'
+import { toast } from '@/components/toast'
 import { useLiveReportList } from '@/lib/useLiveReportList'
 import { Donut, EmptyState, ErrorBox, PageHeader, Panel, ProgressBar, SkeletonRows, StatCard } from '../ui'
 import { asDict, asList, fmtDuration } from '../types'
@@ -14,6 +16,30 @@ export default function ReportsLive() {
   const rows = live.isLoading ? [] : live.isError ? [] : asList(live.data)
   const ready = !live.isLoading && !live.isError
   const stat = (n: number) => (ready ? String(n) : '—')
+
+  // Notifikasi pengawas saat ada pelanggaran baru pada ujian berjalan.
+  const prevViolationsRef = useRef<Map<string, number> | null>(null)
+  useEffect(() => {
+    if (!ready) return
+    const next = new Map<string, { name: string; n: number }>()
+    for (const r of rows) {
+      const d = asDict(r)
+      const id = String(d.exam_id ?? '')
+      if (!id) continue
+      next.set(id, { name: String(d.name ?? d.subject_name ?? 'Ujian'), n: Number(d.violations ?? 0) })
+    }
+    const before = prevViolationsRef.current
+    prevViolationsRef.current = new Map([...next].map(([id, v]) => [id, v.n]))
+    if (!before) return
+    for (const [id, v] of next) {
+      const old = before.get(id)
+      if (old !== undefined && v.n > old) {
+        toast(`Pelanggaran baru pada ${v.name} (total ${v.n}×).`, 'warn')
+      }
+    }
+    // rows diturunkan dari live.data
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live.data, ready])
 
   // agregat lintas ujian berjalan (turunan tampilan, bukan query baru)
   const totals = rows.reduce(
@@ -165,8 +191,13 @@ export default function ReportsLive() {
                   </div>
 
                   <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-muted">
-                    <span>
-                      Peserta <span className="mono font-semibold text-text">{participants}</span>
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span>Peserta <span className="mono font-semibold text-text">{participants}</span></span>
+                      {Number(d.violations ?? 0) > 0 && (
+                        <span className="inline-flex items-center gap-1 rounded border border-warn-line bg-warn-soft px-1.5 py-px font-semibold text-warn">
+                          Pelanggaran <span className="mono">{Number(d.violations ?? 0)}×</span>
+                        </span>
+                      )}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-primary">
                       Pantau <IconRight size={12} />

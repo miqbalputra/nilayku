@@ -37,7 +37,10 @@ SELECT e.id::text, e.name, e.subject_name,
     WHERE ea.exam_id = e.id AND ea.target_type='class'), '') AS classes,
   GREATEST(0, CEIL(EXTRACT(EPOCH FROM (e.close_at - now()))))::bigint AS close_in_seconds,
   ` + liveCountColumnsSQL() + `,
-  ` + participantsExpr("e") + `::bigint AS participants
+  ` + participantsExpr("e") + `::bigint AS participants,
+  (SELECT COUNT(1) FROM attempt_violations vv
+    JOIN attempts a ON a.id = vv.attempt_id
+    WHERE a.exam_id = e.id AND vv.cancelled = false)::bigint AS violations
 FROM exams e
 ` + liveAttemptCountsJoinSQL("e") + `
 WHERE e.status='published' AND now() >= e.open_at AND now() <= e.close_at
@@ -70,10 +73,10 @@ func (m *Module) loadLiveListData(ctx context.Context, tenantID string) ([]map[s
 		defer rows.Close()
 		for rows.Next() {
 			var (
-				id, name, subject, classes           string
-				closeIn, working, done, started, par int64
+				id, name, subject, classes                       string
+				closeIn, working, done, started, par, violations int64
 			)
-			if err := rows.Scan(&id, &name, &subject, &classes, &closeIn, &working, &done, &started, &par); err != nil {
+			if err := rows.Scan(&id, &name, &subject, &classes, &closeIn, &working, &done, &started, &par, &violations); err != nil {
 				return err
 			}
 			notStarted := par - started
@@ -83,6 +86,7 @@ func (m *Module) loadLiveListData(ctx context.Context, tenantID string) ([]map[s
 			items = append(items, map[string]any{
 				"exam_id": id, "name": name, "subject_name": subject, "classes": classes,
 				"close_in_seconds": closeIn,
+				"violations":       violations,
 				"counts": map[string]any{
 					"working": working, "not_started": notStarted, "done": done, "participants": par,
 				},
