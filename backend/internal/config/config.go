@@ -80,7 +80,7 @@ type Config struct {
 	Env      string
 
 	DatabaseURL    string // admin/superuser pool (auth, migrasi, superadmin)
-	DatabaseAppURL string // pool tenant (role flowcbt_app, RLS enforced)
+	DatabaseAppURL string // pool tenant (role nilayku_app, RLS enforced)
 	DBPool         DBPoolConfig
 
 	JWTSecret       string
@@ -233,7 +233,7 @@ func Load() *Config {
 		JWTSecret:                  env("JWT_SECRET", "dev-secret-change-me-in-production"),
 		AccessTokenTTL:             accessTTL,
 		RefreshTokenTTL:            refreshTTL,
-		SeedSuperAdminEmail:        env("SEED_SUPERADMIN_EMAIL", "superadmin@flowcbt.id"),
+		SeedSuperAdminEmail:        env("SEED_SUPERADMIN_EMAIL", "superadmin@nilayku.id"),
 		SeedSuperAdminPass:         env("SEED_SUPERADMIN_PASS", "Admin#12345"),
 		PublicBaseURL:              env("PUBLIC_BASE_URL", ""),
 		CORSAllowedOrigins:         strings.Split(env("CORS_ALLOWED_ORIGINS", "*"), ","),
@@ -261,11 +261,11 @@ func Load() *Config {
 const (
 	defaultJWTSecret     = "dev-secret-change-me-in-production"
 	defaultSeedPass      = "Admin#12345"
-	defaultAdminUsername = "flowcbt"
-	defaultAdminPassword = "flowcbt_dev"
-	defaultAppUsername   = "flowcbt_app"
+	defaultAdminUsername = "nilayku"
+	defaultAdminPassword = "nilayku_dev"
+	defaultAppUsername   = "nilayku_app"
 	defaultAppPassword   = "app_user_dev"
-	defaultAdminDNS      = "postgres://flowcbt:flowcbt_dev@127.0.0.1:5433/flowcbt?sslmode=disable"
-	defaultAppDNS        = "postgres://flowcbt_app:app_user_dev@127.0.0.1:5433/flowcbt?sslmode=disable"
-	developmentAppDSN    = "postgres://flowcbt_app@127.0.0.1:5433/flowcbt?sslmode=disable"
+	defaultAdminDNS      = "postgres://nilayku:nilayku_dev@127.0.0.1:5433/nilayku?sslmode=disable"
+	defaultAppDNS        = "postgres://nilayku_app:app_user_dev@127.0.0.1:5433/nilayku?sslmode=disable"
+	developmentAppDSN    = "postgres://nilayku_app@127.0.0.1:5433/nilayku?sslmode=disable"
 )

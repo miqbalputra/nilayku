@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"flowcbt/backend/internal/auth"
+	"nilayku/backend/internal/auth"
 
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -26,7 +26,7 @@ func SignSessionAccessToken(secret string, claims *auth.Claims, ttl time.Duratio
 		ID:        sessionID,
 		ExpiresAt: jwt.NewNumericDate(now.Add(ttl)),
 		IssuedAt:  jwt.NewNumericDate(now),
-		Issuer:    "flowcbt",
+		Issuer:    "nilayku",
 	}
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(secret))
 }

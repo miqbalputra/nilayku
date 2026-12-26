@@ -1,5 +1,5 @@
 {
-  "name": "@flowcbt/teacher",
+  "name": "@nilayku/teacher",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@flowcbt/api-client": "workspace:*",
-    "@flowcbt/shared": "workspace:*",
-    "@flowcbt/ui": "workspace:*",
+    "@nilayku/api-client": "workspace:*",
+    "@nilayku/shared": "workspace:*",
+    "@nilayku/ui": "workspace:*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0"

@@ -154,12 +154,12 @@ test('commit gate membuktikan save+read-back sebelum network pada quota/blocked/
 test('cleanup sesi hanya menghapus draft import staf', () => {
   const storage = memoryStorage()
   storage.setItem(`${STUDENT_IMPORT_STORAGE_PREFIX}tenant%3Auser`, '{"secret":true}')
-  storage.setItem('flowcbt.student.offline.db', 'jangan-hapus')
-  storage.setItem('flowcbt.exam-wizard.v1.user', 'jangan-hapus')
+  storage.setItem('nilayku.student.offline.db', 'jangan-hapus')
+  storage.setItem('nilayku.exam-wizard.v1.user', 'jangan-hapus')
   clearStudentImportDrafts(storage)
   assert.deepEqual(storage.dump(), {
-    'flowcbt.student.offline.db': 'jangan-hapus',
-    'flowcbt.exam-wizard.v1.user': 'jangan-hapus',
+    'nilayku.student.offline.db': 'jangan-hapus',
+    'nilayku.exam-wizard.v1.user': 'jangan-hapus',
   })
 })
 

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/httpx"
 )
 
 func TestStaffIssueTenantStatusAndSuperadminWithoutTenant(t *testing.T) {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api } from '@flowcbt/api-client';
-import { Button, Input, useToast, Icon, AuthLayout } from '@flowcbt/ui';
+import { api } from '@nilayku/api-client';
+import { Button, Input, useToast, Icon, AuthLayout } from '@nilayku/ui';
 
 const LEVELS = [['paud_tk', 'PAUD/TK'], ['sd_mi', 'SD/MI'], ['smp_mts', 'SMP/MTs'], ['sma_smk_ma', 'SMA/SMK/MA'], ['perguruan_tinggi', 'Perguruan Tinggi'], ['kursus_bimbel', 'Kursus/Bimbel'], ['lainnya', 'Lainnya']];
 
@@ -32,7 +32,7 @@ export default function RegisterPage() {
         'Import siswa dari Excel dan bagi kelas dengan cepat.',
         'Bank soal dan ujian siap dipakai hari itu juga.',
       ]}
-      asideFoot="FlowCBT · Pendaftaran sekolah"
+      asideFoot="Nilayku · Pendaftaran sekolah"
       footer={<><Link to="/login">Sudah punya akun? Masuk</Link></>}
     >
         <form onSubmit={submit} style={{ display: 'grid', gap: 14 }}>

@@ -11,14 +11,14 @@ import (
 	"net/http"
 	"strings"
 
-	"flowcbt/backend/internal/examaccess"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/examaccess"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )
 
 const (
-	guestIdempotencyDomain = "flowcbt/guest-idempotency/v1"
+	guestIdempotencyDomain = "nilayku/guest-idempotency/v1"
 	nilUUID                = "00000000-0000-0000-0000-000000000000"
 )
 

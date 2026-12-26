@@ -49,9 +49,9 @@ func TestT8ExplicitSingleEndpointPinsAmbientHostAndPort(t *testing.T) {
 		{name: "empty host cannot inherit PGHOST", authority: ":5432", query: "sslmode=disable", want: "host"},
 		{name: "empty port cannot inherit PGPORT", authority: "127.0.0.1:", query: "sslmode=disable", want: "port"},
 		{name: "missing port", authority: "127.0.0.1", query: "sslmode=disable", want: "port"},
-		{name: "Unix socket without port", authority: "%2Ftmp%2Fflowcbt.sock", query: "sslmode=disable", want: "port"},
+		{name: "Unix socket without port", authority: "%2Ftmp%2Fnilayku.sock", query: "sslmode=disable", want: "port"},
 		{name: "empty multi-host element", authority: "127.0.0.1:5432,:5433", query: "sslmode=disable", want: "host"},
-		{name: "remote and Unix fallback", authority: "10.0.0.1:5432,%2Ftmp%2Fflowcbt.sock:5432", query: "sslmode=disable", want: "host"},
+		{name: "remote and Unix fallback", authority: "10.0.0.1:5432,%2Ftmp%2Fnilayku.sock:5432", query: "sslmode=disable", want: "host"},
 		{name: "encoded comma becomes fallback", authority: "127.0.0.1%2C10.0.0.1:5432", query: "sslmode=disable", want: "host"},
 		{name: "service port", authority: "127.0.0.1:postgresql", query: "sslmode=disable", want: "port"},
 		{name: "encoded port", authority: "127.0.0.1:%35%34%33%32", query: "sslmode=disable", want: "port"},
@@ -69,7 +69,7 @@ func TestT8ExplicitSingleEndpointPinsAmbientHostAndPort(t *testing.T) {
 		})
 	}
 
-	for _, authority := range []string{"127.0.0.1:5432", "[::1]:5432", "%2Ftmp%2Fflowcbt.sock:5432"} {
+	for _, authority := range []string{"127.0.0.1:5432", "[::1]:5432", "%2Ftmp%2Fnilayku.sock:5432"} {
 		t.Run("valid_"+authority, func(t *testing.T) {
 			effective, err := ParseEffectivePostgresConfig(effectiveTestDSN(authority, "sslmode=disable"))
 			if err != nil {
@@ -85,7 +85,7 @@ func TestT8ExplicitSingleEndpointPinsAmbientHostAndPort(t *testing.T) {
 
 func TestT8LocalSSLModeDefaultNeverInheritsAmbientOrFallback(t *testing.T) {
 	unsetT8Environment(t, "PGSSLMODE")
-	for _, authority := range []string{"127.0.0.1:5432", "[::1]:5432", "%2Ftmp%2Fflowcbt.sock:5432"} {
+	for _, authority := range []string{"127.0.0.1:5432", "[::1]:5432", "%2Ftmp%2Fnilayku.sock:5432"} {
 		for _, trailingQuestion := range []bool{false, true} {
 			raw := effectiveTestDSN(authority, "")
 			if !trailingQuestion {
@@ -124,7 +124,7 @@ func TestT8LoopbackAndMixedEndpointPolicyMatrix(t *testing.T) {
 				t.Errorf("remote/DNS %s verify-full valid pada %s ditolak: %v", host, environment, err)
 			}
 		}
-		socket := "postgres://flowcbt_app:app-secret-123!@%2Ftmp%2Fflowcbt.sock:5432/flowcbt?sslmode=disable"
+		socket := "postgres://nilayku_app:app-secret-123!@%2Ftmp%2Fnilayku.sock:5432/nilayku?sslmode=disable"
 		if err := validateProductionDSN(socket, environment); err != nil {
 			t.Errorf("Unix socket eksplisit pada %s ditolak: %v", environment, err)
 		}
@@ -182,7 +182,7 @@ func TestT8PlusDecoderCharacterizationAndEffectiveRootCA(t *testing.T) {
 		t.Fatalf("characterization QueryUnescape berubah: %q, %v; want %q", unescaped, err, spacePath)
 	}
 	if _, err := ParseEffectivePostgresConfig(effectiveTestDSN("db.example:5432", ambiguousQuery)); err == nil || !strings.Contains(err.Error(), "+") {
-		t.Fatalf("raw plus ambigu diterima FlowCBT: %v", err)
+		t.Fatalf("raw plus ambigu diterima Nilayku: %v", err)
 	}
 
 	for _, tc := range []struct {
@@ -201,7 +201,7 @@ func TestT8PlusDecoderCharacterizationAndEffectiveRootCA(t *testing.T) {
 			}
 			actual := effective.ConnConfig.TLSConfig.RootCAs
 			if actual == nil || !actual.Equal(tc.pool) {
-				t.Fatal("RootCAs efektif pgx bukan file CA yang diverifikasi FlowCBT")
+				t.Fatal("RootCAs efektif pgx bukan file CA yang diverifikasi Nilayku")
 			}
 			if err := validateRemotePostgresTLS(effective); err != nil {
 				t.Fatalf("TLS efektif valid ditolak: %v", err)

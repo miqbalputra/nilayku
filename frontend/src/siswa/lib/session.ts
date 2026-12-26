@@ -26,13 +26,13 @@ import {
   completeGuestIdempotency, cleanupGuestIdempotency, guestExamScopeFromStudent,
 } from './guest-idempotency'
 
-const GENERATION_KEY = 'flowcbt.student.generation'
-const AUTH_NONCE_KEY = 'flowcbt.student.auth_nonce'
-const LOCK_NAME = 'flowcbt-student-session'
+const GENERATION_KEY = 'nilayku.student.generation'
+const AUTH_NONCE_KEY = 'nilayku.student.auth_nonce'
+const LOCK_NAME = 'nilayku-student-session'
 const SESSION_STORAGE_KEYS = new Set([
   GENERATION_KEY,
-  'flowcbt.student.account', 'flowcbt.student.access', 'flowcbt.student.refresh',
-  'flowcbt.access', 'flowcbt.refresh', 'flowcbt.auth.scope', AUTH_NONCE_KEY,
+  'nilayku.student.account', 'nilayku.student.access', 'nilayku.student.refresh',
+  'nilayku.access', 'nilayku.refresh', 'nilayku.auth.scope', AUTH_NONCE_KEY,
 ])
 
 export interface StudentAuthAttempt {

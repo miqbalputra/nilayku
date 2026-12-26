@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Button, Card, Input, useToast, PageHeader, EmptyState, Icon } from '@flowcbt/ui';
+import { api, useApiQuery, QueryError } from '@nilayku/api-client';
+import { Button, Card, Input, useToast, PageHeader, EmptyState, Icon } from '@nilayku/ui';
 
 // Wizard buat ujian (FR-11): Info → Soal → Peserta → Jadwal → Publish.
 export default function ExamWizardPage() {

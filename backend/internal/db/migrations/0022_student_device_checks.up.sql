@@ -1,4 +1,4 @@
--- APK Android FlowCBT: laporan kesiapan perangkat peserta (tanpa PII/koordinat).
+-- APK Android Nilayku: laporan kesiapan perangkat peserta (tanpa PII/koordinat).
 CREATE TABLE IF NOT EXISTS student_device_checks (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,

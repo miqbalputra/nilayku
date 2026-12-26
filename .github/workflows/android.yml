@@ -44,22 +44,22 @@ jobs:
             echo "Release signing secrets belum diset; hanya debug APK yang dibangun."
             exit 0
           fi
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/flowcbt-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/nilayku-release.jks"
           cd android
           ./gradlew --no-daemon assembleRelease \
-            -PflowcbtReleaseStoreFile="$RUNNER_TEMP/flowcbt-release.jks" \
-            -PflowcbtReleaseStorePassword="$ANDROID_STORE_PASSWORD" \
-            -PflowcbtReleaseKeyAlias="$ANDROID_KEY_ALIAS" \
-            -PflowcbtReleaseKeyPassword="$ANDROID_KEY_PASSWORD"
+            -PnilaykuReleaseStoreFile="$RUNNER_TEMP/nilayku-release.jks" \
+            -PnilaykuReleaseStorePassword="$ANDROID_STORE_PASSWORD" \
+            -PnilaykuReleaseKeyAlias="$ANDROID_KEY_ALIAS" \
+            -PnilaykuReleaseKeyPassword="$ANDROID_KEY_PASSWORD"
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: flowcbt-android-debug
+          name: nilayku-android-debug
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: flowcbt-android-release
+          name: nilayku-android-release
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: ignore

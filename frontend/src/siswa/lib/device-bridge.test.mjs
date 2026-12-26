@@ -35,8 +35,8 @@ test('bridge native membaca status boolean tanpa data lokasi/aplikasi', () => {
   }
   let opened = false
   withWindow({
-    navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 14) FlowCBTAndroid/1.0.0' },
-    FlowCBTNative: {
+    navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 14) NilaykuAndroid/1.0.0' },
+    NilaykuNative: {
       getDeviceStatus: () => JSON.stringify(status),
       openDeviceCheck: () => { opened = true },
     },
@@ -61,7 +61,7 @@ test('browser mobile bukan aplikasi native dan tidak punya status perangkat', ()
 test('desktop bukan mobile dan status JSON rusak diabaikan', () => {
   withWindow({
     navigator: { userAgent: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/120 Safari/537.36' },
-    FlowCBTNative: { getDeviceStatus: () => '{rusak' },
+    NilaykuNative: { getDeviceStatus: () => '{rusak' },
   }, () => {
     assert.equal(isNativeAndroidApp(), true)
     assert.equal(isMobileBrowser(), false)

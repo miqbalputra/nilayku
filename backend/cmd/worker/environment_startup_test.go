@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
 )
 
 func unsetWorkerAppEnvironment(t *testing.T) {

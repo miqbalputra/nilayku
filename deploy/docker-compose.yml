@@ -4,7 +4,7 @@ services:
   postgres:
     image: postgres:16-alpine
     # watchdog.sh dan default BACKUP_CONTAINER sama-sama mengharapkan nama ini.
-    container_name: flowcbt-pg
+    container_name: nilayku-pg
     # POSTGRES_USER pada image resmi adalah bootstrap superuser untuk development.
     # Jangan tiru untuk production: provision admin/app eksplisit sesuai kontrak
     # bootstrap dan isi DATABASE_APP_URL dengan secret acak non-default; nilai
@@ -12,9 +12,9 @@ services:
     environment:
       # Selaraskan identity dengan default BACKUP_DB_USER/BACKUP_DB_NAME pada
       # backup-db.sh/restore-db.sh; override harus dilakukan secara konsisten.
-      POSTGRES_USER: ${BACKUP_DB_USER:-flowcbt}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flowcbt_dev}
-      POSTGRES_DB: ${BACKUP_DB_NAME:-flowcbt}
+      POSTGRES_USER: ${BACKUP_DB_USER:-nilayku}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nilayku_dev}
+      POSTGRES_DB: ${BACKUP_DB_NAME:-nilayku}
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:

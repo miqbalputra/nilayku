@@ -14,9 +14,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/xuri/excelize/v2"
@@ -692,7 +692,7 @@ func readImportFileWithLimits(w http.ResponseWriter, r *http.Request, maxBytes, 
 		return nil, httpx.NewErr(400, "VALIDATION", "Berkas 'file' wajib diunggah")
 	}
 	defer file.Close()
-	tmp, err := httpx.SpoolUpload(file, maxBytes, "flowcbt-students-*")
+	tmp, err := httpx.SpoolUpload(file, maxBytes, "nilayku-students-*")
 	if err != nil {
 		return nil, err
 	}
@@ -734,7 +734,7 @@ func parseXLSXRows(data []byte, rowLimits ...int) ([][]string, error) {
 	if maxRows <= 0 || maxRows > importMaxRows {
 		maxRows = importMaxRows
 	}
-	tmp, err := httpx.SpoolUpload(bytes.NewReader(data), maxStudentImportBytes, "flowcbt-students-*.xlsx")
+	tmp, err := httpx.SpoolUpload(bytes.NewReader(data), maxStudentImportBytes, "nilayku-students-*.xlsx")
 	if err != nil {
 		return nil, err
 	}

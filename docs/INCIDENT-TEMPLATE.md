@@ -1,4 +1,4 @@
-# Template Insiden FlowCBT
+# Template Insiden Nilayku
 
 Salin ke `docs/incidents/YYYY-MM-DD-<slug>.md` (buat folder bila belum ada).
 

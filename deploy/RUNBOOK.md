@@ -1,4 +1,4 @@
-# Runbook operasional FlowCBT
+# Runbook operasional Nilayku
 
 Dokumen ini adalah template untuk staging/produksi. Jalankan hanya setelah meninjau
 Topologi, backup, secret, dan rollback organisasi Anda. Tidak ada perintah di dokumen
@@ -7,7 +7,7 @@ ini yang dijalankan otomatis oleh remediasi lokal.
 ## 1. Boundary keamanan
 
 - `DATABASE_URL`: role admin untuk auth/registrasi/superadmin/billing/bootstrap/migrasi.
-- `DATABASE_APP_URL`: role `flowcbt_app` non-superuser, NOBYPASSRLS, non-owner, tanpa
+- `DATABASE_APP_URL`: role `nilayku_app` non-superuser, NOBYPASSRLS, non-owner, tanpa
   privileged membership. Semua query data tenant melewati pool App/`WithTenant`.
 - `BACKUP_DB_USER`: role **full-read khusus backup** yang terpisah. Role ini memerlukan
   BYPASSRLS agar `pg_dump` membaca seluruh tenant, tetapi harus non-superuser, tanpa
@@ -18,7 +18,7 @@ ini yang dijalankan otomatis oleh remediasi lokal.
 - Tidak ada akun layanan yang perlu masuk grup `docker`, sudo umum, atau akses Docker socket.
 
 Simpan env dan password file dengan owner/group yang sengaja dan mode `0600` atau
-`0640 root:flowcbt`; jangan membuatnya world-readable. Offsite backup wajib berada pada
+`0640 root:nilayku`; jangan membuatnya world-readable. Offsite backup wajib berada pada
 storage terenkripsi dan access-controlled karena dump memuat seluruh data tenant.
 
 ## 2. Bootstrap dan migrasi aplikasi
@@ -28,7 +28,7 @@ storage terenkripsi dan access-controlled karena dump memuat seluruh data tenant
 1. Provision PostgreSQL 16 dengan SSL. Buat role admin dan database; jangan membuat role
    aplikasi dengan password publik.
 2. Isi `DATABASE_URL` dan `DATABASE_APP_URL`. Keduanya harus menunjuk host, port, dan
-   database yang sama tetapi memakai role berbeda. App user harus `flowcbt_app` dan
+   database yang sama tetapi memakai role berbeda. App user harus `nilayku_app` dan
    password acak minimal 14 byte; production membutuhkan secret yang lebih kuat.
 3. Jalankan FailFast dan migrasi melalui entrypoint, misalnya:
 
@@ -56,7 +56,7 @@ storage terenkripsi dan access-controlled karena dump memuat seluruh data tenant
    ```sql
    SELECT pg_terminate_backend(pid)
    FROM pg_stat_activity
-   WHERE usename = 'flowcbt_app' AND pid <> pg_backend_pid();
+   WHERE usename = 'nilayku_app' AND pid <> pg_backend_pid();
    ```
 
    NOLOGIN/rotasi password tidak memutus koneksi yang sudah ada.
@@ -88,34 +88,34 @@ storage terenkripsi dan access-controlled karena dump memuat seluruh data tenant
 
 ## 3. Instalasi systemd dan quiesce
 
-1. Buat akun `flowcbt` tanpa grup Docker. Direktori `/opt/flowcbt/bin`, script, binary,
-   dan unit harus root-owned serta tidak writable oleh `flowcbt`; jika tidak, akun tersebut
+1. Buat akun `nilayku` tanpa grup Docker. Direktori `/opt/nilayku/bin`, script, binary,
+   dan unit harus root-owned serta tidak writable oleh `nilayku`; jika tidak, akun tersebut
    dapat mengubah kode yang dijalankan helper root.
 2. Instal script root:root `0755`, unit root:root `0644`, dan rule polkit root:root `0644`:
 
    ```bash
    sudo install -m 0755 -o root -g root deploy/backup-db.sh deploy/restore-db.sh \
-     deploy/watchdog.sh /opt/flowcbt/bin/
+     deploy/watchdog.sh /opt/nilayku/bin/
    sudo install -m 0644 -o root -g root deploy/systemd/*.service deploy/systemd/*.timer \
      /etc/systemd/system/
-   sudo install -m 0644 -o root -g root deploy/polkit/flowcbt-backup.rules \
-     /etc/polkit-1/rules.d/50-flowcbt-backup.rules
+   sudo install -m 0644 -o root -g root deploy/polkit/nilayku-backup.rules \
+     /etc/polkit-1/rules.d/50-nilayku-backup.rules
    ```
 
-3. Rule hanya mengizinkan user `flowcbt` melakukan `start` pada
-   `flowcbt-backup-quiesce-stop.service` dan `flowcbt-backup-quiesce-start.service`.
+3. Rule hanya mengizinkan user `nilayku` melakukan `start` pada
+   `nilayku-backup-quiesce-stop.service` dan `nilayku-backup-quiesce-start.service`.
    Helper root hanya menerima `--quiesce-stop`/`--quiesce-start` dan hanya mengelola
-   `flowcbt-api.service` serta `flowcbt-worker.service`.
-4. Siapkan `/opt/flowcbt/data` yang writable oleh `flowcbt`, env mode terbatas, role
+   `nilayku-api.service` serta `nilayku-worker.service`.
+4. Siapkan `/opt/nilayku/data` yang writable oleh `nilayku`, env mode terbatas, role
    backup/restore/monitoring, dan CA SSL. Jalankan:
 
    ```bash
-   systemd-analyze verify /etc/systemd/system/flowcbt-*.service \
-     /etc/systemd/system/flowcbt-*.timer
+   systemd-analyze verify /etc/systemd/system/nilayku-*.service \
+     /etc/systemd/system/nilayku-*.timer
    sudo systemctl restart polkit
    sudo systemctl daemon-reload
-   sudo systemctl enable --now flowcbt-api.service flowcbt-webserve.service \
-     flowcbt-worker.service flowcbt-backup.timer flowcbt-watchdog.timer
+   sudo systemctl enable --now nilayku-api.service nilayku-webserve.service \
+     nilayku-worker.service nilayku-backup.timer nilayku-watchdog.timer
    ```
 
 5. Uji bahwa service yang sebelumnya inactive tetap inactive setelah quiesce, resume
@@ -140,16 +140,16 @@ referensi DB dan file media berasal dari titik konsisten yang sama.
 Backup manual:
 
 ```bash
-sudo systemctl start flowcbt-backup.service
-journalctl -u flowcbt-backup.service
+sudo systemctl start nilayku-backup.service
+journalctl -u nilayku-backup.service
 ```
 
 Untuk uji DB-only tanpa writer media, baca usage script dan gunakan
 `BACKUP_INCLUDE_MEDIA=false BACKUP_QUIESCE=disabled` hanya pada lingkungan disposable.
 Jangan memakai mode disabled untuk backup DB+media.
 
-Offsite command dipanggil tanpa eval dengan `FLOWCBT_BACKUP_PHASE=artifacts|complete|cleanup`,
-`FLOWCBT_BACKUP_BASE`, dan `FLOWCBT_BACKUP_MARKER_NAME`. Command harus atomic dan
+Offsite command dipanggil tanpa eval dengan `NILAYKU_BACKUP_PHASE=artifacts|complete|cleanup`,
+`NILAYKU_BACKUP_BASE`, dan `NILAYKU_BACKUP_MARKER_NAME`. Command harus atomic dan
 membersihkan marker remote pada cleanup. Dir/rclone memakai temp+rename/delete.
 
 ## 5. Restore stage (tanpa mengubah produksi)
@@ -159,10 +159,10 @@ membersihkan marker remote pada cleanup. Dir/rclone memakai temp+rename/delete.
 2. Jalankan:
 
    ```bash
-   sudo -u flowcbt /opt/flowcbt/bin/restore-db.sh \
-     /opt/flowcbt/data/backups/<base>.manifest.json \
-     --target-db flowcbt_stage_yyyymmdd \
-     --media-target-dir /opt/flowcbt/data/restore-stage/yyyymmdd \
+   sudo -u nilayku /opt/nilayku/bin/restore-db.sh \
+     /opt/nilayku/data/backups/<base>.manifest.json \
+     --target-db nilayku_stage_yyyymmdd \
+     --media-target-dir /opt/nilayku/data/restore-stage/yyyymmdd \
      --yes
    ```
 

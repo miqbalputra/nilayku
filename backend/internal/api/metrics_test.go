@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/config"
 )
 
 func TestMetricsEndpointRequiresConfiguredToken(t *testing.T) {
@@ -61,12 +61,12 @@ func TestMetricsEndpointRequiresConfiguredToken(t *testing.T) {
 		body, _ := io.ReadAll(rr.Body)
 		text := string(body)
 		for _, want := range []string{
-			"# TYPE flowcbt_http_requests_total counter",
-			`flowcbt_http_requests_total{method="GET",route="/healthz",status="200"} 1`,
-			`flowcbt_http_requests_total{method="GET",route="unmatched",status="404"} 1`,
-			"flowcbt_http_request_duration_seconds_bucket",
-			"flowcbt_http_request_duration_seconds_count",
-			"flowcbt_http_requests_in_flight",
+			"# TYPE nilayku_http_requests_total counter",
+			`nilayku_http_requests_total{method="GET",route="/healthz",status="200"} 1`,
+			`nilayku_http_requests_total{method="GET",route="unmatched",status="404"} 1`,
+			"nilayku_http_request_duration_seconds_bucket",
+			"nilayku_http_request_duration_seconds_count",
+			"nilayku_http_requests_in_flight",
 		} {
 			if !strings.Contains(text, want) {
 				t.Fatalf("keluaran metrik tidak memuat %q:\n%s", want, text)

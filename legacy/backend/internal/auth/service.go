@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/audit"
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/platform"
+	"nilayku/backend/internal/audit"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/platform"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -120,7 +120,7 @@ func (s *Service) Register(ctx context.Context, in RegisterInput, ip, ua string)
 	}
 	link := fmt.Sprintf("%s/verify-email?token=%s", s.Cfg.AppURL, ott)
 	_ = s.Mailer.Send(ctx, platform.Mail{
-		To: email, Subject: "Verifikasi email FlowCBT",
+		To: email, Subject: "Verifikasi email Nilayku",
 		Body: fmt.Sprintf("Halo %s,\n\nVerifikasi email Anda: %s\n\nJika bukan Anda, abaikan email ini.", in.Name, link),
 	})
 	s.Audit.Log(ctx, s.DB.System, tenantID, "user", userID, "auth.register", "tenant", tenantID, map[string]any{"email": email}, ip)
@@ -287,7 +287,7 @@ func (s *Service) ForgotPassword(ctx context.Context, email string) error {
 			return err
 		}
 		link := fmt.Sprintf("%s/reset-password?token=%s", s.Cfg.AppURL, ott)
-		_ = s.Mailer.Send(ctx, platform.Mail{To: email, Subject: "Reset password FlowCBT", Body: "Reset password: " + link})
+		_ = s.Mailer.Send(ctx, platform.Mail{To: email, Subject: "Reset password Nilayku", Body: "Reset password: " + link})
 		return nil
 	})
 }
@@ -559,7 +559,7 @@ func (s *Service) InviteTeacher(ctx context.Context, tenantID, actorID, email, r
 			return err
 		}
 		link := fmt.Sprintf("%s/accept-invite?token=%s", s.Cfg.AppURL, ott)
-		_ = s.Mailer.Send(ctx, platform.Mail{To: email, Subject: "Undangan guru FlowCBT", Body: "Anda diundang sebagai " + role + ": " + link})
+		_ = s.Mailer.Send(ctx, platform.Mail{To: email, Subject: "Undangan guru Nilayku", Body: "Anda diundang sebagai " + role + ": " + link})
 		s.Audit.Log(ctx, tx, tenantID, "user", actorID, "teacher.invite", "user", nil, map[string]any{"email": email, "role": role}, "")
 		return nil
 	})

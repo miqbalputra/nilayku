@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/httpmw"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/httpmw"
 
 	"github.com/go-chi/chi/v5"
 )
@@ -40,14 +40,14 @@ func TestStaffLogoutRouteAllowsExpiredAccessButRequiresCSRF(t *testing.T) {
 		req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)
 		req.Header.Set("Authorization", "Bearer "+expired)
 		req.Header.Set(httpmw.LogoutCSRFHeader, httpmw.LogoutCSRFValue)
-		req.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: "cookie-must-survive"})
+		req.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: "cookie-must-survive"})
 		rr := httptest.NewRecorder()
 		router.ServeHTTP(rr, req)
 		if rr.Code != http.StatusServiceUnavailable || !strings.Contains(rr.Body.String(), "DATABASE_UNAVAILABLE") {
 			t.Fatalf("expired access harus mencapai handler credential, bukan 401 RequireAuth: %d %s", rr.Code, rr.Body.String())
 		}
 		for _, cookie := range rr.Result().Cookies() {
-			if cookie.Name == "flowcbt_rt" && cookie.MaxAge < 0 {
+			if cookie.Name == "nilayku_rt" && cookie.MaxAge < 0 {
 				t.Fatalf("cookie dibuang sebelum retry aman: %#v", rr.Result().Cookies())
 			}
 		}
@@ -56,7 +56,7 @@ func TestStaffLogoutRouteAllowsExpiredAccessButRequiresCSRF(t *testing.T) {
 	t.Run("missing credential tetap explicit dan cookie kosong dibersihkan", func(t *testing.T) {
 		req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)
 		req.Header.Set(httpmw.LogoutCSRFHeader, httpmw.LogoutCSRFValue)
-		req.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: ""})
+		req.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: ""})
 		rr := httptest.NewRecorder()
 		router.ServeHTTP(rr, req)
 		if rr.Code != http.StatusBadRequest || !strings.Contains(rr.Body.String(), "LOGOUT_CREDENTIAL_REQUIRED") {
@@ -64,7 +64,7 @@ func TestStaffLogoutRouteAllowsExpiredAccessButRequiresCSRF(t *testing.T) {
 		}
 		found := false
 		for _, cookie := range rr.Result().Cookies() {
-			if cookie.Name == "flowcbt_rt" && cookie.MaxAge < 0 && !cookie.Expires.IsZero() {
+			if cookie.Name == "nilayku_rt" && cookie.MaxAge < 0 && !cookie.Expires.IsZero() {
 				found = true
 			}
 		}

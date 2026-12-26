@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Card, Badge, Button, SkeletonCards, Icon, PageHeader, StatCard, EmptyState } from '@flowcbt/ui';
-import { fmtDateTime } from '@flowcbt/shared';
+import { useApiQuery, QueryError } from '@nilayku/api-client';
+import { Card, Badge, Button, SkeletonCards, Icon, PageHeader, StatCard, EmptyState } from '@nilayku/ui';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Dashboard guru/admin (FR-2.1/2.2).
 export default function DashboardPage() {

@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  title: FlowCBT API
+  title: Nilayku API
   version: 1.0.0
   description: |
-    Spesifikasi **parsial** FlowCBT — mencakup endpoint inti yang dipakai
+    Spesifikasi **parsial** Nilayku — mencakup endpoint inti yang dipakai
     klien web guru & siswa. Diperluas bertahap: modul billing, master-data
     (students/teachers/classes), question-sets, dan admin belum tercakup
     penuh di sini. Sumber kebenaran tetap kode (internal/*/module.go).
@@ -11,7 +11,7 @@ info:
     Konvensi respons error: `{ "error": { "code", "message" } }`. Respons
     sukses flat per-endpoint (auth/login: `access_token`, `refresh_in_cookie`,
     `user`; list: array). Autentikasi: Bearer JWT access (15 mnt);
-    staf mendapat refresh token lewat cookie httpOnly `flowcbt_rt`
+    staf mendapat refresh token lewat cookie httpOnly `nilayku_rt`
     (Path=/api/v1/auth). Rate-limit per-attempt/per-tenant berlaku pada
     endpoint sinkronisasi, submit, pelanggaran, snapshot, dan tiket SSE —
     respons 429 RATE_LIMITED.
@@ -54,7 +54,7 @@ paths:
             example: { email: guru@demo.cbt, password: Guru#12345 }
       responses:
         "200":
-          description: Token akses (body) + Set-Cookie flowcbt_rt (httpOnly)
+          description: Token akses (body) + Set-Cookie nilayku_rt (httpOnly)
           content:
             application/json:
               schema:
@@ -73,7 +73,7 @@ paths:
   /auth/refresh:
     post:
       tags: [auth]
-      summary: Perpanjang sesi staf dari cookie flowcbt_rt
+      summary: Perpanjang sesi staf dari cookie nilayku_rt
       security: []
       responses:
         "200":

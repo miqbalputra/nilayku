@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /*
- * FLOWCBT — Design System v3 ("Portal Ujian" / Pusmendik-inspired)
+ * NILAYKU — Design System v3 ("Portal Ujian" / Pusmendik-inspired)
  * ---------------------------------------------------------------
  * Konsep: antarmuka lembaga ujian nasional — tenang, tegas, informatif.
  *  - Kepala halaman institusional (ink slate + garis aksen biru 3px).
  *  - Panel ber-border tipis, radius kecil (6–8px), shadow hampir tanpa.
  *  - Kepadatan data tinggi; hierarki lewat ukuran/berat huruf + garis.
  *  - Angka (timer, nomor soal, kode, nilai) selalu monospace.
- * Palet tetap brand FlowCBT: Slate + Precision Blue + Emerald/Amber/Crimson.
+ * Palet tetap brand Nilayku: Slate + Precision Blue + Emerald/Amber/Crimson.
  */
 @custom-variant dark (&:where(.dark, .dark *));
 

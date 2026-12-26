@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { api, useApiQuery, getAccessToken, API_BASE, QueryError } from '@flowcbt/api-client';
+import { api, useApiQuery, getAccessToken, API_BASE, QueryError } from '@nilayku/api-client';
 import {
   Badge, SkeletonTableRows, PageHeader, EmptyState, Icon, Input,
   DataTableToolbar, SortTh, type SortState,
-} from '@flowcbt/ui';
-import { fmtDateTime } from '@flowcbt/shared';
+} from '@nilayku/ui';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Laporan real-time (FR-9.1–9.5) via SSE + fallback polling 10 dtk.
 export default function LiveReportPage() {

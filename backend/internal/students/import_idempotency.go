@@ -17,7 +17,7 @@ import (
 	"time"
 	"unicode"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"golang.org/x/crypto/hkdf"
@@ -29,7 +29,7 @@ const (
 	studentImportResponseRetention      = 24 * time.Hour
 	studentImportTombstoneRetention     = 7 * 24 * time.Hour
 	studentImportCleanupBatchSize       = 500
-	studentImportCryptoDomain           = "flowcbt/student-import-idempotency/v1"
+	studentImportCryptoDomain           = "nilayku/student-import-idempotency/v1"
 	studentImportCryptoInfo             = "response-aes-256-gcm/v1"
 )
 

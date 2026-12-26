@@ -4,10 +4,10 @@
 // (single-flight, via cookie) → ulangi request asli sekali.
 import React from 'react';
 import { useMutation, useQuery, useQueryClient, QueryClient, QueryCache, QueryClientProvider } from '@tanstack/react-query';
-import { Card, Badge, useToast, SkeletonList } from '@flowcbt/ui';
+import { Card, Badge, useToast, SkeletonList } from '@nilayku/ui';
 
 const BASE = (import.meta as any).env?.VITE_API_BASE || '/api/v1';
-const REFRESH_KEY = 'flowcbt-refresh'; // legacy: hanya dibaca untuk migrasi, tidak ditulis lagi
+const REFRESH_KEY = 'nilayku-refresh'; // legacy: hanya dibaca untuk migrasi, tidak ditulis lagi
 
 let accessToken: string | null = null;
 export function setAccessToken(t: string | null) { accessToken = t; }
@@ -25,7 +25,7 @@ export function setRefreshToken(_t: string | null) {
 
 // Marker non-httpOnly dari server: menandakan ada sesi refresh aktif di cookie.
 export function hasSession(): boolean {
-  try { return document.cookie.includes('flowcbt_sess='); } catch { return false; }
+  try { return document.cookie.includes('nilayku_sess='); } catch { return false; }
 }
 function clearLegacyRefresh() {
   try { localStorage.removeItem(REFRESH_KEY); } catch { /* abaikan */ }
@@ -156,7 +156,7 @@ export async function logout() {
 
 // SESSION_END_EVENT: dipancarkan saat refresh ditolak server (sesi berakhir) —
 // app mendengarkan event ini untuk redirect ke /login (D3/Y3).
-export const SESSION_END_EVENT = 'flowcbt:session-end';
+export const SESSION_END_EVENT = 'nilayku:session-end';
 
 export function useApiQuery<T>(key: unknown[], path: string, opts: { enabled?: boolean } = {}) {
   return useQuery<T>({ queryKey: key, queryFn: () => api<T>('GET', path), enabled: opts.enabled !== false });
@@ -188,7 +188,7 @@ export function useApiMutation<T, V>(fn: (v: V) => Promise<T>) {
   return useMutation({ mutationFn: fn, onSettled: () => qc.invalidateQueries() });
 }
 
-export const QUERY_ERR_EVENT = 'flowcbt:query-error';
+export const QUERY_ERR_EVENT = 'nilayku:query-error';
 
 export function makeQueryClient() {
   return new QueryClient({

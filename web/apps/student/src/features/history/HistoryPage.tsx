@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api, useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Button, Card, Badge, SkeletonList, PageHeader, EmptyState, Icon } from '@flowcbt/ui';
-import { fmtDateTime } from '@flowcbt/shared';
+import { api, useApiQuery, QueryError } from '@nilayku/api-client';
+import { Button, Card, Badge, SkeletonList, PageHeader, EmptyState, Icon } from '@nilayku/ui';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Riwayat ujian & nilai siswa (FR-6.6).
 export default function HistoryPage() {

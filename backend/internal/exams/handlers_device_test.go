@@ -49,23 +49,23 @@ func TestDeviceReadinessRequiresMandatoryChecks(t *testing.T) {
 
 func TestAndroidClientAndMobileBrowserDetection(t *testing.T) {
 	appReq := httptest.NewRequest(http.MethodPost, "/api/v1/student/device-readiness", nil)
-	appReq.Header.Set("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36 FlowCBTAndroid/1.0.0")
-	if !isFlowCBTAndroidRequest(appReq) {
-		t.Fatal("UA FlowCBTAndroid harus terdeteksi sebagai aplikasi Android")
+	appReq.Header.Set("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36 NilaykuAndroid/1.0.0")
+	if !isNilaykuAndroidRequest(appReq) {
+		t.Fatal("UA NilaykuAndroid harus terdeteksi sebagai aplikasi Android")
 	}
 	if isMobileBrowserRequest(appReq) {
 		t.Fatal("aplikasi Android tidak boleh dianggap browser mobile")
 	}
 
 	headerReq := httptest.NewRequest(http.MethodPost, "/api/v1/student/exams/1/start", nil)
-	headerReq.Header.Set("X-FlowCBT-Client", "android/1.0.0")
-	if !isFlowCBTAndroidRequest(headerReq) {
-		t.Fatal("header X-FlowCBT-Client android harus dikenali")
+	headerReq.Header.Set("X-Nilayku-Client", "android/1.0.0")
+	if !isNilaykuAndroidRequest(headerReq) {
+		t.Fatal("header X-Nilayku-Client android harus dikenali")
 	}
 
 	mobileReq := httptest.NewRequest(http.MethodPost, "/api/v1/student/exams/1/start", nil)
 	mobileReq.Header.Set("User-Agent", "Mozilla/5.0 (Linux; Android 14; SM-A145) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36")
-	if isFlowCBTAndroidRequest(mobileReq) {
+	if isNilaykuAndroidRequest(mobileReq) {
 		t.Fatal("browser mobile biasa bukan aplikasi Android Nilayku")
 	}
 	if !isMobileBrowserRequest(mobileReq) {

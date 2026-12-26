@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"flowcbt/backend/internal/authz"
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/platform"
+	"nilayku/backend/internal/authz"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/platform"
 	"time"
 
 	"github.com/jackc/pgx/v5"

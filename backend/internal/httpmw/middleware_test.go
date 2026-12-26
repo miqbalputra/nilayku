@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/auth"
+	"nilayku/backend/internal/auth"
 )
 
 const testSecret = "test-secret"

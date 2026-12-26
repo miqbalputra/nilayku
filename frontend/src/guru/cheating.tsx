@@ -233,7 +233,7 @@ export default function CheatingOverview() {
                         <div className="min-w-0">
                           <Link
                             to={`/exams/${e.exam_id}/cheating`}
-                            className="truncate text-sm font-medium hover:text-primary hover:underline"
+                            className="inline-flex min-h-6 items-center truncate text-sm font-medium hover:text-primary hover:underline"
                           >
                             {e.name}
                           </Link>

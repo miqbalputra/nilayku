@@ -1,4 +1,4 @@
--- FlowCBT 0002: metadata media unggahan (bank soal, PRD M4/FR-4.4).
+-- Nilayku 0002: metadata media unggahan (bank soal, PRD M4/FR-4.4).
 -- File fisik disimpan di disk (UPLOAD_DIR/<tenant_id>/UUID.ext);
 -- tabel ini hanya metadata + dasar hitung ulang kuota bila perlu.
 CREATE TABLE media (

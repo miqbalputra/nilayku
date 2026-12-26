@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Smoke test E2E comprehensive FlowCBT (AC PRD 10.4)
+# Smoke test E2E comprehensive Nilayku (AC PRD 10.4)
 import json, os, requests, sys, time, uuid
 
 B = os.environ.get("SMOKE_BASE_URL", "http://127.0.0.1:8080/api/v1").rstrip("/")

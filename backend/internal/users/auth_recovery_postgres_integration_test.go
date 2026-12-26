@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -43,9 +43,9 @@ func authRecoveryPGApply(ctx context.Context, conn *pgx.Conn, name string) error
 }
 
 func TestPostgreSQLVerifyEmailPurposeAndTOTPConfirmReplay(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
+		t.Skip("set NILAYKU_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {
 		t.Fatal(err)

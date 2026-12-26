@@ -81,7 +81,7 @@ function matchPages(query: string): Hit[] {
     }))
 }
 
-const RECENT_KEY = 'flowcbt.palette.recent'
+const RECENT_KEY = 'nilayku.palette.recent'
 type RecentItem = Pick<Hit, 'to' | 'title' | 'sub' | 'group'>
 
 function loadRecents(): RecentItem[] {

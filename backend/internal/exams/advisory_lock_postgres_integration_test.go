@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -65,9 +65,9 @@ func postgresqlIntegrationRequireAcquired(t *testing.T, dsn string, lock func(co
 }
 
 func TestPostgreSQLAdvisoryLockNamespaces(t *testing.T) {
-	dsn := os.Getenv("FLOWCBT_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("NILAYKU_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("FLOWCBT_TEST_POSTGRES_DSN tidak diset")
+		t.Skip("NILAYKU_TEST_POSTGRES_DSN tidak diset")
 	}
 	conn := postgresqlIntegrationConnect(t, dsn)
 	defer conn.Close(context.Background())

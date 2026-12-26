@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"

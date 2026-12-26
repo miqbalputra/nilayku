@@ -1,4 +1,4 @@
-# Rollback Rilis FlowCBT
+# Rollback Rilis Nilayku
 
 Panduan ini melengkapi `deploy/RUNBOOK.md` §6 (controlled cutover dan rollback).
 Jangan menjalankan rollback destruktif tanpa memahami migrasi database yang sudah

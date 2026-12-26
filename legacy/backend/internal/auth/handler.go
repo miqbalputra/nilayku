@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 )
@@ -60,7 +60,7 @@ func (s *Service) handleVerifyEmail(w http.ResponseWriter, r *http.Request) {
 
 // refreshCookieName: refresh token disimpan sebagai cookie httpOnly (tidak bisa
 // dibaca JavaScript → aman dari XSS), tidak lagi di localStorage.
-const refreshCookieName = "flowcbt_refresh"
+const refreshCookieName = "nilayku_refresh"
 
 func (s *Service) setRefreshCookie(w http.ResponseWriter, token string) {
 	http.SetCookie(w, &http.Cookie{
@@ -71,7 +71,7 @@ func (s *Service) setRefreshCookie(w http.ResponseWriter, token string) {
 	})
 	// marker non-httpOnly agar klien tahu ada sesi refresh tanpa bisa membacanya
 	http.SetCookie(w, &http.Cookie{
-		Name: "flowcbt_sess", Value: "1", Path: "/",
+		Name: "nilayku_sess", Value: "1", Path: "/",
 		SameSite: http.SameSiteStrictMode, Secure: s.Cfg.Env != "dev",
 		MaxAge: int(s.Cfg.JWTRefreshTTL.Seconds()),
 	})
@@ -83,7 +83,7 @@ func clearRefreshCookie(w http.ResponseWriter) {
 		HttpOnly: true, SameSite: http.SameSiteStrictMode, MaxAge: -1,
 	})
 	http.SetCookie(w, &http.Cookie{
-		Name: "flowcbt_sess", Value: "", Path: "/", SameSite: http.SameSiteStrictMode, MaxAge: -1,
+		Name: "nilayku_sess", Value: "", Path: "/", SameSite: http.SameSiteStrictMode, MaxAge: -1,
 	})
 }
 
@@ -123,7 +123,7 @@ func (s *Service) handleRefresh(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	device := ""
-	if c, err := r.Cookie("flowcbt_device"); err == nil {
+	if c, err := r.Cookie("nilayku_device"); err == nil {
 		device = c.Value
 	}
 	pair, err := s.RefreshWithDevice(r.Context(), raw, device)
@@ -242,7 +242,7 @@ func (s *Service) handleGuestLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	dev := ""
-	if c, err := r.Cookie("flowcbt_device"); err == nil {
+	if c, err := r.Cookie("nilayku_device"); err == nil {
 		dev = c.Value
 	}
 	pair, stu, err, device := s.GuestLogin(r.Context(), in, httpx.ClientIP(r), r.UserAgent(), dev)
@@ -251,7 +251,7 @@ func (s *Service) handleGuestLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	http.SetCookie(w, &http.Cookie{
-		Name: "flowcbt_device", Value: device, Path: "/", HttpOnly: true,
+		Name: "nilayku_device", Value: device, Path: "/", HttpOnly: true,
 		SameSite: http.SameSiteLaxMode, Secure: s.Cfg.Env != "dev", MaxAge: 60 * 60 * 24 * 365,
 	})
 	s.setRefreshCookie(w, pair.RefreshToken)

@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"

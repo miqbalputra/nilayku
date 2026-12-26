@@ -9,10 +9,10 @@ type Theme = 'light' | 'dark' | 'system';
 const ThemeCtx = createContext<{ theme: Theme; setTheme: (t: Theme) => void }>({ theme: 'system', setTheme: () => {} });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => (localStorage.getItem('flowcbt-theme') as Theme) || 'system');
+  const [theme, setThemeState] = useState<Theme>(() => (localStorage.getItem('nilayku-theme') as Theme) || 'system');
   const setTheme = (t: Theme) => {
     setThemeState(t);
-    localStorage.setItem('flowcbt-theme', t);
+    localStorage.setItem('nilayku-theme', t);
   };
   useEffect(() => {
     const apply = () => {
@@ -81,7 +81,7 @@ export function AuthLayout({ title, subtitle, asideTitle, asidePoints, asideFoot
             {asidePoints.map((p) => <li key={p}><span className="auth-check"><Icon name="check" size={12} /></span><span>{p}</span></li>)}
           </ul>
         </div>
-        <p className="auth-aside-foot">{asideFoot || 'FlowCBT · Computer Based Test'}</p>
+        <p className="auth-aside-foot">{asideFoot || 'Nilayku · Computer Based Test'}</p>
       </aside>
       <main className="auth-main">
         <div className="auth-tools"><ThemeToggle /></div>

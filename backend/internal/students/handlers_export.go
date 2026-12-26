@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/xuri/excelize/v2"
@@ -79,7 +79,7 @@ func (m *Module) exportStudents(w http.ResponseWriter, r *http.Request) {
 
 	// Spool hasil ke disk agar query/error selesai sebelum header HTTP dikirim,
 	// tanpa menahan seluruh baris atau workbook di memori selama network write.
-	tmp, err := os.CreateTemp("", "flowcbt-students-export-*")
+	tmp, err := os.CreateTemp("", "nilayku-students-export-*")
 	if err != nil {
 		httpx.Error(w, err)
 		return

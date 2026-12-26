@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FlowCBTAndroid"
+rootProject.name = "NilaykuAndroid"
 include(":app")

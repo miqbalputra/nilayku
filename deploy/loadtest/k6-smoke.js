@@ -1,4 +1,4 @@
-// Uji beban k6 — FlowCBT smoke load test (audit P2 #5).
+// Uji beban k6 — Nilayku smoke load test (audit P2 #5).
 // Jalankan dari VPS (target internal):
 //   k6 run deploy/loadtest/k6-smoke.js
 //   # atau eksplisit: k6 run -e BASE=http://127.0.0.1:8080 deploy/loadtest/k6-smoke.js

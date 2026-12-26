@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { ApiProvider, restoreSession } from '@flowcbt/api-client';
-import { ThemeProvider, ToastProvider } from '@flowcbt/ui';
-// theme.css diimpor sekali oleh @flowcbt/ui (index.tsx).
-import '@flowcbt/ui/src/styles.css';
+import { ApiProvider, restoreSession } from '@nilayku/api-client';
+import { ThemeProvider, ToastProvider } from '@nilayku/ui';
+// theme.css diimpor sekali oleh @nilayku/ui (index.tsx).
+import '@nilayku/ui/src/styles.css';
 import App from './app';
 
 if ('serviceWorker' in navigator) {

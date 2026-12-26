@@ -73,7 +73,7 @@ jobs:
           done
           bash deploy/tests/backup-ops-mock.test.sh
       - name: Polkit rule syntax through stdin
-        run: node --check - < deploy/polkit/flowcbt-backup.rules
+        run: node --check - < deploy/polkit/nilayku-backup.rules
       - name: ShellCheck ops scripts when available
         run: |
           set -euo pipefail
@@ -108,14 +108,14 @@ jobs:
           # Jangan memakai token Actions sebagai credential database.
           BOOTSTRAP_PASSWORD="$(openssl rand -hex 32)"
           EXAM_ADMIN_PASSWORD="$(openssl rand -hex 32)"
-          PG_CONTAINER="flowcbt-pg-integration-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          EXAM_LOCK_DATABASE_URL="postgresql://flowcbt_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt_exam_lock?sslmode=disable"
-          EXAM_0012_DATABASE_URL="postgresql://flowcbt_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt_exam_0012?sslmode=disable"
-          EXAM_0013_DATABASE_URL="postgresql://flowcbt_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt_exam_0013?sslmode=disable"
-          EXAM_0014_DATABASE_URL="postgresql://flowcbt_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt_exam_0014?sslmode=disable"
-          MEDIA_DATABASE_URL="postgresql://flowcbt_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt_media_access?sslmode=disable"
-          STUDENT_DATABASE_URL="postgresql://postgres:${BOOTSTRAP_PASSWORD}@127.0.0.1:5432/flowcbt_student_import?sslmode=disable"
-          AUTH_DATABASE_URL="postgresql://postgres:${BOOTSTRAP_PASSWORD}@127.0.0.1:5432/flowcbt_auth_integration?sslmode=disable"
+          PG_CONTAINER="nilayku-pg-integration-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          EXAM_LOCK_DATABASE_URL="postgresql://nilayku_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/nilayku_exam_lock?sslmode=disable"
+          EXAM_0012_DATABASE_URL="postgresql://nilayku_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/nilayku_exam_0012?sslmode=disable"
+          EXAM_0013_DATABASE_URL="postgresql://nilayku_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/nilayku_exam_0013?sslmode=disable"
+          EXAM_0014_DATABASE_URL="postgresql://nilayku_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/nilayku_exam_0014?sslmode=disable"
+          MEDIA_DATABASE_URL="postgresql://nilayku_exam_admin:${EXAM_ADMIN_PASSWORD}@127.0.0.1:5432/nilayku_media_access?sslmode=disable"
+          STUDENT_DATABASE_URL="postgresql://postgres:${BOOTSTRAP_PASSWORD}@127.0.0.1:5432/nilayku_student_import?sslmode=disable"
+          AUTH_DATABASE_URL="postgresql://postgres:${BOOTSTRAP_PASSWORD}@127.0.0.1:5432/nilayku_auth_integration?sslmode=disable"
           GUARD_ADMIN_URL="postgresql://postgres:${BOOTSTRAP_PASSWORD}@127.0.0.1:5432/postgres?sslmode=disable"
           emit_secret() {
             local key="$1"
@@ -175,7 +175,7 @@ jobs:
       - name: Destructive PostgreSQL guard rejects before network
         run: |
           set -euo pipefail
-          remote='postgresql://user:pass@192.0.2.1:5432/flowcbt?sslmode=disable'
+          remote='postgresql://user:pass@192.0.2.1:5432/nilayku?sslmode=disable'
           expect_guard() {
             local log="$1"
             local expected="$2"
@@ -193,14 +193,14 @@ jobs:
             fi
           }
           expect_guard "$RUNNER_TEMP/pg-no-optin.log" 'ALLOW_DESTRUCTIVE_POSTGRES=true wajib' \
-            env -u ALLOW_DESTRUCTIVE_POSTGRES FLOWCBT_TEST_POSTGRES_DSN="$remote" \
+            env -u ALLOW_DESTRUCTIVE_POSTGRES NILAYKU_TEST_POSTGRES_DSN="$remote" \
             go -C backend test -mod=readonly -tags=postgresql_integration ./internal/exams \
             -run '^TestPostgreSQLAdvisoryLockNamespaces$' -count=1 -v
           expect_guard "$RUNNER_TEMP/pg-remote.log" 'refusing non-loopback destructive PostgreSQL host' \
-            env ALLOW_DESTRUCTIVE_POSTGRES=true FLOWCBT_TEST_POSTGRES_DSN="$remote" \
+            env ALLOW_DESTRUCTIVE_POSTGRES=true NILAYKU_TEST_POSTGRES_DSN="$remote" \
             go -C backend test -mod=readonly -tags=postgresql_integration ./internal/exams \
             -run '^TestPostgreSQLAdvisoryLockNamespaces$' -count=1 -v
-          env ALLOW_DESTRUCTIVE_POSTGRES=true FLOWCBT_TEST_POSTGRES_ADMIN_URL="$remote" \
+          env ALLOW_DESTRUCTIVE_POSTGRES=true NILAYKU_TEST_POSTGRES_ADMIN_URL="$remote" \
             go -C backend test -mod=readonly ./internal/db \
             -run '^TestPostgresRoleGuardAndRLSIntegration$' -count=1 -v \
             >"$RUNNER_TEMP/pg-untagged.log" 2>&1
@@ -217,19 +217,19 @@ jobs:
           # Auth test memakai DB disposable terpisah dengan schema unik serial.
           PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 \
             --set=exam_admin_password="$EXAM_ADMIN_PASSWORD" <<'SQL'
-          CREATE ROLE flowcbt_exam_admin LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD :'exam_admin_password';
-          CREATE DATABASE flowcbt_exam_lock OWNER flowcbt_exam_admin;
-          CREATE DATABASE flowcbt_exam_0012 OWNER flowcbt_exam_admin;
-          CREATE DATABASE flowcbt_exam_0013 OWNER flowcbt_exam_admin;
-          CREATE DATABASE flowcbt_exam_0014 OWNER flowcbt_exam_admin;
-          CREATE DATABASE flowcbt_media_access OWNER flowcbt_exam_admin;
-          CREATE DATABASE flowcbt_student_import OWNER postgres;
-          CREATE DATABASE flowcbt_auth_integration OWNER postgres;
+          CREATE ROLE nilayku_exam_admin LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD :'exam_admin_password';
+          CREATE DATABASE nilayku_exam_lock OWNER nilayku_exam_admin;
+          CREATE DATABASE nilayku_exam_0012 OWNER nilayku_exam_admin;
+          CREATE DATABASE nilayku_exam_0013 OWNER nilayku_exam_admin;
+          CREATE DATABASE nilayku_exam_0014 OWNER nilayku_exam_admin;
+          CREATE DATABASE nilayku_media_access OWNER nilayku_exam_admin;
+          CREATE DATABASE nilayku_student_import OWNER postgres;
+          CREATE DATABASE nilayku_auth_integration OWNER postgres;
           SQL
-          role_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='flowcbt_exam_admin'")"
-          exam_db_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_database WHERE datname IN ('flowcbt_exam_lock','flowcbt_exam_0012','flowcbt_exam_0013','flowcbt_exam_0014','flowcbt_media_access') AND datdba=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_exam_admin')")"
-          student_db_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_database WHERE datname='flowcbt_student_import'")"
-          auth_db_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_database WHERE datname='flowcbt_auth_integration'")"
+          role_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='nilayku_exam_admin'")"
+          exam_db_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_database WHERE datname IN ('nilayku_exam_lock','nilayku_exam_0012','nilayku_exam_0013','nilayku_exam_0014','nilayku_media_access') AND datdba=(SELECT oid FROM pg_roles WHERE rolname='nilayku_exam_admin')")"
+          student_db_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_database WHERE datname='nilayku_student_import'")"
+          auth_db_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_database WHERE datname='nilayku_auth_integration'")"
           test "$role_flags" = 'f|f|f|f|f|t'
           test "$exam_db_count" -eq 5
           test "$student_db_count" -eq 1
@@ -247,8 +247,8 @@ jobs:
             local test_name="$1"
             local dsn="$2"
             local log="$RUNNER_TEMP/${test_name}.log"
-            export FLOWCBT_TEST_POSTGRES_DSN="$dsn"
-            echo "::add-mask::${FLOWCBT_TEST_POSTGRES_DSN}"
+            export NILAYKU_TEST_POSTGRES_DSN="$dsn"
+            echo "::add-mask::${NILAYKU_TEST_POSTGRES_DSN}"
             go -C backend test -tags=postgresql_integration ./internal/exams \
               -run "^${test_name}$" -count=1 -v | tee "$log"
             grep -q -- "--- PASS: ${test_name}" "$log"
@@ -267,9 +267,9 @@ jobs:
           set -euo pipefail
           test -s backend/internal/questionsets/media_exam_access_postgres_integration_test.go
           grep -q '^//go:build postgresql_integration' backend/internal/questionsets/media_exam_access_postgres_integration_test.go
-          unset FLOWCBT_TEST_POSTGRES_ADMIN_URL
-          export FLOWCBT_TEST_POSTGRES_DSN="$MEDIA_DATABASE_URL"
-          echo "::add-mask::${FLOWCBT_TEST_POSTGRES_DSN}"
+          unset NILAYKU_TEST_POSTGRES_ADMIN_URL
+          export NILAYKU_TEST_POSTGRES_DSN="$MEDIA_DATABASE_URL"
+          echo "::add-mask::${NILAYKU_TEST_POSTGRES_DSN}"
           go -C backend test -tags=postgresql_integration ./internal/questionsets \
             -run '^TestPostgreSQLMediaStudentAccessSharedGate$' -count=1 -v | tee "$RUNNER_TEMP/media-access.log"
           grep -q -- '--- PASS: TestPostgreSQLMediaStudentAccessSharedGate' "$RUNNER_TEMP/media-access.log"
@@ -292,9 +292,9 @@ jobs:
             test -s "$file"
             grep -q '^//go:build postgresql_integration' "$file"
           done
-          unset FLOWCBT_TEST_POSTGRES_ADMIN_URL
-          export FLOWCBT_TEST_POSTGRES_DSN="$STUDENT_DATABASE_URL"
-          echo "::add-mask::${FLOWCBT_TEST_POSTGRES_DSN}"
+          unset NILAYKU_TEST_POSTGRES_ADMIN_URL
+          export NILAYKU_TEST_POSTGRES_DSN="$STUDENT_DATABASE_URL"
+          echo "::add-mask::${NILAYKU_TEST_POSTGRES_DSN}"
           log="$RUNNER_TEMP/student-package.log"
           go -C backend test -mod=readonly -tags=postgresql_integration ./internal/students \
             -count=1 -v | tee "$log"
@@ -324,9 +324,9 @@ jobs:
             test -s "$file"
             grep -q '^//go:build postgresql_integration' "$file"
           done
-          unset FLOWCBT_TEST_POSTGRES_ADMIN_URL
-          export FLOWCBT_TEST_POSTGRES_DSN="$AUTH_DATABASE_URL"
-          echo "::add-mask::${FLOWCBT_TEST_POSTGRES_DSN}"
+          unset NILAYKU_TEST_POSTGRES_ADMIN_URL
+          export NILAYKU_TEST_POSTGRES_DSN="$AUTH_DATABASE_URL"
+          echo "::add-mask::${NILAYKU_TEST_POSTGRES_DSN}"
           log="$RUNNER_TEMP/users-package.log"
           go -C backend test -mod=readonly -tags=postgresql_integration ./internal/users \
             -count=1 -v | tee "$log"
@@ -342,9 +342,9 @@ jobs:
           set -euo pipefail
           test -s backend/internal/api/logout_flow_postgres_integration_test.go
           grep -q '^//go:build postgresql_integration' backend/internal/api/logout_flow_postgres_integration_test.go
-          unset FLOWCBT_TEST_POSTGRES_ADMIN_URL
-          export FLOWCBT_TEST_POSTGRES_DSN="$AUTH_DATABASE_URL"
-          echo "::add-mask::${FLOWCBT_TEST_POSTGRES_DSN}"
+          unset NILAYKU_TEST_POSTGRES_ADMIN_URL
+          export NILAYKU_TEST_POSTGRES_DSN="$AUTH_DATABASE_URL"
+          echo "::add-mask::${NILAYKU_TEST_POSTGRES_DSN}"
           log="$RUNNER_TEMP/logout-flow.log"
           go -C backend test -tags=postgresql_integration ./internal/api \
             -run '^TestPostgreSQLExpiredAccessLogoutRefreshFlow$' -count=1 -v | tee "$log"
@@ -368,10 +368,10 @@ jobs:
             grep -q '^//go:build postgresql_integration' "$file"
           done
           # Test ini membuat DB/role/app DSN acak sendiri dan membersihkannya.
-          # Tree saat ini hanya membaca FLOWCBT_TEST_POSTGRES_ADMIN_URL.
-          unset FLOWCBT_TEST_POSTGRES_DSN
-          export FLOWCBT_TEST_POSTGRES_ADMIN_URL="$GUARD_ADMIN_URL"
-          echo "::add-mask::${FLOWCBT_TEST_POSTGRES_ADMIN_URL}"
+          # Tree saat ini hanya membaca NILAYKU_TEST_POSTGRES_ADMIN_URL.
+          unset NILAYKU_TEST_POSTGRES_DSN
+          export NILAYKU_TEST_POSTGRES_ADMIN_URL="$GUARD_ADMIN_URL"
+          echo "::add-mask::${NILAYKU_TEST_POSTGRES_ADMIN_URL}"
           go -C backend test -mod=readonly -tags=postgresql_integration ./internal/db ./cmd/worker \
             -run '^(TestPostgresRoleGuardAndRLSIntegration|TestPostgresNonSuperuserBootstrapIntegration|TestPostgresFollowupNoopAndACLIntegration|TestPostgresF1F7Integration|TestPostgresT8Integration|TestWorkerMigrationDisabledACLIntegration)$' \
             -count=1 -v | tee "$RUNNER_TEMP/role-guard.log"
@@ -405,7 +405,7 @@ jobs:
       APP_ENV: development
       HTTP_ADDR: 127.0.0.1:18081
       HTTP_PORT: '18081'
-      UPLOAD_DIR: /tmp/flowcbt-ci-concurrent-uploads
+      UPLOAD_DIR: /tmp/nilayku-ci-concurrent-uploads
     steps:
       - name: Start disposable PostgreSQL with random masked credentials
         run: |
@@ -416,9 +416,9 @@ jobs:
           JWT_SECRET="$(openssl rand -hex 32)"
           SNAPSHOT_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           SEED_SUPERADMIN_PASS="$(openssl rand -hex 32)"
-          PG_CONTAINER="flowcbt-pg-concurrent-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          DATABASE_URL="postgresql://flowcbt:${ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt_concurrent?sslmode=disable"
-          DATABASE_APP_URL="postgresql://flowcbt_app:${APP_PASSWORD}@127.0.0.1:5432/flowcbt_concurrent?sslmode=disable"
+          PG_CONTAINER="nilayku-pg-concurrent-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          DATABASE_URL="postgresql://nilayku:${ADMIN_PASSWORD}@127.0.0.1:5432/nilayku_concurrent?sslmode=disable"
+          DATABASE_APP_URL="postgresql://nilayku_app:${APP_PASSWORD}@127.0.0.1:5432/nilayku_concurrent?sslmode=disable"
           emit_secret() {
             local key="$1"
             local value="$2"
@@ -475,31 +475,31 @@ jobs:
       - name: Provision non-superuser admin and fresh concurrent database
         run: |
           set -euo pipefail
-          # flowcbt_app sengaja absent: MigrateWithAppURL harus melakukan
+          # nilayku_app sengaja absent: MigrateWithAppURL harus melakukan
           # bootstrap dengan secret DATABASE_APP_URL, bukan CREATE ROLE/default
           # password pada file 0001.
           PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 \
             --set=admin_password="$ADMIN_PASSWORD" <<'SQL'
-          CREATE ROLE flowcbt LOGIN NOSUPERUSER CREATEROLE NOCREATEDB NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD :'admin_password';
-          CREATE DATABASE flowcbt_concurrent OWNER flowcbt;
+          CREATE ROLE nilayku LOGIN NOSUPERUSER CREATEROLE NOCREATEDB NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD :'admin_password';
+          CREATE DATABASE nilayku_concurrent OWNER nilayku;
           SQL
-          admin_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='flowcbt'")"
-          app_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_roles WHERE rolname='flowcbt_app'")"
+          admin_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='nilayku'")"
+          app_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_roles WHERE rolname='nilayku_app'")"
           test "$admin_flags" = 'f|f|f|t|f|t'
           test "$app_count" -eq 0
           echo "Admin concurrent=$admin_flags; app_sebelum_bootstrap=$app_count"
 
       - name: Build API migration binary
-        run: go -C backend build -o "$RUNNER_TEMP/flowcbt-api" ./cmd/api
+        run: go -C backend build -o "$RUNNER_TEMP/nilayku-api" ./cmd/api
 
       - name: Two concurrent migrators through db.MigrateWithAppURL
         run: |
           set -euo pipefail
           env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-api" -migrate-only >"$RUNNER_TEMP/migrate-1.log" 2>&1 &
+            "$RUNNER_TEMP/nilayku-api" -migrate-only >"$RUNNER_TEMP/migrate-1.log" 2>&1 &
           pid1=$!
           env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-api" -migrate-only >"$RUNNER_TEMP/migrate-2.log" 2>&1 &
+            "$RUNNER_TEMP/nilayku-api" -migrate-only >"$RUNNER_TEMP/migrate-2.log" 2>&1 &
           pid2=$!
           status=0
           wait "$pid1" || status=1
@@ -515,11 +515,11 @@ jobs:
         run: |
           set -euo pipefail
           expected="$(find backend/internal/db/migrations -maxdepth 1 -type f -name '*.up.sql' | wc -l | tr -d '[:space:]')"
-          actual="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt_concurrent -Atq -c 'SELECT count(*) FROM schema_migrations')"
-          locks="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt_concurrent -Atq -c "SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND database=(SELECT oid FROM pg_database WHERE datname='flowcbt_concurrent')")"
-          app_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d flowcbt_concurrent -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='flowcbt_app'")"
-          app_ownership="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d flowcbt_concurrent -Atq -c "SELECT concat_ws('|', (SELECT count(*) FROM pg_database WHERE datname=current_database() AND datdba=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_app')), (SELECT count(*) FROM pg_namespace WHERE nspowner=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_app') AND nspname NOT LIKE 'pg_%' AND nspname<>'information_schema'), (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE c.relowner=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_app') AND n.nspname NOT LIKE 'pg_%' AND n.nspname<>'information_schema'))")"
-          app_unsafe_ancestors="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d flowcbt_concurrent -Atq -c "WITH RECURSIVE ancestry AS (SELECT r.oid,r.rolsuper,r.rolbypassrls FROM pg_roles r WHERE r.rolname='flowcbt_app' UNION SELECT parent.oid,parent.rolsuper,parent.rolbypassrls FROM pg_auth_members m JOIN ancestry a ON m.member=a.oid JOIN pg_roles parent ON parent.oid=m.roleid) SELECT count(*) FROM ancestry WHERE rolsuper OR rolbypassrls")"
+          actual="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku_concurrent -Atq -c 'SELECT count(*) FROM schema_migrations')"
+          locks="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku_concurrent -Atq -c "SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND database=(SELECT oid FROM pg_database WHERE datname='nilayku_concurrent')")"
+          app_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d nilayku_concurrent -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='nilayku_app'")"
+          app_ownership="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d nilayku_concurrent -Atq -c "SELECT concat_ws('|', (SELECT count(*) FROM pg_database WHERE datname=current_database() AND datdba=(SELECT oid FROM pg_roles WHERE rolname='nilayku_app')), (SELECT count(*) FROM pg_namespace WHERE nspowner=(SELECT oid FROM pg_roles WHERE rolname='nilayku_app') AND nspname NOT LIKE 'pg_%' AND nspname<>'information_schema'), (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE c.relowner=(SELECT oid FROM pg_roles WHERE rolname='nilayku_app') AND n.nspname NOT LIKE 'pg_%' AND n.nspname<>'information_schema'))")"
+          app_unsafe_ancestors="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d nilayku_concurrent -Atq -c "WITH RECURSIVE ancestry AS (SELECT r.oid,r.rolsuper,r.rolbypassrls FROM pg_roles r WHERE r.rolname='nilayku_app' UNION SELECT parent.oid,parent.rolsuper,parent.rolbypassrls FROM pg_auth_members m JOIN ancestry a ON m.member=a.oid JOIN pg_roles parent ON parent.oid=m.roleid) SELECT count(*) FROM ancestry WHERE rolsuper OR rolbypassrls")"
           test "$actual" -eq "$expected"
           test "$locks" -eq 0
           test "$app_flags" = 'f|f|f|f|f|t'
@@ -543,7 +543,7 @@ jobs:
       APP_ENV: development
       HTTP_ADDR: 127.0.0.1:18080
       HTTP_PORT: '18080'
-      UPLOAD_DIR: /tmp/flowcbt-ci-uploads
+      UPLOAD_DIR: /tmp/nilayku-ci-uploads
     steps:
       - name: Start disposable PostgreSQL with random masked credentials
         run: |
@@ -556,9 +556,9 @@ jobs:
           JWT_SECRET="$(openssl rand -hex 32)"
           SNAPSHOT_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           SEED_SUPERADMIN_PASS="$(openssl rand -hex 32)"
-          PG_CONTAINER="flowcbt-pg-main-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          DATABASE_URL="postgresql://flowcbt:${ADMIN_PASSWORD}@127.0.0.1:5432/flowcbt?sslmode=disable"
-          DATABASE_APP_URL="postgresql://flowcbt_app:${APP_PASSWORD}@127.0.0.1:5432/flowcbt?sslmode=disable"
+          PG_CONTAINER="nilayku-pg-main-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          DATABASE_URL="postgresql://nilayku:${ADMIN_PASSWORD}@127.0.0.1:5432/nilayku?sslmode=disable"
+          DATABASE_APP_URL="postgresql://nilayku_app:${APP_PASSWORD}@127.0.0.1:5432/nilayku?sslmode=disable"
           emit_secret() {
             local key="$1"
             local value="$2"
@@ -631,19 +631,19 @@ jobs:
           # App role sengaja absent dan hanya boleh dibuat oleh MigrateWithAppURL.
           PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 \
             --set=admin_password="$ADMIN_PASSWORD" <<'SQL'
-          CREATE ROLE flowcbt LOGIN NOSUPERUSER CREATEROLE NOCREATEDB NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD :'admin_password';
-          CREATE DATABASE flowcbt OWNER flowcbt;
+          CREATE ROLE nilayku LOGIN NOSUPERUSER CREATEROLE NOCREATEDB NOINHERIT NOREPLICATION NOBYPASSRLS PASSWORD :'admin_password';
+          CREATE DATABASE nilayku OWNER nilayku;
           SQL
-          admin_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='flowcbt'")"
-          app_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_roles WHERE rolname='flowcbt_app'")"
+          admin_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='nilayku'")"
+          app_count="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -Atq -c "SELECT count(*) FROM pg_roles WHERE rolname='nilayku_app'")"
           test "$admin_flags" = 'f|f|f|t|f|t'
           test "$app_count" -eq 0
           echo "Admin migrasi=$admin_flags; app_sebelum_bootstrap=$app_count"
 
       - name: Build migration and seed binaries
         run: |
-          go -C backend build -o "$RUNNER_TEMP/flowcbt-api" ./cmd/api
-          go -C backend build -o "$RUNNER_TEMP/flowcbt-seed" ./cmd/seed
+          go -C backend build -o "$RUNNER_TEMP/nilayku-api" ./cmd/api
+          go -C backend build -o "$RUNNER_TEMP/nilayku-seed" ./cmd/seed
 
       - name: Fresh migration through db.MigrateWithAppURL
         run: |
@@ -651,27 +651,27 @@ jobs:
           expected="$(find backend/internal/db/migrations -maxdepth 1 -type f -name '*.up.sql' | wc -l | tr -d '[:space:]')"
           test "$expected" -gt 0
           env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-api" -migrate-only
-          actual="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt -Atq -c 'SELECT count(*) FROM schema_migrations')"
+            "$RUNNER_TEMP/nilayku-api" -migrate-only
+          actual="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku -Atq -c 'SELECT count(*) FROM schema_migrations')"
           test "$actual" -eq "$expected"
           echo "Fresh MigrateWithAppURL: file=$expected applied=$actual"
 
       - name: Rerun migration is idempotent
         run: |
           set -euo pipefail
-          before="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt -Atq -c 'SELECT count(*) FROM schema_migrations')"
+          before="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku -Atq -c 'SELECT count(*) FROM schema_migrations')"
           env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-api" -migrate-only
-          after="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt -Atq -c 'SELECT count(*) FROM schema_migrations')"
+            "$RUNNER_TEMP/nilayku-api" -migrate-only
+          after="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku -Atq -c 'SELECT count(*) FROM schema_migrations')"
           test "$after" -eq "$before"
           echo "Idempotent rerun: before=$before after=$after"
 
       - name: Verify app role flags non-ownership and ancestry
         run: |
           set -euo pipefail
-          app_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d flowcbt -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='flowcbt_app'")"
-          app_ownership="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d flowcbt -Atq -c "SELECT concat_ws('|', (SELECT count(*) FROM pg_database WHERE datname=current_database() AND datdba=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_app')), (SELECT count(*) FROM pg_namespace WHERE nspowner=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_app') AND nspname NOT LIKE 'pg_%' AND nspname<>'information_schema'), (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE c.relowner=(SELECT oid FROM pg_roles WHERE rolname='flowcbt_app') AND n.nspname NOT LIKE 'pg_%' AND n.nspname<>'information_schema'))")"
-          app_unsafe_ancestors="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d flowcbt -Atq -c "WITH RECURSIVE ancestry AS (SELECT r.oid,r.rolsuper,r.rolbypassrls FROM pg_roles r WHERE r.rolname='flowcbt_app' UNION SELECT parent.oid,parent.rolsuper,parent.rolbypassrls FROM pg_auth_members m JOIN ancestry a ON m.member=a.oid JOIN pg_roles parent ON parent.oid=m.roleid) SELECT count(*) FROM ancestry WHERE rolsuper OR rolbypassrls")"
+          app_flags="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d nilayku -Atq -F '|' -c "SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,rolreplication,rolcanlogin FROM pg_roles WHERE rolname='nilayku_app'")"
+          app_ownership="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d nilayku -Atq -c "SELECT concat_ws('|', (SELECT count(*) FROM pg_database WHERE datname=current_database() AND datdba=(SELECT oid FROM pg_roles WHERE rolname='nilayku_app')), (SELECT count(*) FROM pg_namespace WHERE nspowner=(SELECT oid FROM pg_roles WHERE rolname='nilayku_app') AND nspname NOT LIKE 'pg_%' AND nspname<>'information_schema'), (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE c.relowner=(SELECT oid FROM pg_roles WHERE rolname='nilayku_app') AND n.nspname NOT LIKE 'pg_%' AND n.nspname<>'information_schema'))")"
+          app_unsafe_ancestors="$(PGPASSWORD="$BOOTSTRAP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U postgres -d nilayku -Atq -c "WITH RECURSIVE ancestry AS (SELECT r.oid,r.rolsuper,r.rolbypassrls FROM pg_roles r WHERE r.rolname='nilayku_app' UNION SELECT parent.oid,parent.rolsuper,parent.rolbypassrls FROM pg_auth_members m JOIN ancestry a ON m.member=a.oid JOIN pg_roles parent ON parent.oid=m.roleid) SELECT count(*) FROM ancestry WHERE rolsuper OR rolbypassrls")"
           test "$app_flags" = 'f|f|f|f|f|t'
           test "$app_ownership" = '0|0|0'
           test "$app_unsafe_ancestors" -eq 0
@@ -680,13 +680,13 @@ jobs:
       - name: Real RLS tenant A/B with wrong, right and missing config
         run: |
           set -euo pipefail
-          PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt -v ON_ERROR_STOP=1 <<'SQL'
+          PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku -v ON_ERROR_STOP=1 <<'SQL'
           INSERT INTO tenants(id, name) VALUES
             ('11111111-1111-4111-8111-111111111111', 'RLS Tenant A'),
             ('22222222-2222-4222-8222-222222222222', 'RLS Tenant B');
           SQL
           app_scalar() {
-            PGPASSWORD="$APP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt_app -d flowcbt -Atq -v ON_ERROR_STOP=1 -c "$1"
+            PGPASSWORD="$APP_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku_app -d nilayku -Atq -v ON_ERROR_STOP=1 -c "$1"
           }
           wrong_a="$(app_scalar "SET app.tenant_id='11111111-1111-4111-8111-111111111111'; SELECT count(*) FROM tenants WHERE id='22222222-2222-4222-8222-222222222222'")"
           wrong_b="$(app_scalar "SET app.tenant_id='22222222-2222-4222-8222-222222222222'; SELECT count(*) FROM tenants WHERE id='11111111-1111-4111-8111-111111111111'")"
@@ -710,7 +710,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$UPLOAD_DIR"
           if ! env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-seed" >"$RUNNER_TEMP/seed.log" 2>&1; then
+            "$RUNNER_TEMP/nilayku-seed" >"$RUNNER_TEMP/seed.log" 2>&1; then
             cat "$RUNNER_TEMP/seed.log"
             exit 1
           fi
@@ -755,7 +755,7 @@ jobs:
       - name: Run clean smoke E2E and k6 correctness against ready API
         run: |
           set -euo pipefail
-          exam_row="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U flowcbt -d flowcbt -Atq -F $'\t' -c "SELECT id::text, token FROM exams WHERE exam_code='DEMO01' ORDER BY created_at DESC LIMIT 1")"
+          exam_row="$(PGPASSWORD="$ADMIN_PASSWORD" psql -h 127.0.0.1 -p 5432 -U nilayku -d nilayku -Atq -F $'\t' -c "SELECT id::text, token FROM exams WHERE exam_code='DEMO01' ORDER BY created_at DESC LIMIT 1")"
           IFS=$'\t' read -r exam_id exam_token <<< "$exam_row"
           test -n "$exam_id"
           test -n "$exam_token"
@@ -782,7 +782,7 @@ jobs:
           export ALLOW_DESTRUCTIVE_CORRECTNESS='true'
 
           env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-api" >"$RUNNER_TEMP/api-e2e.log" 2>&1 &
+            "$RUNNER_TEMP/nilayku-api" >"$RUNNER_TEMP/api-e2e.log" 2>&1 &
           api_pid=$!
           cleanup() {
             kill "$api_pid" 2>/dev/null || true
@@ -827,7 +827,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$UPLOAD_DIR"
           env DATABASE_URL="$DATABASE_URL" DATABASE_APP_URL="$DATABASE_APP_URL" \
-            "$RUNNER_TEMP/flowcbt-api" >"$RUNNER_TEMP/api-a11y.log" 2>&1 &
+            "$RUNNER_TEMP/nilayku-api" >"$RUNNER_TEMP/api-a11y.log" 2>&1 &
           api_pid=$!
           cleanup() {
             kill "$api_pid" 2>/dev/null || true

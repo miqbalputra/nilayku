@@ -12,8 +12,8 @@ func hardenedValidProductionConfig() Config {
 		Env:                   EnvironmentProduction,
 		JWTSecret:             "jwt-test-secret-0123456789abcdef-0123456789abcdef",
 		SeedSuperAdminPass:    "BukanDefault123!",
-		DatabaseURL:           "postgres://flowcbt:admin-secret-123!@127.0.0.1:5433/flowcbt?sslmode=disable",
-		DatabaseAppURL:        "postgres://flowcbt_app:app-secret-123!@127.0.0.1:5433/flowcbt?sslmode=disable",
+		DatabaseURL:           "postgres://nilayku:admin-secret-123!@127.0.0.1:5433/nilayku?sslmode=disable",
+		DatabaseAppURL:        "postgres://nilayku_app:app-secret-123!@127.0.0.1:5433/nilayku?sslmode=disable",
 		SnapshotEncryptionKey: hardenedTestSnapshotKey,
 		PublicBaseURL:         "https://cbt.example.id",
 	}

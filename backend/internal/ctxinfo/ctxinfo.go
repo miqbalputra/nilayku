@@ -3,7 +3,7 @@ package ctxinfo
 import (
 	"context"
 
-	"flowcbt/backend/internal/auth"
+	"nilayku/backend/internal/auth"
 )
 
 type key int

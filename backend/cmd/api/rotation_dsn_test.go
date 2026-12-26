@@ -5,14 +5,14 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 func TestAPIRotateAppRoleCredentialsUsesExplicitConfigDSN(t *testing.T) {
 	original := rotateAppRoleCredentialsWithDSN
 	t.Cleanup(func() { rotateAppRoleCredentialsWithDSN = original })
-	const adminDSN = "postgres://admin_user:new-admin-secret@db:5432/flowcbt"
-	const appDSN = "postgres://flowcbt_app:new-app-secret@db:5432/flowcbt"
+	const adminDSN = "postgres://admin_user:new-admin-secret@db:5432/nilayku"
+	const appDSN = "postgres://nilayku_app:new-app-secret@db:5432/nilayku"
 	calls := 0
 	rotateAppRoleCredentialsWithDSN = func(ctx context.Context, adminURL, appURL string) error {
 		calls++

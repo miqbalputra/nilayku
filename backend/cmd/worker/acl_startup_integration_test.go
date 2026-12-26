@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -45,9 +45,9 @@ func workerACLIdentifier(value string) string {
 }
 
 func TestWorkerMigrationDisabledACLIntegration(t *testing.T) {
-	adminURL := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_ADMIN_URL"))
+	adminURL := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_ADMIN_URL"))
 	if adminURL == "" {
-		t.Fatal("FLOWCBT_TEST_POSTGRES_ADMIN_URL wajib; SKIP tidak diizinkan")
+		t.Fatal("NILAYKU_TEST_POSTGRES_ADMIN_URL wajib; SKIP tidak diizinkan")
 	}
 	if err := testutil.RequireDisposablePostgres(adminURL); err != nil {
 		t.Fatal(err)
@@ -59,9 +59,9 @@ func TestWorkerMigrationDisabledACLIntegration(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
 	suffix := workerACLRandomSuffix(t)
-	adminRole := "flowcbt_worker_admin_" + suffix
-	appRole := "flowcbt_worker_app_" + suffix
-	databaseName := "flowcbt_worker_" + suffix
+	adminRole := "nilayku_worker_admin_" + suffix
+	appRole := "nilayku_worker_app_" + suffix
+	databaseName := "nilayku_worker_" + suffix
 	adminPassword := workerACLRandomSuffix(t) + workerACLRandomSuffix(t)
 	appPassword := workerACLRandomSuffix(t) + workerACLRandomSuffix(t)
 	scenarioAdminURL := workerACLURL(base, databaseName, adminRole, adminPassword)

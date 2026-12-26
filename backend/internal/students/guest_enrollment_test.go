@@ -8,7 +8,7 @@ import (
 	"sync"
 	"testing"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"

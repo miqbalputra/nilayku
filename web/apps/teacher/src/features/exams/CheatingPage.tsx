@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { api, useApiQuery } from '@flowcbt/api-client';
-import { Button, Card, Badge, useToast, SkeletonList } from '@flowcbt/ui';
-import { fmtDateTime } from '@flowcbt/shared';
+import { api, useApiQuery } from '@nilayku/api-client';
+import { Button, Card, Badge, useToast, SkeletonList } from '@nilayku/ui';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Laporan kecurangan per ujian (FR-5.8C): linimasa pelanggaran + keputusan guru (Valid / Batalkan penalti / Diskualifikasi).
 export default function CheatingPage() {

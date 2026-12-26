@@ -45,7 +45,7 @@ type Rules = {
 
 /** Skala font 3 langkah: 14 / 16 / 18 px. */
 const FS_STEPS = [14, 16, 18] as const
-const FS_KEY = 'flowcbt.fsz'
+const FS_KEY = 'nilayku.fsz'
 
 const TYPE_LABEL: Record<string, string> = {
   mcq: 'Pilihan Ganda',

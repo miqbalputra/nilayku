@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )

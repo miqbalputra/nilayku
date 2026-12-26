@@ -1,4 +1,4 @@
--- FlowCBT skema awal (PRD §8) — PostgreSQL 16
+-- Nilayku skema awal (PRD §8) — PostgreSQL 16
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- ============ TENANT & PLATFORM ============
@@ -431,7 +431,7 @@ BEGIN
 END $$;
 
 -- ============ ROLE APLIKASI (RLS-enforced) ============
--- flowcbt_app dibuat oleh bootstrap admin-only sebelum file migrasi dijalankan.
+-- nilayku_app dibuat oleh bootstrap admin-only sebelum file migrasi dijalankan.
 -- Hak akses dipasang ulang setelah seluruh migrasi oleh package db. Password,
 -- hak luas pada seluruh tabel, dan default privileges tidak boleh ditaruh di
 -- migration agar fresh DB maupun upgrade tidak memakai kredensial publik.

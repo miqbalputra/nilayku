@@ -1,4 +1,4 @@
-# FlowCBT — Design System v3 ("Portal Ujian", Pusmendik-inspired)
+# Nilayku — Design System v3 ("Portal Ujian", Pusmendik-inspired)
 
 Dokumen ini mengikat semua halaman. Acuan implementasi: `frontend/src/guru/dashboard.tsx`,
 `frontend/src/guru/layout.tsx`, `frontend/src/siswa/pages/Attempt.tsx`,

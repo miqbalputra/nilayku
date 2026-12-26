@@ -260,7 +260,7 @@ func sendViaSMTPContextForEnvironment(ctx context.Context, host, to, subject, bo
 
 	from := sanitizeHeader(os.Getenv("SMTP_FROM"))
 	if from == "" {
-		from = "no-reply@flowcbt.local"
+		from = "no-reply@nilayku.local"
 	}
 	var auth smtp.Auth
 	if user := os.Getenv("SMTP_USER"); user != "" {

@@ -44,15 +44,15 @@ build-backend: build-api build-worker build-webserve
 
 build-api:
 	mkdir -p $(BACKEND_BIN)
-	cd backend && CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -buildvcs=false -o $(BACKEND_BIN_ABS)/flowcbt-api ./cmd/api
+	cd backend && CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -buildvcs=false -o $(BACKEND_BIN_ABS)/nilayku-api ./cmd/api
 
 build-worker:
 	mkdir -p $(BACKEND_BIN)
-	cd backend && CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -buildvcs=false -o $(BACKEND_BIN_ABS)/flowcbt-worker ./cmd/worker
+	cd backend && CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -buildvcs=false -o $(BACKEND_BIN_ABS)/nilayku-worker ./cmd/worker
 
 build-webserve:
 	mkdir -p $(BACKEND_BIN)
-	cd backend && CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -buildvcs=false -o $(BACKEND_BIN_ABS)/flowcbt-webserve ./cmd/webserve
+	cd backend && CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -buildvcs=false -o $(BACKEND_BIN_ABS)/nilayku-webserve ./cmd/webserve
 
 build-frontend: icons
 	cd frontend && $(NPM) run build

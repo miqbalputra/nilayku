@@ -55,12 +55,12 @@ test('R3 Done membaca ulang IndexedDB setelah status sebelum memilih serverOnly'
 
   await context.addInitScript(() => {
     localStorage.clear()
-    localStorage.setItem('flowcbt.student.account', 'account-a')
-    localStorage.setItem('flowcbt.student.access', 'access-a')
-    localStorage.setItem('flowcbt.student.refresh', 'refresh-a')
-    localStorage.setItem('flowcbt.student.generation', '0')
-    localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-a')
-    localStorage.setItem('flowcbt.auth.scope', 'student')
+    localStorage.setItem('nilayku.student.account', 'account-a')
+    localStorage.setItem('nilayku.student.access', 'access-a')
+    localStorage.setItem('nilayku.student.refresh', 'refresh-a')
+    localStorage.setItem('nilayku.student.generation', '0')
+    localStorage.setItem('nilayku.student.auth_nonce', 'nonce-a')
+    localStorage.setItem('nilayku.auth.scope', 'student')
     const calls = []
     window.__doneCalls = calls
     window.__statusWrites = 0

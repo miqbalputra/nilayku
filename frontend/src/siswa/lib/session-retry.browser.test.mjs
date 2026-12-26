@@ -45,13 +45,13 @@ async function newPage(browser, base) {
 async function seedSession(page) {
   await page.evaluate(async () => {
     localStorage.clear()
-    localStorage.setItem('flowcbt.student.account', 'account-a')
-    localStorage.setItem('flowcbt.student.access', 'access-a1')
-    localStorage.setItem('flowcbt.student.refresh', 'refresh-a1')
-    localStorage.setItem('flowcbt.student.generation', '0')
-    localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-a')
-    localStorage.setItem('flowcbt.access', 'access-a1')
-    localStorage.setItem('flowcbt.auth.scope', 'student')
+    localStorage.setItem('nilayku.student.account', 'account-a')
+    localStorage.setItem('nilayku.student.access', 'access-a1')
+    localStorage.setItem('nilayku.student.refresh', 'refresh-a1')
+    localStorage.setItem('nilayku.student.generation', '0')
+    localStorage.setItem('nilayku.student.auth_nonce', 'nonce-a')
+    localStorage.setItem('nilayku.access', 'access-a1')
+    localStorage.setItem('nilayku.auth.scope', 'student')
     // Modul sudah dievaluasi oleh halaman sebelum seed fixture ini. Capture
     // eksplisit menyimulasikan boot/commit; click handler tidak boleh re-capture.
     const session = await import('/src/siswa/lib/session.ts')
@@ -92,9 +92,9 @@ test('studentRequest browser interleaving regression', async t => {
       try { await session.studentRequest('/attempts/browser-403/result') } catch (error) { thrown = String(error?.code ?? error) } finally { window.fetch = original }
       return {
         thrown, cleanups,
-        account: localStorage.getItem('flowcbt.student.account'),
-        access: localStorage.getItem('flowcbt.student.access'),
-        refresh: localStorage.getItem('flowcbt.student.refresh'),
+        account: localStorage.getItem('nilayku.student.account'),
+        access: localStorage.getItem('nilayku.student.access'),
+        refresh: localStorage.getItem('nilayku.student.refresh'),
       }
     })
     assert.deepEqual(result, {
@@ -118,22 +118,22 @@ test('studentRequest browser interleaving regression', async t => {
         if (call === 1) return new Response(JSON.stringify({ code: 'EXPIRED', message: 'expired' }), { status: 401, headers: { 'Content-Type': 'application/json' } })
         if (call === 2) return new Response(JSON.stringify({ access_token: 'access-a2', refresh_token: 'refresh-a2', student: { id: 'account-a' } }), { status: 200, headers: { 'Content-Type': 'application/json' } })
         // Model a complete login B: new binding and cleared auth nonce.
-        localStorage.setItem('flowcbt.student.account', 'account-b')
-        localStorage.setItem('flowcbt.student.access', 'access-b')
-        localStorage.setItem('flowcbt.student.refresh', 'refresh-b')
-        localStorage.setItem('flowcbt.student.generation', '1')
-        localStorage.setItem('flowcbt.access', 'access-b')
-        localStorage.setItem('flowcbt.auth.scope', 'student')
-        localStorage.removeItem('flowcbt.student.auth_nonce')
+        localStorage.setItem('nilayku.student.account', 'account-b')
+        localStorage.setItem('nilayku.student.access', 'access-b')
+        localStorage.setItem('nilayku.student.refresh', 'refresh-b')
+        localStorage.setItem('nilayku.student.generation', '1')
+        localStorage.setItem('nilayku.access', 'access-b')
+        localStorage.setItem('nilayku.auth.scope', 'student')
+        localStorage.removeItem('nilayku.student.auth_nonce')
         return new Response(JSON.stringify({ code: 'EXPIRED', message: 'expired' }), { status: 401, headers: { 'Content-Type': 'application/json' } })
       }
       let thrown = ''
       try { await session.studentRequest('/attempts/browser-401/result') } catch (error) { thrown = String(error?.code ?? error) } finally { window.fetch = original }
       return {
         thrown, cleaned,
-        account: localStorage.getItem('flowcbt.student.account'),
-        access: localStorage.getItem('flowcbt.student.access'),
-        refresh: localStorage.getItem('flowcbt.student.refresh'),
+        account: localStorage.getItem('nilayku.student.account'),
+        access: localStorage.getItem('nilayku.student.access'),
+        refresh: localStorage.getItem('nilayku.student.refresh'),
       }
     })
     assert.deepEqual(result, {

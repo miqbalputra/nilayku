@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
 )
 
 func newStatusTestRouter() http.Handler {

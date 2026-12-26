@@ -16,7 +16,7 @@ const MAX_BODY = STANDALONE_DEFAULT_BODY;
 const CHUNK = 64 * 1024;
 const STREAM_CHUNK = 1024 * 1024;
 const LARGE_CHUNKS = 64;
-const MULTIPART_CONTENT_TYPE = 'multipart/form-data; boundary=flowcbt-test';
+const MULTIPART_CONTENT_TYPE = 'multipart/form-data; boundary=nilayku-test';
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 const measureCases = new Map();
 const upstreamRequests = [];
@@ -221,7 +221,7 @@ before(async () => {
   });
   upstreamPort = await listen(upstream);
 
-  root = await mkdtemp(join(tmpdir(), 'flowcbt-serve-web-'));
+  root = await mkdtemp(join(tmpdir(), 'nilayku-serve-web-'));
   await writeFile(join(root, 'index.html'), '<!doctype html><title>test</title>');
   proxyPort = await freePort();
   proxy = spawn(process.execPath, [join(repoRoot, 'scripts/serve-web.mjs')], {

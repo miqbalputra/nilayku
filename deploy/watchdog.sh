@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Watchdog FlowCBT — dipanggil systemd tiap 5 menit.
+# Watchdog Nilayku — dipanggil systemd tiap 5 menit.
 # Pemeriksaan memakai HTTP health/ready, pg_isready melalui network, dan status
 # unit worker sebagai fallback karena worker tidak mempunyai endpoint HTTP.
 # Tidak ada pemeriksaan daemon/container; restart tetap dikendalikan systemd.
@@ -18,13 +18,13 @@ umask 077
 # Sanitasi sebelum load/validasi/HTTP/systemctl/webhook/DB. Secret legacy dan
 # executable override ditangkap non-exported; env-file tidak boleh menghidupkan
 # kembali parameter libpq ambient yang sudah dibersihkan.
-FLOWCBT_PGPASSFILE_INPUT=${PGPASSFILE-}
-FLOWCBT_PGPASSFILE_SET=${PGPASSFILE+x}
-FLOWCBT_PGPASSWORD_INPUT=${PGPASSWORD-}
-FLOWCBT_PGPASSWORD_SET=${PGPASSWORD+x}
-FLOWCBT_PG_ISREADY_BIN_INPUT=${PG_ISREADY_BIN-}
-export -n FLOWCBT_PGPASSFILE_INPUT FLOWCBT_PGPASSFILE_SET \
-  FLOWCBT_PGPASSWORD_INPUT FLOWCBT_PGPASSWORD_SET FLOWCBT_PG_ISREADY_BIN_INPUT
+NILAYKU_PGPASSFILE_INPUT=${PGPASSFILE-}
+NILAYKU_PGPASSFILE_SET=${PGPASSFILE+x}
+NILAYKU_PGPASSWORD_INPUT=${PGPASSWORD-}
+NILAYKU_PGPASSWORD_SET=${PGPASSWORD+x}
+NILAYKU_PG_ISREADY_BIN_INPUT=${PG_ISREADY_BIN-}
+export -n NILAYKU_PGPASSFILE_INPUT NILAYKU_PGPASSFILE_SET \
+  NILAYKU_PGPASSWORD_INPUT NILAYKU_PGPASSWORD_SET NILAYKU_PG_ISREADY_BIN_INPUT
 sanitize_libpq_ambient() {
   local name
   local -a pg_names=()
@@ -34,14 +34,14 @@ sanitize_libpq_ambient() {
   done
 }
 sanitize_libpq_ambient
-PG_ISREADY_BIN=${FLOWCBT_PG_ISREADY_BIN_INPUT:-pg_isready}
-unset FLOWCBT_PG_ISREADY_BIN_INPUT
+PG_ISREADY_BIN=${NILAYKU_PG_ISREADY_BIN_INPUT:-pg_isready}
+unset NILAYKU_PG_ISREADY_BIN_INPUT
 
 FAILS=0
 LOGS=()
 STATUS_TMP=""
 PGPASS_TMP=""
-ENV_FILE=${FLOWCBT_ENV_FILE:-/opt/flowcbt/flowcbt.env}
+ENV_FILE=${NILAYKU_ENV_FILE:-/opt/nilayku/nilayku.env}
 CURL_BIN=${CURL_BIN:-curl}
 SYSTEMCTL_BIN=${SYSTEMCTL_BIN:-systemctl}
 
@@ -69,23 +69,23 @@ load_env_file() {
       PGPASSFILE)
         # Proses environment menang atas file; nilai file hanya masuk capture
         # internal dan tidak pernah menjadi PG* ambient setelah sanitasi.
-        if [[ -z "$FLOWCBT_PGPASSFILE_SET" ]]; then
+        if [[ -z "$NILAYKU_PGPASSFILE_SET" ]]; then
           case "$value" in
             \"*\") value=${value:1:${#value}-2} ;;
             \'*\') value=${value:1:${#value}-2} ;;
           esac
-          FLOWCBT_PGPASSFILE_INPUT=$value
-          FLOWCBT_PGPASSFILE_SET=1
+          NILAYKU_PGPASSFILE_INPUT=$value
+          NILAYKU_PGPASSFILE_SET=1
         fi
         ;;
       PGPASSWORD)
-        if [[ -z "$FLOWCBT_PGPASSWORD_SET" ]]; then
+        if [[ -z "$NILAYKU_PGPASSWORD_SET" ]]; then
           case "$value" in
             \"*\") value=${value:1:${#value}-2} ;;
             \'*\') value=${value:1:${#value}-2} ;;
           esac
-          FLOWCBT_PGPASSWORD_INPUT=$value
-          FLOWCBT_PGPASSWORD_SET=1
+          NILAYKU_PGPASSWORD_INPUT=$value
+          NILAYKU_PGPASSWORD_SET=1
         fi
         ;;
       DB_HOST|DB_PORT|DB_NAME|DB_USER|BACKUP_DB_NAME|BACKUP_DB_USER|WATCHDOG_DB_USER|\
@@ -109,11 +109,11 @@ load_env_file() {
 
 load_env_file
 
-STATUS_FILE=${WATCHDOG_STATUS_FILE:-/opt/flowcbt/data/status.txt}
+STATUS_FILE=${WATCHDOG_STATUS_FILE:-/opt/nilayku/data/status.txt}
 DB_HOST=${DB_HOST:-127.0.0.1}
 DB_PORT=${DB_PORT:-5433}
-DB_NAME=${DB_NAME:-${BACKUP_DB_NAME:-flowcbt}}
-DB_USER=${DB_USER:-flowcbt_backup}
+DB_NAME=${DB_NAME:-${BACKUP_DB_NAME:-nilayku}}
+DB_USER=${DB_USER:-nilayku_backup}
 WATCHDOG_DB_USER=${WATCHDOG_DB_USER:-${BACKUP_DB_USER:-$DB_USER}}
 DB_SSLMODE=${DB_SSLMODE:-require}
 DB_SSLROOTCERT=${DB_SSLROOTCERT:-}
@@ -232,7 +232,7 @@ setup_db_env() {
 
   unset PGHOSTADDR PGOPTIONS PGSERVICE PGSERVICEFILE PGREQUIRESSL PGTARGETSESSIONATTRS
   export PGHOST="$DB_HOST" PGPORT="$DB_PORT" PGDATABASE="$DB_NAME" \
-    PGUSER="$WATCHDOG_DB_USER" PGAPPNAME="flowcbt-watchdog"
+    PGUSER="$WATCHDOG_DB_USER" PGAPPNAME="nilayku-watchdog"
   export PGSSLMODE="$DB_SSLMODE"
   export PGCONNECT_TIMEOUT="$DB_CONNECT_TIMEOUT"
   if [[ -n "$DB_SSLROOTCERT" ]]; then
@@ -251,9 +251,9 @@ setup_db_env() {
     unset PGSSLKEY
   fi
 
-  if [[ -n "$FLOWCBT_PGPASSFILE_INPUT" ]]; then
+  if [[ -n "$NILAYKU_PGPASSFILE_INPUT" ]]; then
     # Input disengaja diverifikasi dahulu, baru dipasang eksplisit untuk libpq.
-    PGPASSFILE=$FLOWCBT_PGPASSFILE_INPUT
+    PGPASSFILE=$NILAYKU_PGPASSFILE_INPUT
     if [[ ! -f "$PGPASSFILE" || ! -r "$PGPASSFILE" || -L "$PGPASSFILE" ]]; then
       echo "WATCHDOG: PGPASSFILE tidak aman/tidak readable" >&2
       return 1
@@ -268,7 +268,7 @@ setup_db_env() {
   fi
 
   password_file=${WATCHDOG_DB_PASSWORD_FILE:-${BACKUP_DB_PASSWORD_FILE:-${DB_PASSWORD_FILE:-}}}
-  password=${WATCHDOG_DB_PASSWORD:-${BACKUP_DB_PASSWORD:-${DB_PASSWORD:-${FLOWCBT_PGPASSWORD_INPUT:-}}}}
+  password=${WATCHDOG_DB_PASSWORD:-${BACKUP_DB_PASSWORD:-${DB_PASSWORD:-${NILAYKU_PGPASSWORD_INPUT:-}}}}
   if [[ -n "$password_file" ]]; then
     if [[ ! -f "$password_file" || ! -r "$password_file" || -L "$password_file" ]]; then
       echo "WATCHDOG: DB_PASSWORD_FILE tidak aman/tidak readable" >&2
@@ -286,7 +286,7 @@ setup_db_env() {
     }
   fi
   if [[ -n "$password" ]]; then
-    PGPASS_TMP=$(mktemp "${TMPDIR:-/tmp}/flowcbt-watchdog-pgpass.XXXXXX") || return 1
+    PGPASS_TMP=$(mktemp "${TMPDIR:-/tmp}/nilayku-watchdog-pgpass.XXXXXX") || return 1
     chmod 600 "$PGPASS_TMP"
     printf '%s:%s:%s:%s:%s\n' \
       "$(pgpass_escape "$DB_HOST")" "$(pgpass_escape "$DB_PORT")" \
@@ -320,7 +320,7 @@ if (( DB_CONFIG_OK == 1 )); then
   if [[ -n "$WORKER_READY_URL" ]]; then
     check_url "worker /readyz" "$WORKER_READY_URL"
   else
-    check "unit flowcbt-worker" "$SYSTEMCTL_BIN" is-active --quiet flowcbt-worker.service
+    check "unit nilayku-worker" "$SYSTEMCTL_BIN" is-active --quiet nilayku-worker.service
   fi
   check "db pg_isready $DB_HOST:$DB_PORT/$DB_NAME" \
     "$PG_ISREADY_BIN" --host="$DB_HOST" --port="$DB_PORT" \
@@ -340,7 +340,7 @@ if (( FAILS > 0 )); then
       JSON_STATUS=${JSON_STATUS//$'\n'/\\n}
       "$CURL_BIN" -fsS --connect-timeout "$CONNECT_TIMEOUT" --max-time "$MAX_TIME" \
         -X POST -H 'Content-Type: application/json' \
-        --data-binary "{\"text\":\"FlowCBT WATCHDOG: $JSON_STATUS\"}" \
+        --data-binary "{\"text\":\"Nilayku WATCHDOG: $JSON_STATUS\"}" \
         "$HOOK" >/dev/null 2>&1 || echo "WATCHDOG: webhook gagal" >&2
       ;;
     "") ;;

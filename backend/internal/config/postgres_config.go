@@ -108,7 +108,7 @@ func parsePostgresQuery(rawQuery string) (url.Values, error) {
 	// Decoder URI pgx/libpq mempertahankan '+' literal, sedangkan
 	// url.QueryUnescape menafsirkannya sebagai spasi. Tolak raw '+' dan gunakan
 	// PathUnescape agar '%20' (spasi) serta '%2B' (plus) mempunyai arti yang
-	// sama pada validasi FlowCBT dan konfigurasi efektif pgx.
+	// sama pada validasi Nilayku dan konfigurasi efektif pgx.
 	if strings.Contains(rawQuery, "+") {
 		return nil, errors.New("raw '+' pada query tidak diizinkan karena ambigu; gunakan %20 untuk spasi dan %2B untuk plus literal")
 	}
@@ -385,7 +385,7 @@ func ParseEffectivePostgresConfig(raw string) (*EffectivePostgresConfig, error) 
 		return nil, errors.New("seluruh fallback/multi-host/sslmode allow/prefer ditolak karena identitas cluster per koneksi tidak dapat dibuktikan")
 	}
 	if expectedRootCAs != nil {
-		// Bandingkan isi pool, bukan path: file yang divalidasi FlowCBT harus
+		// Bandingkan isi pool, bukan path: file yang divalidasi Nilayku harus
 		// sama dengan file yang benar-benar dimuat ke TLS config pgx.
 		if connConfig.TLSConfig == nil || connConfig.TLSConfig.RootCAs == nil || !connConfig.TLSConfig.RootCAs.Equal(expectedRootCAs) {
 			return nil, errors.New("sslrootcert efektif pgx berbeda dari root CA yang diverifikasi; path/encoding ambigu ditolak")

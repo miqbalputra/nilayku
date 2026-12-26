@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
 )
 
 func TestVerifyEmailPurposeResponseAndLegacyLinks(t *testing.T) {

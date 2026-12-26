@@ -10,7 +10,7 @@ import (
 
 func t8SessionBootstrapConfig() appBootstrapConfig {
 	return appBootstrapConfig{
-		admin:    postgresDSNIdentity{user: "flowcbt"},
+		admin:    postgresDSNIdentity{user: "nilayku"},
 		role:     ApplicationRoleName,
 		password: "app-secret-123",
 	}
@@ -18,8 +18,8 @@ func t8SessionBootstrapConfig() appBootstrapConfig {
 
 func t8ExistingRoleStub() *bootstrapConnStub {
 	return &bootstrapConnStub{
-		adminCurrent: "flowcbt",
-		adminSession: "flowcbt",
+		adminCurrent: "nilayku",
+		adminSession: "nilayku",
 		adminSuper:   true,
 		roleExists:   true,
 		canLogin:     true,
@@ -101,7 +101,7 @@ func TestT8ContainmentOrdersTerminationAndACLBeforeReset(t *testing.T) {
 	if err := bootstrapAppRole(context.Background(), conn, t8SessionBootstrapConfig()); err != nil {
 		t.Fatal(err)
 	}
-	alter := t8OperationIndex(conn.operations, "exec:", `ALTER ROLE "flowcbt_app" WITH NOLOGIN`)
+	alter := t8OperationIndex(conn.operations, "exec:", `ALTER ROLE "nilayku_app" WITH NOLOGIN`)
 	count := t8OperationIndex(conn.operations, "query:", appBackendCountSQL)
 	terminate := t8OperationIndex(conn.operations, "query:", terminateAppBackendsSQL)
 	grants := t8OperationIndex(conn.operations, "query:", verifyAppRoleGrantsSQL)

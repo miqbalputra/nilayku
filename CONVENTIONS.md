@@ -1,4 +1,4 @@
-# FlowCBT — Konvensi Kode (WAJIB untuk semua kontributor/agent)
+# Nilayku — Konvensi Kode (WAJIB untuk semua kontributor/agent)
 
 Repo monorepo: `backend/` (Go 1.22+) + `frontend/` (React 18 + TS + Tailwind v4).
 

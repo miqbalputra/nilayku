@@ -500,7 +500,7 @@ export default function Start() {
 
             {busy && (
               <div className="mt-3" aria-busy="true">
-                <div className="progress">
+                <div className="progress" role="progressbar" aria-label="Memuat paket ujian" aria-valuemin={0} aria-valuemax={100} aria-valuenow={STAGE_PCT[stage]}>
                   <span style={{ width: `${STAGE_PCT[stage]}%` }} />
                 </div>
                 <p className="mt-1 text-xs text-muted" role="status">{STAGE_LABEL[stage]}</p>

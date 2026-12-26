@@ -1,6 +1,6 @@
 package main
 
-// Worker FlowCBT — loop job periodik tanpa Redis (plain loop):
+// Worker Nilayku — loop job periodik tanpa Redis (plain loop):
 //  1. Retensi (PRD 3.2, AC-11): tenant dengan akses berakhir → mode
 //     baca-saja 7 hari, kemudian penandaan penghapusan permanen.
 //  2. Email jobs: proses jobs kind='email' (pending) — kirim SMTP nyata
@@ -28,12 +28,12 @@ import (
 	"syscall"
 	"time"
 
-	"flowcbt/backend/cmd/internal/runtimeconfig"
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/students"
+	"nilayku/backend/cmd/internal/runtimeconfig"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/students"
 )
 
 const (

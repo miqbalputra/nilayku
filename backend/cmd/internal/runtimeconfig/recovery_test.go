@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 const runtimeTestSnapshotKey = "4e110c0c1f102b67356bbc2dfe22e5af14b0950437248b1b76fcb8ed035b0b18"
@@ -15,8 +15,8 @@ func validRuntimeProductionConfig() *config.Config {
 		PublicBaseURL:         "https://cbt.example.id",
 		JWTSecret:             "jwt-test-secret-0123456789abcdef-0123456789abcdef",
 		SeedSuperAdminPass:    "correct horse battery staple",
-		DatabaseURL:           "postgres://runtime_admin:runtime-admin-pass@127.0.0.1:5432/flowcbt",
-		DatabaseAppURL:        "postgres://runtime_app:runtime-app-pass@127.0.0.1:5432/flowcbt",
+		DatabaseURL:           "postgres://runtime_admin:runtime-admin-pass@127.0.0.1:5432/nilayku",
+		DatabaseAppURL:        "postgres://runtime_app:runtime-app-pass@127.0.0.1:5432/nilayku",
 		SnapshotEncryptionKey: runtimeTestSnapshotKey,
 	}
 }

@@ -1,6 +1,6 @@
 // IndexedDB Area Siswa — offline-first dan terpartition per akun.
 //
-// Setiap akun memakai database sendiri. Database "flowcbt" lama hanya dipakai
+// Setiap akun memakai database sendiri. Database "nilayku" lama hanya dipakai
 // ketika belum ada identitas akun (migrasi/backward compatibility); login
 // siswa selalu membersihkan legacy DB sebelum membuat sesi baru. Dengan begitu
 // attempt, jawaban, antrean, dan foto akun A tidak dapat dibaca oleh akun B.
@@ -86,7 +86,7 @@ interface FlowDB extends DBSchema {
   }
 }
 
-const LEGACY_DB_NAME = 'flowcbt'
+const LEGACY_DB_NAME = 'nilayku'
 const DB_VERSION = 4
 const connections = new Map<string, Promise<IDBPDatabase<FlowDB>>>()
 
@@ -103,7 +103,7 @@ function accountPart(accountId: string): string {
 }
 
 export function studentDbName(accountId = getStudentAccountId()): string {
-  return accountId ? `flowcbt-student-${accountPart(accountId)}` : LEGACY_DB_NAME
+  return accountId ? `nilayku-student-${accountPart(accountId)}` : LEGACY_DB_NAME
 }
 
 function ensureIndex(store: any, name: string, keyPath: string): void {
@@ -293,7 +293,7 @@ export async function prepareStudentAccount(
 export async function clearStudentCaches(strict = false): Promise<void> {
   try {
     if (typeof caches === 'undefined') return
-    const owned = (key: string) => key.startsWith('flowcbt') ||
+    const owned = (key: string) => key.startsWith('nilayku') ||
       key.includes('attempt') || key.includes('grading') || key.includes('result')
     const keys = (await caches.keys()).filter(owned)
     const deleted = await Promise.all(keys.map(key => caches.delete(key)))

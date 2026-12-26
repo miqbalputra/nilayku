@@ -63,7 +63,7 @@ export default function ExamWizard() {
   const nav = useNavigate()
   const { session } = useAuth()
   const userKey = session?.kind === 'staff' ? session.userId || 'staff' : 'staff'
-  const storageKey = `flowcbt.exam-wizard.v1.${userKey}`
+  const storageKey = `nilayku.exam-wizard.v1.${userKey}`
   const storage = typeof window === 'undefined' ? undefined : window.sessionStorage
   const [initial] = useState(() => loadWizardState(storage, storageKey))
   const [step, setStep] = useState(initial.step)

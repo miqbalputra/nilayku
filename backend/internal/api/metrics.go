@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/reports"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/reports"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -139,15 +139,15 @@ func (m *httpMetrics) render() string {
 	})
 
 	var b strings.Builder
-	b.WriteString("# HELP flowcbt_http_requests_total Total permintaan HTTP berdasarkan route dan status.\n")
-	b.WriteString("# TYPE flowcbt_http_requests_total counter\n")
+	b.WriteString("# HELP nilayku_http_requests_total Total permintaan HTTP berdasarkan route dan status.\n")
+	b.WriteString("# TYPE nilayku_http_requests_total counter\n")
 	for _, k := range keys {
-		fmt.Fprintf(&b, "flowcbt_http_requests_total{method=%q,route=%q,status=%q} %d\n",
+		fmt.Fprintf(&b, "nilayku_http_requests_total{method=%q,route=%q,status=%q} %d\n",
 			escapeLabel(k.method), escapeLabel(k.route), escapeLabel(k.status), requests[k])
 	}
 
-	b.WriteString("# HELP flowcbt_http_request_duration_seconds Durasi permintaan HTTP.\n")
-	b.WriteString("# TYPE flowcbt_http_request_duration_seconds histogram\n")
+	b.WriteString("# HELP nilayku_http_request_duration_seconds Durasi permintaan HTTP.\n")
+	b.WriteString("# TYPE nilayku_http_request_duration_seconds histogram\n")
 	for _, k := range keys {
 		h, ok := durations[k]
 		if !ok {
@@ -155,18 +155,18 @@ func (m *httpMetrics) render() string {
 		}
 		prefix := fmt.Sprintf("method=%q,route=%q,status=%q", escapeLabel(k.method), escapeLabel(k.route), escapeLabel(k.status))
 		for i, upper := range durationBuckets {
-			fmt.Fprintf(&b, "flowcbt_http_request_duration_seconds_bucket{%s,le=%q} %d\n",
+			fmt.Fprintf(&b, "nilayku_http_request_duration_seconds_bucket{%s,le=%q} %d\n",
 				prefix, strconv.FormatFloat(upper, 'g', -1, 64), h.buckets[i])
 		}
-		fmt.Fprintf(&b, "flowcbt_http_request_duration_seconds_bucket{%s,le=\"+Inf\"} %d\n", prefix, h.count)
-		fmt.Fprintf(&b, "flowcbt_http_request_duration_seconds_sum{%s} %s\n",
+		fmt.Fprintf(&b, "nilayku_http_request_duration_seconds_bucket{%s,le=\"+Inf\"} %d\n", prefix, h.count)
+		fmt.Fprintf(&b, "nilayku_http_request_duration_seconds_sum{%s} %s\n",
 			prefix, strconv.FormatFloat(math.Round(h.sum*1e9)/1e9, 'g', -1, 64))
-		fmt.Fprintf(&b, "flowcbt_http_request_duration_seconds_count{%s} %d\n", prefix, h.count)
+		fmt.Fprintf(&b, "nilayku_http_request_duration_seconds_count{%s} %d\n", prefix, h.count)
 	}
 
-	b.WriteString("# HELP flowcbt_http_requests_in_flight Permintaan HTTP yang sedang diproses.\n")
-	b.WriteString("# TYPE flowcbt_http_requests_in_flight gauge\n")
-	fmt.Fprintf(&b, "flowcbt_http_requests_in_flight %d\n", inFlight)
+	b.WriteString("# HELP nilayku_http_requests_in_flight Permintaan HTTP yang sedang diproses.\n")
+	b.WriteString("# TYPE nilayku_http_requests_in_flight gauge\n")
+	fmt.Fprintf(&b, "nilayku_http_requests_in_flight %d\n", inFlight)
 	return b.String()
 }
 
@@ -207,8 +207,8 @@ func metricsHandler(metrics *httpMetrics, token string, a *app.App) http.Handler
 // membuka endpoint admin bisnis.
 func renderPoolMetrics(a *app.App) string {
 	var b strings.Builder
-	b.WriteString("# HELP flowcbt_db_pool_max_conns Kapasitas maksimum koneksi pool database.\n")
-	b.WriteString("# TYPE flowcbt_db_pool_max_conns gauge\n")
+	b.WriteString("# HELP nilayku_db_pool_max_conns Kapasitas maksimum koneksi pool database.\n")
+	b.WriteString("# TYPE nilayku_db_pool_max_conns gauge\n")
 	first := true
 	for _, item := range []struct {
 		name string
@@ -218,15 +218,15 @@ func renderPoolMetrics(a *app.App) string {
 		{name: "app", pool: db.SnapshotPoolMetrics(a.DB.App)},
 	} {
 		if item.pool != nil {
-			fmt.Fprintf(&b, "flowcbt_db_pool_max_conns{pool=%q} %d\n", item.name, item.pool.MaxConns)
+			fmt.Fprintf(&b, "nilayku_db_pool_max_conns{pool=%q} %d\n", item.name, item.pool.MaxConns)
 			first = false
 		}
 	}
 	if first {
 		return b.String()
 	}
-	b.WriteString("# HELP flowcbt_db_pool_acquired_conns Koneksi pool database yang sedang dipakai.\n")
-	b.WriteString("# TYPE flowcbt_db_pool_acquired_conns gauge\n")
+	b.WriteString("# HELP nilayku_db_pool_acquired_conns Koneksi pool database yang sedang dipakai.\n")
+	b.WriteString("# TYPE nilayku_db_pool_acquired_conns gauge\n")
 	for _, item := range []struct {
 		name string
 		pool *db.PoolMetrics
@@ -235,11 +235,11 @@ func renderPoolMetrics(a *app.App) string {
 		{name: "app", pool: db.SnapshotPoolMetrics(a.DB.App)},
 	} {
 		if item.pool != nil {
-			fmt.Fprintf(&b, "flowcbt_db_pool_acquired_conns{pool=%q} %d\n", item.name, item.pool.AcquiredConns)
+			fmt.Fprintf(&b, "nilayku_db_pool_acquired_conns{pool=%q} %d\n", item.name, item.pool.AcquiredConns)
 		}
 	}
-	b.WriteString("# HELP flowcbt_db_pool_empty_acquire_total Jumlah acquire yang harus menunggu koneksi kosong.\n")
-	b.WriteString("# TYPE flowcbt_db_pool_empty_acquire_total counter\n")
+	b.WriteString("# HELP nilayku_db_pool_empty_acquire_total Jumlah acquire yang harus menunggu koneksi kosong.\n")
+	b.WriteString("# TYPE nilayku_db_pool_empty_acquire_total counter\n")
 	for _, item := range []struct {
 		name string
 		pool *db.PoolMetrics
@@ -248,7 +248,7 @@ func renderPoolMetrics(a *app.App) string {
 		{name: "app", pool: db.SnapshotPoolMetrics(a.DB.App)},
 	} {
 		if item.pool != nil {
-			fmt.Fprintf(&b, "flowcbt_db_pool_empty_acquire_total{pool=%q} %d\n", item.name, item.pool.EmptyAcquireCountTotal)
+			fmt.Fprintf(&b, "nilayku_db_pool_empty_acquire_total{pool=%q} %d\n", item.name, item.pool.EmptyAcquireCountTotal)
 		}
 	}
 	return b.String()

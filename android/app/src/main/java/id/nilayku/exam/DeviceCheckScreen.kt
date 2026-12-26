@@ -1,4 +1,4 @@
-package id.flowcbt.exam
+package id.nilayku.exam
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -111,7 +111,7 @@ private fun rowsFor(status: DeviceStatus): List<CheckRow> = listOf(
 )
 
 @Composable
-fun FlowCBTTheme(content: @Composable () -> Unit) {
+fun NilaykuTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = androidx.compose.material3.lightColorScheme(
             primary = FlowPrimary,

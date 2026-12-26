@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -21,7 +21,7 @@ const (
 	// LogoutCSRFHeader adalah custom header yang memicu preflight pada browser
 	// cross-origin. Cookie SameSite tetap dipakai sebagai lapisan tambahan,
 	// bukan pengganti header ini.
-	LogoutCSRFHeader = "X-FlowCBT-Logout"
+	LogoutCSRFHeader = "X-Nilayku-Logout"
 	LogoutCSRFValue  = "1"
 	maxAuthBodyBytes = 64 << 10
 )
@@ -32,7 +32,7 @@ func ValidLogoutCSRF(r *http.Request) bool {
 }
 
 func LogoutCSRFError() *httpx.APIError {
-	return httpx.NewErr(http.StatusForbidden, "LOGOUT_CSRF_REQUIRED", "Header X-FlowCBT-Logout: 1 wajib pada logout")
+	return httpx.NewErr(http.StatusForbidden, "LOGOUT_CSRF_REQUIRED", "Header X-Nilayku-Logout: 1 wajib pada logout")
 }
 
 type refreshCredentialPair struct {

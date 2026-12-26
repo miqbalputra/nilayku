@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/cmd/internal/runtimeconfig"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
+	"nilayku/backend/cmd/internal/runtimeconfig"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
 )
 
 // migrateSeedWithAppURL adalah seam test; produksi meneruskan admin dan app
@@ -24,7 +24,7 @@ func migrateSeed(ctx context.Context, cfg *config.Config) error {
 	return migrateSeedWithAppURL(ctx, cfg.DatabaseURL, cfg.DatabaseAppURL, db.EmbeddedMigrations(), slog.Default())
 }
 
-// Seeder demo data FlowCBT — jalankan: go run ./cmd/seed
+// Seeder demo data Nilayku — jalankan: go run ./cmd/seed
 // Utilitas ini untuk development; deadline mencakup migrasi, koneksi, dan seed.
 func main() {
 	cfg := config.Load()

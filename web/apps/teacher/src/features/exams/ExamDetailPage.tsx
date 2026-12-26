@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Button, Card, Badge, Input, useToast, PageHeader, EmptyState, Icon, SkeletonList, Modal } from '@flowcbt/ui';
-import { fmtDateTime, statusLabel, statusTone } from '@flowcbt/shared';
+import { api, useApiQuery, QueryError } from '@nilayku/api-client';
+import { Button, Card, Badge, Input, useToast, PageHeader, EmptyState, Icon, SkeletonList, Modal } from '@nilayku/ui';
+import { fmtDateTime, statusLabel, statusTone } from '@nilayku/shared';
 
 // Detail ujian + aksi pengawas (FR-5.6/5.7): token, regenerasi, peserta, extend-time, reset, force-submit, pause/tutup.
 export default function ExamDetailPage() {

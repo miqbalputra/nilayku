@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/db"
+	"nilayku/backend/internal/db"
 )
 
 func TestGuestExamScopeMigrationIsAdditiveFailSafeAndEmbedded(t *testing.T) {

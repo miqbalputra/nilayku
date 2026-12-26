@@ -8,8 +8,8 @@ export type StaffGenerationSnapshot = {
 type StaffSessionStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 type StoredStaffSession = StaffGenerationSnapshot & { version: 1 }
 
-export const STAFF_SESSION_STORAGE_KEY = 'flowcbt.staff.session.v1'
-export const STAFF_SESSION_LOCK_NAME = 'flowcbt-staff-session'
+export const STAFF_SESSION_STORAGE_KEY = 'nilayku.staff.session.v1'
+export const STAFF_SESSION_LOCK_NAME = 'nilayku-staff-session'
 
 function browserStorage(): StaffSessionStorage | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage } catch { return null }

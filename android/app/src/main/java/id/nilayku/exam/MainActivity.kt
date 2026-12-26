@@ -1,4 +1,4 @@
-package id.flowcbt.exam
+package id.nilayku.exam
 
 import android.Manifest
 import android.content.Context
@@ -39,15 +39,15 @@ class MainActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            FlowCBTTheme {
-                FlowCBTExamApp()
+            NilaykuTheme {
+                NilaykuExamApp()
             }
         }
     }
 }
 
 @Composable
-private fun FlowCBTExamApp() {
+private fun NilaykuExamApp() {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var status by remember { mutableStateOf(DeviceReadiness.evaluate(context)) }

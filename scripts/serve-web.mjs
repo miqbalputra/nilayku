@@ -1,5 +1,5 @@
 // Menyajikan build produksi Vite (dist) dengan proxy API & security header.
-// Dipakai untuk menjalankan FlowCBT di VPS tanpa nginx:
+// Dipakai untuk menjalankan Nilayku di VPS tanpa nginx:
 //   ROOT=frontend/dist PORT=5173 node scripts/serve-web.mjs
 //   ROOT=frontend/dist PORT=5174 node scripts/serve-web.mjs
 import { createServer, request as httpRequest } from 'node:http';

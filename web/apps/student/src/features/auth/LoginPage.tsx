@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { api, setAccessToken, setRefreshToken } from '@flowcbt/api-client';
-import { Button, Input, useToast, Icon, AuthLayout } from '@flowcbt/ui';
+import { api, setAccessToken, setRefreshToken } from '@nilayku/api-client';
+import { Button, Input, useToast, Icon, AuthLayout } from '@nilayku/ui';
 
 export default function LoginPage() {
   const nav = useNavigate();
@@ -17,8 +17,8 @@ export default function LoginPage() {
       setAccessToken(r.tokens.access_token);
       setRefreshToken(r.tokens.refresh_token);
       try {
-        if (r.student?.name) localStorage.setItem('flowcbt-student-name', r.student.name);
-        localStorage.setItem('flowcbt-tenant-code', form.tenant_code);
+        if (r.student?.name) localStorage.setItem('nilayku-student-name', r.student.name);
+        localStorage.setItem('nilayku-tenant-code', form.tenant_code);
       } catch { /* localStorage tidak tersedia */ }
       nav('/exams');
     } catch (err: any) {
@@ -38,7 +38,7 @@ export default function LoginPage() {
         'Jawaban tersimpan otomatis di perangkat dan tersinkron saat online.',
         'Soal tampil nyaman dengan pengaturan ukuran teks dan mode gelap.',
       ]}
-      asideFoot="FlowCBT · Ujian siswa"
+      asideFoot="Nilayku · Ujian siswa"
       footer={<>Tidak punya akun? <Link to="/guest">Masuk dengan kode ujian</Link></>}
     >
         <form onSubmit={submit} style={{ display: 'grid', gap: 14 }}>

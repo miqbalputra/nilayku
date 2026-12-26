@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/xuri/excelize/v2"
@@ -139,7 +139,7 @@ func (m *Module) loadRekapRows(r *http.Request, tenantID, examID string) (string
 // exportRekapSpreadsheet streaming ke temporary file; error query/tulis ditangani
 // sebelum header HTTP, dan network backpressure tidak menahan transaksi DB.
 func (m *Module) exportRekapSpreadsheet(w http.ResponseWriter, r *http.Request, tenantID, examID, format string) {
-	tmp, err := os.CreateTemp("", "flowcbt-rekap-export-*")
+	tmp, err := os.CreateTemp("", "nilayku-rekap-export-*")
 	if err != nil {
 		httpx.Error(w, err)
 		return
@@ -356,7 +356,7 @@ func writeXLSX(w http.ResponseWriter, filename string, header []string, data [][
 			return
 		}
 	}
-	tmp, err := os.CreateTemp("", "flowcbt-rekap-*.xlsx")
+	tmp, err := os.CreateTemp("", "nilayku-rekap-*.xlsx")
 	if err != nil {
 		httpx.Error(w, err)
 		return

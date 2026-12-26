@@ -1,15 +1,15 @@
 [Unit]
-Description=FlowCBT watchdog HTTP health/ready dan pg_isready network
+Description=Nilayku watchdog HTTP health/ready dan pg_isready network
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=flowcbt
-Group=flowcbt
-EnvironmentFile=-/opt/flowcbt/flowcbt.env
-Environment=WATCHDOG_STATUS_FILE=/opt/flowcbt/data/status.txt
-ExecStart=/opt/flowcbt/bin/watchdog.sh
+User=nilayku
+Group=nilayku
+EnvironmentFile=-/opt/nilayku/nilayku.env
+Environment=WATCHDOG_STATUS_FILE=/opt/nilayku/data/status.txt
+ExecStart=/opt/nilayku/bin/watchdog.sh
 TimeoutStartSec=45
 TimeoutStopSec=10
 UMask=0077
@@ -31,4 +31,4 @@ RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 CapabilityBoundingSet=
 AmbientCapabilities=
 LockPersonality=true
-ReadWritePaths=/opt/flowcbt/data
+ReadWritePaths=/opt/nilayku/data

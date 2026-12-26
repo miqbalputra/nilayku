@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import { getAccessToken, SESSION_END_EVENT } from '@flowcbt/api-client';
+import { getAccessToken, SESSION_END_EVENT } from '@nilayku/api-client';
 import Layout from './layout';
 import LoginPage from './features/auth/LoginPage';
 import RegisterPage from './features/auth/RegisterPage';

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -168,7 +168,7 @@ func canonicalSyncJSON(raw json.RawMessage) json.RawMessage {
 }
 
 func syncEventClientHash(ev syncEventReq) ([]byte, error) {
-	return syncEventClientHashForDomain(ev, "flowcbt/attempt-event/v1")
+	return syncEventClientHashForDomain(ev, "nilayku/attempt-event/v1")
 }
 
 // syncEventClientHashForDomain memisahkan fingerprint queue dan direct. Domain

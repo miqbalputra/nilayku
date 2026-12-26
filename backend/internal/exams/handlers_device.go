@@ -1,4 +1,4 @@
-// handlers_device.go — kesiapan perangkat APK Android FlowCBT.
+// handlers_device.go — kesiapan perangkat APK Android Nilayku.
 // Hanya menyimpan status boolean/alasan; tidak menyimpan koordinat GPS, daftar
 // aplikasi, atau data pribadi lain. Keputusan siap/tidak dihitung server.
 package exams
@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )
 
 const (
-	androidClientUAMarker   = "FlowCBTAndroid/"
+	androidClientUAMarker   = "NilaykuAndroid/"
 	androidReadinessMaxAge  = time.Hour
 	deviceReadinessMaxAppKV = 64
 )
@@ -49,18 +49,18 @@ type deviceReadinessResult struct {
 	CheckedAt time.Time `json:"checked_at"`
 }
 
-func isFlowCBTAndroidRequest(r *http.Request) bool {
+func isNilaykuAndroidRequest(r *http.Request) bool {
 	if r == nil {
 		return false
 	}
-	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(r.Header.Get("X-FlowCBT-Client"))), "android/") {
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(r.Header.Get("X-Nilayku-Client"))), "android/") {
 		return true
 	}
 	return strings.Contains(r.UserAgent(), androidClientUAMarker)
 }
 
 func isMobileBrowserRequest(r *http.Request) bool {
-	if r == nil || isFlowCBTAndroidRequest(r) {
+	if r == nil || isNilaykuAndroidRequest(r) {
 		return false
 	}
 	ua := strings.ToLower(r.UserAgent())
@@ -78,7 +78,7 @@ func ensureAndroidDeviceGate(ctx context.Context, tx pgx.Tx, ac AntiCheat, sid s
 	if !ac.RequireAndroidApp {
 		return nil
 	}
-	if isFlowCBTAndroidRequest(r) {
+	if isNilaykuAndroidRequest(r) {
 		var ready bool
 		if err := tx.QueryRow(ctx, `
 			SELECT EXISTS (
@@ -112,7 +112,7 @@ func (m *Module) reportDeviceReadiness(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, httpx.ErrUnauthorized)
 		return
 	}
-	if !isFlowCBTAndroidRequest(r) {
+	if !isNilaykuAndroidRequest(r) {
 		httpx.Error(w, httpx.NewErr(http.StatusForbidden, "ANDROID_APP_REQUIRED",
 			"Laporan kesiapan perangkat hanya diterima dari aplikasi Android Nilayku."))
 		return

@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 const (

@@ -1,8 +1,8 @@
 [Unit]
-Description=Jalankan backup FlowCBT tiap hari 02:30
+Description=Jalankan backup Nilayku tiap hari 02:30
 
 [Timer]
-Unit=flowcbt-backup.service
+Unit=nilayku-backup.service
 OnCalendar=*-*-* 02:30:00
 Persistent=true
 AccuracySec=1min

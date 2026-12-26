@@ -3,7 +3,7 @@
 // - reducer last-write-wins by seq (FR-7.4)
 // - jam monotonic terkalibrasi server (FR-7.5)
 // - submit offline → pending_sync (AC-4)
-import type { SyncEvent } from '@flowcbt/shared';
+import type { SyncEvent } from '@nilayku/shared';
 
 export interface OutboxStore {
   getAll(attemptId: string): Promise<SyncEvent[]>;

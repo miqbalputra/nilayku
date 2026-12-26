@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/ctxinfo"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/ctxinfo"
 
 	"github.com/go-chi/chi/v5"
 )

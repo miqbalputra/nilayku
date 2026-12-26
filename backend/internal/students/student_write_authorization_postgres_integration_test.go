@@ -16,12 +16,12 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -49,16 +49,16 @@ type studentWritePGFixture struct {
 	module             *Module
 	schemaSQL          string
 	roleSQL            string
-	dropFlowCBTAppRole bool
+	dropNilaykuAppRole bool
 }
 
 // newStudentWritePGFixture memerlukan DATABASE DISPOSABLE. Tidak ada fallback
 // DSN lokal/default: schema dan role unik selalu dibuat lalu dihapus.
 func newStudentWritePGFixture(t *testing.T, ctx context.Context) *studentWritePGFixture {
 	t.Helper()
-	dsn := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_DSN ke PostgreSQL disposable untuk student write concurrency integration")
+		t.Skip("set NILAYKU_TEST_POSTGRES_DSN ke PostgreSQL disposable untuk student write concurrency integration")
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {
 		t.Fatal(err)
@@ -89,8 +89,8 @@ func newStudentWritePGFixture(t *testing.T, ctx context.Context) *studentWritePG
 		defer cancel()
 		_, _ = admin.Exec(cleanupCtx, fmt.Sprintf(`DROP SCHEMA IF EXISTS %s CASCADE`, fixture.schemaSQL))
 		_, _ = admin.Exec(cleanupCtx, fmt.Sprintf(`DROP ROLE IF EXISTS %s`, fixture.roleSQL))
-		if fixture.dropFlowCBTAppRole {
-			_, _ = admin.Exec(cleanupCtx, `DROP ROLE IF EXISTS flowcbt_app`)
+		if fixture.dropNilaykuAppRole {
+			_, _ = admin.Exec(cleanupCtx, `DROP ROLE IF EXISTS nilayku_app`)
 		}
 		_ = admin.Close(context.Background())
 	})
@@ -105,15 +105,15 @@ func newStudentWritePGFixture(t *testing.T, ctx context.Context) *studentWritePG
 	}
 	// Migration 0011 menyebut role bootstrap global secara eksplisit. Buat hanya
 	// bila absent; cleanup tidak boleh menghapus role yang sudah dimiliki caller.
-	var flowCBTAppRoleExists bool
-	if err := admin.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='flowcbt_app')`).Scan(&flowCBTAppRoleExists); err != nil {
+	var nilaykuAppRoleExists bool
+	if err := admin.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='nilayku_app')`).Scan(&nilaykuAppRoleExists); err != nil {
 		t.Fatal(err)
 	}
-	if !flowCBTAppRoleExists {
-		if _, err := admin.Exec(ctx, `CREATE ROLE flowcbt_app WITH NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS`); err != nil {
+	if !nilaykuAppRoleExists {
+		if _, err := admin.Exec(ctx, `CREATE ROLE nilayku_app WITH NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS`); err != nil {
 			t.Fatal(err)
 		}
-		fixture.dropFlowCBTAppRole = true
+		fixture.dropNilaykuAppRole = true
 	}
 	migrations := db.EmbeddedMigrations()
 	names := make([]string, 0, len(migrations))

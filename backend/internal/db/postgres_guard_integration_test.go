@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -23,20 +23,20 @@ import (
 // dengan admin SUPERUSER. Jangan arahkan ke production atau cluster bersama:
 // test membuat/menghapus database dan role unik serta mengubah atribut role itu.
 func TestPostgresRoleGuardAndRLSIntegration(t *testing.T) {
-	adminURL := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_ADMIN_URL"))
+	adminURL := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_ADMIN_URL"))
 	if adminURL == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_ADMIN_URL ke disposable PostgreSQL untuk integration test")
+		t.Skip("set NILAYKU_TEST_POSTGRES_ADMIN_URL ke disposable PostgreSQL untuk integration test")
 	}
 	if err := testutil.RequireDisposablePostgres(adminURL); err != nil {
 		t.Fatal(err)
 	}
 	baseURL, err := url.Parse(adminURL)
 	if err != nil || baseURL.Hostname() == "" || (baseURL.Scheme != "postgres" && baseURL.Scheme != "postgresql") {
-		t.Fatalf("FLOWCBT_TEST_POSTGRES_ADMIN_URL harus berupa PostgreSQL URL absolut: %v", err)
+		t.Fatalf("NILAYKU_TEST_POSTGRES_ADMIN_URL harus berupa PostgreSQL URL absolut: %v", err)
 	}
 	suffix := integrationRandomSuffix(t)
-	databaseName := "flowcbt_guard_" + suffix
-	roleName := "flowcbt_app_" + suffix
+	databaseName := "nilayku_guard_" + suffix
+	roleName := "nilayku_app_" + suffix
 	password := integrationRandomSuffix(t) + integrationRandomSuffix(t)
 	adminTempURL := integrationURLForDatabase(baseURL, databaseName, "", "")
 	appURL := integrationURLForDatabase(baseURL, databaseName, roleName, password)

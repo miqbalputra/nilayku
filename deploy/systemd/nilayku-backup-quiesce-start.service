@@ -1,14 +1,14 @@
 [Unit]
-Description=FlowCBT backup quiesce stop — hanya worker dan API fixed
+Description=Nilayku backup quiesce start — pulihkan hanya writer yang semula active
 
 [Service]
 Type=oneshot
 User=root
 Group=root
-Environment=QUIESCE_STATE_DIR=/var/lib/flowcbt-backup-quiesce
-StateDirectory=flowcbt-backup-quiesce
+Environment=QUIESCE_STATE_DIR=/var/lib/nilayku-backup-quiesce
+StateDirectory=nilayku-backup-quiesce
 StateDirectoryMode=0700
-ExecStart=/opt/flowcbt/bin/backup-db.sh --quiesce-stop
+ExecStart=/opt/nilayku/bin/backup-db.sh --quiesce-start
 TimeoutStartSec=60
 TimeoutStopSec=30
 UMask=0077
@@ -27,4 +27,4 @@ RestrictAddressFamilies=AF_UNIX
 CapabilityBoundingSet=
 AmbientCapabilities=
 LockPersonality=true
-ReadWritePaths=/var/lib/flowcbt-backup-quiesce
+ReadWritePaths=/var/lib/nilayku-backup-quiesce

@@ -17,14 +17,14 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/students"
-	"flowcbt/backend/internal/testutil"
-	"flowcbt/backend/internal/users"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/students"
+	"nilayku/backend/internal/testutil"
+	"nilayku/backend/internal/users"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
@@ -62,9 +62,9 @@ func logoutFlowRequestWithCookie(
 }
 
 func TestPostgreSQLExpiredAccessLogoutRefreshFlow(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
+		t.Skip("set NILAYKU_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {
 		t.Fatal(err)
@@ -174,8 +174,8 @@ func TestPostgreSQLExpiredAccessLogoutRefreshFlow(t *testing.T) {
 		sid             string
 		wantRefreshCode string
 	}{
-		{name: "staff", router: staffRouter, logoutPath: "/auth/logout", refreshPath: "/auth/refresh", rawToken: "staff-raw-refresh", subjectID: userID, otherSubjectID: otherUserID, cookieName: "flowcbt_rt", typ: "staff", role: "owner", sid: "staff-sid", wantRefreshCode: "TOKEN_INVALID"},
-		{name: "student", router: studentRouter, logoutPath: "/student/auth/logout", refreshPath: "/student/auth/refresh", rawToken: "student-raw-refresh", subjectID: studentID, otherSubjectID: otherStudentID, cookieName: "flowcbt_student_rt", typ: "student", role: "student", sid: studentID, wantRefreshCode: "TOKEN_REUSE_DETECTED"},
+		{name: "staff", router: staffRouter, logoutPath: "/auth/logout", refreshPath: "/auth/refresh", rawToken: "staff-raw-refresh", subjectID: userID, otherSubjectID: otherUserID, cookieName: "nilayku_rt", typ: "staff", role: "owner", sid: "staff-sid", wantRefreshCode: "TOKEN_INVALID"},
+		{name: "student", router: studentRouter, logoutPath: "/student/auth/logout", refreshPath: "/student/auth/refresh", rawToken: "student-raw-refresh", subjectID: studentID, otherSubjectID: otherStudentID, cookieName: "nilayku_student_rt", typ: "student", role: "student", sid: studentID, wantRefreshCode: "TOKEN_REUSE_DETECTED"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var tokenID int64
@@ -267,9 +267,9 @@ func TestPostgreSQLExpiredAccessLogoutRefreshFlow(t *testing.T) {
 }
 
 func TestPostgreSQLLogoutOppositeSubjectOrder(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
+		t.Skip("set NILAYKU_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {
 		t.Fatal(err)

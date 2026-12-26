@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
-const mockKey = '__flowcbtSubmitRecoveryTest'
+const mockKey = '__nilaykuSubmitRecoveryTest'
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -75,29 +75,29 @@ function recoveryHarness(state, submitAttempt) {
 }
 
 const dependencyMock = {
-  name: 'flowcbt-submit-recovery-test-dependencies',
+  name: 'nilayku-submit-recovery-test-dependencies',
   enforce: 'pre',
   resolveId(source, importer) {
     if (!importer?.includes('/src/siswa/lib/submit-recovery.ts')) return null
-    if (source === '../db') return '\0flowcbt-test-db'
-    if (source === './student-api') return '\0flowcbt-test-student-api'
-    if (source === './sync') return '\0flowcbt-test-sync'
+    if (source === '../db') return '\0nilayku-test-db'
+    if (source === './student-api') return '\0nilayku-test-student-api'
+    if (source === './sync') return '\0nilayku-test-sync'
     return null
   },
   load(id) {
-    if (id === '\0flowcbt-test-db') return `
+    if (id === '\0nilayku-test-db') return `
       const mock = () => globalThis.${mockKey}
       export const getDurableSubmitState = (...args) => mock().getDurableSubmitState(...args)
       export const ensureDurableSubmit = (...args) => mock().ensureDurableSubmit(...args)
       export const commitSubmitResult = (...args) => mock().commitSubmitResult(...args)
       export const resolveNonSubmitRowsAfterFinal = (...args) => mock().resolveNonSubmitRowsAfterFinal(...args)
     `
-    if (id === '\0flowcbt-test-student-api') return `
+    if (id === '\0nilayku-test-student-api') return `
       const mock = () => globalThis.${mockKey}
       export const getAttemptStatus = (...args) => mock().getAttemptStatus(...args)
       export const submitAttempt = (...args) => mock().submitAttempt(...args)
     `
-    if (id === '\0flowcbt-test-sync') return `
+    if (id === '\0nilayku-test-sync') return `
       const mock = () => globalThis.${mockKey}
       export const flushAndWait = (...args) => mock().flushAndWait(...args)
       export const getQueueSnapshot = (...args) => mock().getQueueSnapshot(...args)
@@ -239,8 +239,8 @@ test('submitAttempt mengirim client_elapsed_ms dan submitSafe tidak menebak zero
     const access = token('student-a')
     api.setTokens(access, 'refresh-a', 'student')
     api.setStudentAccount('student-a')
-    globalThis.localStorage.setItem('flowcbt.student.generation', '7')
-    globalThis.localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-a')
+    globalThis.localStorage.setItem('nilayku.student.generation', '7')
+    globalThis.localStorage.setItem('nilayku.student.auth_nonce', 'nonce-a')
     session.captureStudentTabBinding()
     const requests = []
     globalThis.fetch = async (url, init) => {

@@ -7,7 +7,7 @@ import { collectOfflinePrecacheFiles, filterOfflinePrecacheEntries } from './src
 
 let offlineJavaScript: Set<string> | undefined
 const offlineGraphPlugin: Plugin = {
-  name: 'flowcbt-offline-precache-graph',
+  name: 'nilayku-offline-precache-graph',
   apply: 'build',
   buildStart() { offlineJavaScript = undefined },
   generateBundle(_options, bundle) {
@@ -45,7 +45,7 @@ export default defineConfig({
         ],
       },
       manifest: {
-        id: 'flowcbt-siswa',
+        id: 'nilayku-siswa',
         name: 'Nilayku Siswa',
         short_name: 'Nilayku',
         description: 'Nilayku — Ujian tenang, nilai jelas. Ujian online yang tetap jalan walau internet putus.',

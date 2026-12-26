@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restore FlowCBT ke stage DB/media baru melalui libpq langsung.
+# Restore Nilayku ke stage DB/media baru melalui libpq langsung.
 #
 # Pemakaian:
 #   deploy/restore-db.sh <file-backup.sql.gz> --target-db <db_baru> --yes
@@ -31,7 +31,7 @@
 # yang mendapat exception pada SEMUA environment; localhost/DNS/nonkanonik tidak.
 # APP_ENV tidak mengubah keputusan dan disable tetap ditolak. Seluruh PG* ambient
 # dibersihkan sebelum validasi; secret legacy ditangkap non-exported lalu dipasang
-# eksplisit setelah validasi. RESTORE_DB_USER default flowcbt_admin adalah role admin
+# eksplisit setelah validasi. RESTORE_DB_USER default nilayku_admin adalah role admin
 # terpisah dari role backup terbatas. RESTORE_DB_PASSWORD_FILE/RESTORE_DB_PASSWORD
 # atau DB_PASSWORD_FILE/DB_PASSWORD/PGPASSFILE menyediakan credential. PGPASSFILE
 # eksternal harus owner-only (0600/lebih restriktif); semua group/world bits ditolak
@@ -48,11 +48,11 @@ umask 077
 # Bersihkan seluruh PG* ambient sebelum argument/TLS/artefak/DB diproses.
 # Secret legacy dan executable override yang disengaja ditangkap non-exported;
 # hanya nilai yang divalidasi kemudian boleh dipasang untuk libpq.
-FLOWCBT_PGPASSFILE_INPUT=${PGPASSFILE-}
-FLOWCBT_PGPASSWORD_INPUT=${PGPASSWORD-}
-FLOWCBT_PG_ISREADY_BIN_INPUT=${PG_ISREADY_BIN-}
-export -n FLOWCBT_PGPASSFILE_INPUT FLOWCBT_PGPASSWORD_INPUT \
-  FLOWCBT_PG_ISREADY_BIN_INPUT
+NILAYKU_PGPASSFILE_INPUT=${PGPASSFILE-}
+NILAYKU_PGPASSWORD_INPUT=${PGPASSWORD-}
+NILAYKU_PG_ISREADY_BIN_INPUT=${PG_ISREADY_BIN-}
+export -n NILAYKU_PGPASSFILE_INPUT NILAYKU_PGPASSWORD_INPUT \
+  NILAYKU_PG_ISREADY_BIN_INPUT
 sanitize_libpq_ambient() {
   local name
   local -a pg_names=()
@@ -62,8 +62,8 @@ sanitize_libpq_ambient() {
   done
 }
 sanitize_libpq_ambient
-PG_ISREADY_BIN=${FLOWCBT_PG_ISREADY_BIN_INPUT:-pg_isready}
-unset FLOWCBT_PG_ISREADY_BIN_INPUT
+PG_ISREADY_BIN=${NILAYKU_PG_ISREADY_BIN_INPUT:-pg_isready}
+unset NILAYKU_PG_ISREADY_BIN_INPUT
 
 FILE=""
 TARGET=""
@@ -205,13 +205,13 @@ FILE=$(readlink -f -- "$FILE")
 
 DB_HOST=${DB_HOST:-127.0.0.1}
 DB_PORT=${DB_PORT:-5433}
-DB_NAME=${DB_NAME:-${BACKUP_DB_NAME:-flowcbt}}
+DB_NAME=${DB_NAME:-${BACKUP_DB_NAME:-nilayku}}
 DB_SSLMODE=${DB_SSLMODE:-require}
 DB_SSLROOTCERT=${DB_SSLROOTCERT:-}
 DB_SSLCERT=${DB_SSLCERT:-}
 DB_SSLKEY=${DB_SSLKEY:-}
 DB_CONNECT_TIMEOUT=${DB_CONNECT_TIMEOUT:-10}
-RESTORE_DB_USER=${RESTORE_DB_USER:-flowcbt_admin}
+RESTORE_DB_USER=${RESTORE_DB_USER:-nilayku_admin}
 RESTORE_DB_OWNER=${RESTORE_DB_OWNER:-$RESTORE_DB_USER}
 RESTORE_MAINTENANCE_DB=${RESTORE_MAINTENANCE_DB:-postgres}
 SOURCE_DB=${RESTORE_SOURCE_DB:-$DB_NAME}
@@ -289,7 +289,7 @@ setup_db_env() {
   unset PGHOSTADDR PGOPTIONS PGSERVICE PGSERVICEFILE PGREQUIRESSL PGTARGETSESSIONATTRS
   export PGHOST="$DB_HOST" PGPORT="$DB_PORT" \
     PGDATABASE="$RESTORE_MAINTENANCE_DB" PGUSER="$RESTORE_DB_USER" \
-    PGAPPNAME="flowcbt-restore"
+    PGAPPNAME="nilayku-restore"
   export PGSSLMODE="$DB_SSLMODE"
   export PGCONNECT_TIMEOUT="$DB_CONNECT_TIMEOUT"
   if [[ -n "$DB_SSLROOTCERT" ]]; then
@@ -308,9 +308,9 @@ setup_db_env() {
     unset PGSSLKEY
   fi
 
-  if [[ -n "$FLOWCBT_PGPASSFILE_INPUT" ]]; then
+  if [[ -n "$NILAYKU_PGPASSFILE_INPUT" ]]; then
     # Input disengaja diverifikasi terlebih dahulu, baru dipasang eksplisit.
-    PGPASSFILE=$FLOWCBT_PGPASSFILE_INPUT
+    PGPASSFILE=$NILAYKU_PGPASSFILE_INPUT
     [[ -f "$PGPASSFILE" && -r "$PGPASSFILE" && ! -L "$PGPASSFILE" ]] || \
       fail "PGPASSFILE harus regular file readable dan bukan symlink"
     mode=$(stat -c '%a' "$PGPASSFILE")
@@ -321,7 +321,7 @@ setup_db_env() {
     return 0
   fi
   password_file=${RESTORE_DB_PASSWORD_FILE:-${DB_PASSWORD_FILE:-}}
-  password=${RESTORE_DB_PASSWORD:-${DB_PASSWORD:-${FLOWCBT_PGPASSWORD_INPUT:-}}}
+  password=${RESTORE_DB_PASSWORD:-${DB_PASSWORD:-${NILAYKU_PGPASSWORD_INPUT:-}}}
   if [[ -n "$password_file" ]]; then
     [[ -f "$password_file" && -r "$password_file" && ! -L "$password_file" ]] || \
       fail "RESTORE_DB_PASSWORD_FILE harus regular file readable dan bukan symlink"
@@ -333,7 +333,7 @@ setup_db_env() {
       fail "file password kosong"
   fi
   if [[ -n "$password" ]]; then
-    PGPASS_TMP=$(mktemp "${TMPDIR:-/tmp}/flowcbt-restore-pgpass.XXXXXX")
+    PGPASS_TMP=$(mktemp "${TMPDIR:-/tmp}/nilayku-restore-pgpass.XXXXXX")
     chmod 600 "$PGPASS_TMP"
     # Database '*' diperlukan karena restore memakai maintenance DB dan target.
     # Format: host:port:database:user:password; user tetap eksplisit.
@@ -465,7 +465,7 @@ else
 fi
 [[ -f "$DUMP_FILE" && -r "$DUMP_FILE" && ! -L "$DUMP_FILE" ]] || \
   fail "dump yang dinyatakan manifest hilang/tidak aman: $DUMP_FILE"
-WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/flowcbt-restore.XXXXXX")
+WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/nilayku-restore.XXXXXX")
 chmod 700 "$WORK_DIR"
 DUMP_ARCHIVE="$WORK_DIR/dump.sql.gz"
 cp -- "$DUMP_FILE" "$DUMP_ARCHIVE" || fail "dump tidak dapat disnapshot"

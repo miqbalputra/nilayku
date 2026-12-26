@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 
 	"github.com/jackc/pgx/v5/pgconn"
 )

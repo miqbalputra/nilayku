@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 func t8TestDSN(user, password, host, port, database string) string {
@@ -71,58 +71,58 @@ func assertT8ConnectRejectedBeforeDial(t *testing.T, want string, build func(por
 func TestT8ConnectRejectsEndpointMismatchAndAmbientBeforeDial(t *testing.T) {
 	t.Run("different host", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "endpoint", func(port string) (string, string) {
-			return t8TestDSN("admin_user", "admin-secret", "127.0.0.1", port, "flowcbt"),
-				t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.2", port, "flowcbt")
+			return t8TestDSN("admin_user", "admin-secret", "127.0.0.1", port, "nilayku"),
+				t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.2", port, "nilayku")
 		})
 	})
 	t.Run("host case alias", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "endpoint", func(port string) (string, string) {
-			return t8TestDSN("admin_user", "admin-secret", "localhost", port, "flowcbt"),
-				t8TestDSN("flowcbt_app", "app-secret-123", "LOCALHOST", port, "flowcbt")
+			return t8TestDSN("admin_user", "admin-secret", "localhost", port, "nilayku"),
+				t8TestDSN("nilayku_app", "app-secret-123", "LOCALHOST", port, "nilayku")
 		})
 	})
 	t.Run("host trailing dot alias", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "endpoint", func(port string) (string, string) {
-			return t8TestDSN("admin_user", "admin-secret", "127.0.0.1", port, "flowcbt"),
-				t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.1.", port, "flowcbt")
+			return t8TestDSN("admin_user", "admin-secret", "127.0.0.1", port, "nilayku"),
+				t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.1.", port, "nilayku")
 		})
 	})
 	t.Run("different database", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "database", func(port string) (string, string) {
-			return t8TestDSN("admin_user", "admin-secret", "127.0.0.1", port, "flowcbt"),
-				t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.1", port, "other")
+			return t8TestDSN("admin_user", "admin-secret", "127.0.0.1", port, "nilayku"),
+				t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.1", port, "other")
 		})
 	})
 	t.Run("fallback", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "host", func(port string) (string, string) {
-			admin := fmt.Sprintf("postgres://admin_user:admin-secret@127.0.0.1:%[1]s,127.0.0.1:%[1]s/flowcbt?sslmode=disable", port)
-			return admin, t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.1", port, "flowcbt")
+			admin := fmt.Sprintf("postgres://admin_user:admin-secret@127.0.0.1:%[1]s,127.0.0.1:%[1]s/nilayku?sslmode=disable", port)
+			return admin, t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.1", port, "nilayku")
 		})
 	})
 	t.Run("empty host with ambient PGHOST", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "host", func(port string) (string, string) {
 			t.Setenv("PGHOST", "127.0.0.1")
 			t.Setenv("PGPORT", port)
-			admin := fmt.Sprintf("postgres://admin_user:admin-secret@:%s/flowcbt?sslmode=disable", port)
-			return admin, t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.1", port, "flowcbt")
+			admin := fmt.Sprintf("postgres://admin_user:admin-secret@:%s/nilayku?sslmode=disable", port)
+			return admin, t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.1", port, "nilayku")
 		})
 	})
 	t.Run("empty port with ambient PGPORT", func(t *testing.T) {
 		assertT8ConnectRejectedBeforeDial(t, "port", func(port string) (string, string) {
 			t.Setenv("PGHOST", "127.0.0.1")
 			t.Setenv("PGPORT", port)
-			admin := "postgres://admin_user:admin-secret@127.0.0.1:/flowcbt?sslmode=disable"
-			return admin, t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.1", port, "flowcbt")
+			admin := "postgres://admin_user:admin-secret@127.0.0.1:/nilayku?sslmode=disable"
+			return admin, t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.1", port, "nilayku")
 		})
 	})
 }
 
 func TestT8EffectiveAdminAppComparisonValidControl(t *testing.T) {
-	admin, err := config.ParseEffectivePostgresConfig(t8TestDSN("admin_user", "admin-secret", "127.0.0.1", "5432", "flowcbt"))
+	admin, err := config.ParseEffectivePostgresConfig(t8TestDSN("admin_user", "admin-secret", "127.0.0.1", "5432", "nilayku"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	app, err := config.ParseEffectivePostgresConfig(t8TestDSN("flowcbt_app", "app-secret-123", "127.0.0.1", "5432", "flowcbt"))
+	app, err := config.ParseEffectivePostgresConfig(t8TestDSN("nilayku_app", "app-secret-123", "127.0.0.1", "5432", "nilayku"))
 	if err != nil {
 		t.Fatal(err)
 	}

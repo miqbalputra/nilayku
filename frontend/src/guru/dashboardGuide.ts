@@ -2,7 +2,7 @@
  *  Murni dihitung dari data dashboard yang sudah ada, sehingga tidak ada
  *  status onboarding yang bisa berbohong atau perlu disimpan di server. */
 
-export const GUIDE_DISMISS_KEY = 'flowcbt.guru.mulai-disini.v1'
+export const GUIDE_DISMISS_KEY = 'nilayku.guru.mulai-disini.v1'
 
 export type DashboardGuideData = {
   classes_count?: unknown

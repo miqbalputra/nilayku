@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api } from '@flowcbt/api-client';
-import { Button, Card, Badge, ConnectionBadge, Icon } from '@flowcbt/ui';
+import { api } from '@nilayku/api-client';
+import { Button, Card, Badge, ConnectionBadge, Icon } from '@nilayku/ui';
 import { db } from '../offline/db';
 import { drainOutbox } from '../offline/engine';
 

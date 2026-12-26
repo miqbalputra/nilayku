@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/examaccess"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/examaccess"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )

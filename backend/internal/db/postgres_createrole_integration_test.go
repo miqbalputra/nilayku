@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -40,9 +40,9 @@ type createroleRoleState struct {
 }
 
 func TestPostgresNonSuperuserBootstrapIntegration(t *testing.T) {
-	adminURL := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_ADMIN_URL"))
+	adminURL := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_ADMIN_URL"))
 	if adminURL == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_ADMIN_URL ke disposable PostgreSQL superuser untuk provisioning non-superuser")
+		t.Skip("set NILAYKU_TEST_POSTGRES_ADMIN_URL ke disposable PostgreSQL superuser untuk provisioning non-superuser")
 	}
 	if err := testutil.RequireDisposablePostgres(adminURL); err != nil {
 		t.Fatal(err)
@@ -169,9 +169,9 @@ func newCreateroleScenario(t *testing.T, superURL string, baseURL *url.URL) *cre
 	suffix := integrationRandomSuffix(t)
 	s := &createroleScenario{
 		superURL: superURL, baseURL: baseURL,
-		adminRole:     "flowcbt_admin_" + suffix,
-		appRole:       "flowcbt_app_" + suffix,
-		database:      "flowcbt_ns_" + suffix,
+		adminRole:     "nilayku_admin_" + suffix,
+		appRole:       "nilayku_app_" + suffix,
+		database:      "nilayku_ns_" + suffix,
 		adminPassword: integrationRandomSuffix(t) + integrationRandomSuffix(t),
 		appPassword:   integrationRandomSuffix(t) + integrationRandomSuffix(t),
 	}

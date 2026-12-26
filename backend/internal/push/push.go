@@ -10,10 +10,10 @@ import (
 	"net/http"
 	"strings"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/SherClockHolmes/webpush-go"
 	"github.com/go-chi/chi/v5"
@@ -148,7 +148,7 @@ func (m *Module) notify(ctx context.Context, query string, args []any, title, bo
 		link = strings.TrimRight(m.a.Cfg.PublicBaseURL, "/") + link
 	}
 	payload, _ := json.Marshal(map[string]string{
-		"title": title, "body": body, "url": link, "tag": "flowcbt",
+		"title": title, "body": body, "url": link, "tag": "nilayku",
 	})
 	rows, err := m.a.DB.Admin.Query(ctx, query, args...)
 	if err != nil {

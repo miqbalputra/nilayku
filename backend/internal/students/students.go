@@ -17,10 +17,10 @@ import (
 	"regexp"
 	"strings"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/billing"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/billing"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"

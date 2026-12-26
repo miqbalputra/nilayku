@@ -6,8 +6,8 @@ import { userFacingErrorMessage } from '../../lib/messageCatalog'
 
 export { fmtClock, fmtDateTime }
 
-const LEGACY_PROFILE_KEY = 'flowcbt.profile'
-const PROFILE_PREFIX = 'flowcbt.profile.'
+const LEGACY_PROFILE_KEY = 'nilayku.profile'
+const PROFILE_PREFIX = 'nilayku.profile.'
 const LEGACY_TOKEN_KEY = 'cbt.last_exam_token'
 const TOKEN_PREFIX = 'cbt.last_exam_token.'
 

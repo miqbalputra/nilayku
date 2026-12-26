@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/examaccess"
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/examaccess"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -41,7 +41,7 @@ func pgMediaMustExec(t *testing.T, conn *pgx.Conn, sql string, args ...any) {
 
 func pgMediaCreateSchema(t *testing.T, conn *pgx.Conn) string {
 	t.Helper()
-	schema := fmt.Sprintf("flowcbt_media_access_%d", time.Now().UnixNano())
+	schema := fmt.Sprintf("nilayku_media_access_%d", time.Now().UnixNano())
 	pgMediaMustExec(t, conn, `CREATE SCHEMA `+schema)
 	pgMediaMustExec(t, conn, `SET search_path TO `+schema)
 	for _, sql := range []string{
@@ -82,9 +82,9 @@ func pgMediaAPIError(t *testing.T, err error) *httpx.APIError {
 }
 
 func TestPostgreSQLMediaStudentAccessSharedGate(t *testing.T) {
-	dsn := os.Getenv("FLOWCBT_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("NILAYKU_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("FLOWCBT_TEST_POSTGRES_DSN tidak diset")
+		t.Skip("NILAYKU_TEST_POSTGRES_DSN tidak diset")
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {
 		t.Fatal(err)

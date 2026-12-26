@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { api } from '@flowcbt/api-client';
-import { Button, Card, Badge, useToast, Icon, ThemeToggle } from '@flowcbt/ui';
+import { api } from '@nilayku/api-client';
+import { Button, Card, Badge, useToast, Icon, ThemeToggle } from '@nilayku/ui';
 import { db } from '../offline/db';
 import { drainOutbox, newEventId, toWireEvents } from '../offline/engine';
-import { type SyncEvent } from '@flowcbt/shared';
+import { type SyncEvent } from '@nilayku/shared';
 
 // Konfirmasi selesai (FR-6.5): ringkasan terjawab/belum/ragu DULU, baru submit
 // saat pengguna campuh "kirim". Klarifikasi hitungan: gabungan jawaban yang sudah
@@ -17,7 +17,7 @@ export default function ReviewPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    document.title = 'Konfirmasi Selesai — FlowCBT';
+    document.title = 'Konfirmasi Selesai — Nilayku';
     (async () => {
       const att = await db.attempts.get(id!);
       const total = att?.packet.questions.length || 0;

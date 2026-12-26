@@ -184,13 +184,13 @@ func bootstrapExecIndex(execs []string, fragments ...string) int {
 
 func TestParseAppBootstrapConfig(t *testing.T) {
 	t.Setenv("PGPASSWORD", "")
-	admin := "postgres://flowcbt:admin-secret@db:5432/flowcbt?sslmode=require"
-	app := "postgres://flowcbt_app:app-secret-123@db:5432/flowcbt?sslmode=require"
+	admin := "postgres://nilayku:admin-secret@db:5432/nilayku?sslmode=require"
+	app := "postgres://nilayku_app:app-secret-123@db:5432/nilayku?sslmode=require"
 	cfg, err := parseAppBootstrapConfig(admin, app)
 	if err != nil {
 		t.Fatalf("konfigurasi bootstrap valid ditolak: %v", err)
 	}
-	if cfg.role != ApplicationRoleName || cfg.password != "app-secret-123" || cfg.admin.user != "flowcbt" {
+	if cfg.role != ApplicationRoleName || cfg.password != "app-secret-123" || cfg.admin.user != "nilayku" {
 		t.Fatalf("hasil parsing tidak sesuai: %+v", cfg)
 	}
 
@@ -198,18 +198,18 @@ func TestParseAppBootstrapConfig(t *testing.T) {
 		name string
 		app  string
 	}{
-		{"same admin role", "postgres://flowcbt:app-secret-123@db:5432/flowcbt?sslmode=require"},
-		{"different host", "postgres://flowcbt_app:app-secret-123@other:5432/flowcbt?sslmode=require"},
-		{"host case alias", "postgres://flowcbt_app:app-secret-123@DB:5432/flowcbt?sslmode=require"},
-		{"host trailing dot alias", "postgres://flowcbt_app:app-secret-123@db.:5432/flowcbt?sslmode=require"},
-		{"different port", "postgres://flowcbt_app:app-secret-123@db:5433/flowcbt?sslmode=require"},
-		{"different database", "postgres://flowcbt_app:app-secret-123@db:5432/other?sslmode=require"},
-		{"wrong app role", "postgres://other_app:app-secret-123@db:5432/flowcbt?sslmode=require"},
-		{"missing secret", "postgres://flowcbt_app@db:5432/flowcbt?sslmode=require"},
-		{"legacy public secret", "postgres://flowcbt_app:app_user_dev@db:5432/flowcbt?sslmode=require"},
-		{"short secret", "postgres://flowcbt_app:short@db:5432/flowcbt?sslmode=require"},
-		{"repeated secret", "postgres://flowcbt_app:aaaaaaaaaaaaaa@db:5432/flowcbt?sslmode=require"},
-		{"edge whitespace", "postgres://flowcbt_app:%20app-secret-123@db:5432/flowcbt?sslmode=require"},
+		{"same admin role", "postgres://nilayku:app-secret-123@db:5432/nilayku?sslmode=require"},
+		{"different host", "postgres://nilayku_app:app-secret-123@other:5432/nilayku?sslmode=require"},
+		{"host case alias", "postgres://nilayku_app:app-secret-123@DB:5432/nilayku?sslmode=require"},
+		{"host trailing dot alias", "postgres://nilayku_app:app-secret-123@db.:5432/nilayku?sslmode=require"},
+		{"different port", "postgres://nilayku_app:app-secret-123@db:5433/nilayku?sslmode=require"},
+		{"different database", "postgres://nilayku_app:app-secret-123@db:5432/other?sslmode=require"},
+		{"wrong app role", "postgres://other_app:app-secret-123@db:5432/nilayku?sslmode=require"},
+		{"missing secret", "postgres://nilayku_app@db:5432/nilayku?sslmode=require"},
+		{"legacy public secret", "postgres://nilayku_app:app_user_dev@db:5432/nilayku?sslmode=require"},
+		{"short secret", "postgres://nilayku_app:short@db:5432/nilayku?sslmode=require"},
+		{"repeated secret", "postgres://nilayku_app:aaaaaaaaaaaaaa@db:5432/nilayku?sslmode=require"},
+		{"edge whitespace", "postgres://nilayku_app:%20app-secret-123@db:5432/nilayku?sslmode=require"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if _, err := parseAppBootstrapConfig(admin, tc.app); err == nil {
@@ -220,23 +220,23 @@ func TestParseAppBootstrapConfig(t *testing.T) {
 }
 
 func TestValidateBootstrapAdmin(t *testing.T) {
-	if err := validateBootstrapAdmin("flowcbt", "flowcbt", "flowcbt", true, false); err != nil {
+	if err := validateBootstrapAdmin("nilayku", "nilayku", "nilayku", true, false); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateBootstrapAdmin("flowcbt", "flowcbt", "flowcbt", false, true); err != nil {
+	if err := validateBootstrapAdmin("nilayku", "nilayku", "nilayku", false, true); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateBootstrapAdmin("flowcbt", "flowcbt", "flowcbt", false, false); err == nil || !strings.Contains(err.Error(), "CREATEROLE") {
+	if err := validateBootstrapAdmin("nilayku", "nilayku", "nilayku", false, false); err == nil || !strings.Contains(err.Error(), "CREATEROLE") {
 		t.Fatalf("admin tanpa hak role harus ditolak: %v", err)
 	}
-	if err := validateBootstrapAdmin("flowcbt", ApplicationRoleName, ApplicationRoleName, true, true); err == nil || !strings.Contains(err.Error(), "admin DSN") {
+	if err := validateBootstrapAdmin("nilayku", ApplicationRoleName, ApplicationRoleName, true, true); err == nil || !strings.Contains(err.Error(), "admin DSN") {
 		t.Fatalf("SET ROLE/admin mismatch harus ditolak: %v", err)
 	}
 }
 
 func TestBootstrapAppRoleCreatesNoLoginWithoutPassword(t *testing.T) {
-	conn := &bootstrapConnStub{adminCurrent: "flowcbt", adminSession: "flowcbt", adminSuper: true}
-	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "flowcbt"}, role: ApplicationRoleName, password: "app-secret-123"}
+	conn := &bootstrapConnStub{adminCurrent: "nilayku", adminSession: "nilayku", adminSuper: true}
+	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "nilayku"}, role: ApplicationRoleName, password: "app-secret-123"}
 	if err := bootstrapAppRole(context.Background(), conn, cfg); err != nil {
 		t.Fatal(err)
 	}
@@ -244,7 +244,7 @@ func TestBootstrapAppRoleCreatesNoLoginWithoutPassword(t *testing.T) {
 		t.Fatalf("role baru harus mempunyai satu CREATE ROLE: %v", conn.execs)
 	}
 	create := conn.execs[0]
-	for _, wanted := range []string{`CREATE ROLE "flowcbt_app"`, "NOLOGIN", "NOSUPERUSER", "NOCREATEDB", "NOCREATEROLE", "NOBYPASSRLS"} {
+	for _, wanted := range []string{`CREATE ROLE "nilayku_app"`, "NOLOGIN", "NOSUPERUSER", "NOCREATEDB", "NOCREATEROLE", "NOBYPASSRLS"} {
 		if !strings.Contains(create, wanted) {
 			t.Errorf("CREATE ROLE tidak memuat %s: %s", wanted, create)
 		}
@@ -265,10 +265,10 @@ func TestNonSuperuserFreshBootstrapAdminOption(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			conn := &bootstrapConnStub{
-				adminCurrent: "flowcbt", adminSession: "flowcbt", adminCreate: true,
+				adminCurrent: "nilayku", adminSession: "nilayku", adminCreate: true,
 				adminOption: tc.automatic,
 			}
-			cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "flowcbt"}, role: ApplicationRoleName, password: "app-secret-123"}
+			cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "nilayku"}, role: ApplicationRoleName, password: "app-secret-123"}
 			if err := bootstrapAppRole(context.Background(), conn, cfg); err != nil {
 				t.Fatal(err)
 			}
@@ -296,10 +296,10 @@ func TestNonSuperuserFreshBootstrapAdminOption(t *testing.T) {
 
 func TestExistingRoleWithoutAdminOptionFailsBeforeContainment(t *testing.T) {
 	conn := &bootstrapConnStub{
-		adminCurrent: "flowcbt", adminSession: "flowcbt", adminCreate: true,
+		adminCurrent: "nilayku", adminSession: "nilayku", adminCreate: true,
 		roleExists: true, canLogin: true,
 	}
-	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "flowcbt"}, role: ApplicationRoleName, password: "app-secret-123"}
+	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "nilayku"}, role: ApplicationRoleName, password: "app-secret-123"}
 	hooks := migrationConnHooks{
 		before: func(ctx context.Context, conn migrationConn) error { return bootstrapAppRole(ctx, conn, cfg) },
 		after:  func(ctx context.Context, conn migrationConn) error { return finishAppRoleBootstrap(ctx, conn, cfg) },
@@ -320,21 +320,21 @@ func TestExistingRoleWithoutAdminOptionFailsBeforeContainment(t *testing.T) {
 
 func TestNonSuperuserExistingSafeRoleUsesMinimalAlter(t *testing.T) {
 	conn := &bootstrapConnStub{
-		adminCurrent: "flowcbt", adminSession: "flowcbt", adminCreate: true, adminOption: true,
+		adminCurrent: "nilayku", adminSession: "nilayku", adminCreate: true, adminOption: true,
 		roleExists: true, canLogin: true,
 	}
-	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "flowcbt"}, role: ApplicationRoleName, password: "app-secret-123"}
+	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "nilayku"}, role: ApplicationRoleName, password: "app-secret-123"}
 	if err := bootstrapAppRole(context.Background(), conn, cfg); err != nil {
 		t.Fatal(err)
 	}
-	if conn.canLogin || len(conn.execs) == 0 || conn.execs[0] != `ALTER ROLE "flowcbt_app" WITH NOLOGIN` {
+	if conn.canLogin || len(conn.execs) == 0 || conn.execs[0] != `ALTER ROLE "nilayku_app" WITH NOLOGIN` {
 		t.Fatalf("containment non-superuser harus hanya NOLOGIN: canLogin=%v execs=%v", conn.canLogin, conn.execs)
 	}
 	if err := finishAppRoleBootstrap(context.Background(), conn, cfg); err != nil {
 		t.Fatal(err)
 	}
 	alter := conn.execs[len(conn.execs)-1]
-	if !strings.HasPrefix(alter, `ALTER ROLE "flowcbt_app" WITH LOGIN PASSWORD `) {
+	if !strings.HasPrefix(alter, `ALTER ROLE "nilayku_app" WITH LOGIN PASSWORD `) {
 		t.Fatalf("finish non-superuser harus hanya LOGIN+PASSWORD: %s", alter)
 	}
 	for _, sql := range conn.execs {
@@ -351,11 +351,11 @@ func TestNonSuperuserExistingSafeRoleUsesMinimalAlter(t *testing.T) {
 
 func TestExistingRoleContainmentPrecedesDDLAndFinishRestoresLogin(t *testing.T) {
 	conn := &bootstrapConnStub{
-		adminCurrent: "flowcbt", adminSession: "flowcbt", adminSuper: true,
+		adminCurrent: "nilayku", adminSession: "nilayku", adminSuper: true,
 		roleExists: true, canLogin: true,
 	}
 	cfg := appBootstrapConfig{
-		admin: postgresDSNIdentity{user: "flowcbt"},
+		admin: postgresDSNIdentity{user: "nilayku"},
 		role:  ApplicationRoleName, password: "app-secret-123",
 	}
 	if err := bootstrapAppRole(context.Background(), conn, cfg); err != nil {
@@ -399,11 +399,11 @@ func TestExistingRoleContainmentPrecedesDDLAndFinishRestoresLogin(t *testing.T) 
 
 func TestMigrationFailureLeavesExistingRoleContained(t *testing.T) {
 	conn := &bootstrapConnStub{
-		adminCurrent: "flowcbt", adminSession: "flowcbt", adminSuper: true,
+		adminCurrent: "nilayku", adminSession: "nilayku", adminSuper: true,
 		roleExists: true, canLogin: true,
 	}
 	cfg := appBootstrapConfig{
-		admin: postgresDSNIdentity{user: "flowcbt"},
+		admin: postgresDSNIdentity{user: "nilayku"},
 		role:  ApplicationRoleName, password: "app-secret-123",
 	}
 	hooks := migrationConnHooks{
@@ -443,7 +443,7 @@ func TestMigrationFailureLeavesExistingRoleContained(t *testing.T) {
 
 func TestBootstrapRefusesToContainAdminDSN(t *testing.T) {
 	conn := &bootstrapConnStub{roleExists: true, canLogin: true}
-	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "flowcbt"}, role: "flowcbt"}
+	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "nilayku"}, role: "nilayku"}
 	if err := bootstrapAppRole(context.Background(), conn, cfg); err == nil || !strings.Contains(err.Error(), "admin DSN") {
 		t.Fatalf("target admin DSN harus ditolak: %v", err)
 	}
@@ -454,10 +454,10 @@ func TestBootstrapRefusesToContainAdminDSN(t *testing.T) {
 
 func TestUnsafeExistingRoleFailsManualWithoutAlter(t *testing.T) {
 	conn := &bootstrapConnStub{
-		adminCurrent: "flowcbt", adminSession: "flowcbt", adminCreate: true, adminOption: true,
+		adminCurrent: "nilayku", adminSession: "nilayku", adminCreate: true, adminOption: true,
 		roleExists: true, canLogin: true, safety: appRoleSafety{createrole: true},
 	}
-	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "flowcbt"}, role: ApplicationRoleName}
+	cfg := appBootstrapConfig{admin: postgresDSNIdentity{user: "nilayku"}, role: ApplicationRoleName}
 	err := bootstrapAppRole(context.Background(), conn, cfg)
 	if err == nil || !strings.Contains(err.Error(), "NOCREATEROLE") || !strings.Contains(err.Error(), "manual") {
 		t.Fatalf("role berbahaya harus gagal dengan instruksi manual: %v", err)
@@ -685,7 +685,7 @@ func TestMigrationRoleSQLAndTableAllowlist(t *testing.T) {
 				}
 			}
 		}
-		if name != "0011_exam_create_idempotency.up.sql" && strings.Contains(upper, "FLOWCBT_APP") {
+		if name != "0011_exam_create_idempotency.up.sql" && strings.Contains(upper, "NILAYKU_APP") {
 			t.Errorf("%s masih mempunyai dependensi role langsung; gunakan bootstrap/grant terpusat", name)
 		}
 		for _, match := range createTable.FindAllStringSubmatch(sql, -1) {
@@ -734,7 +734,7 @@ func TestStudentImportIdempotencyPrivilegeClassification(t *testing.T) {
 		t.Fatal("migration 0016 tidak ter-embed")
 	}
 	upper := strings.ToUpper(stripMigrationLineComments(migration))
-	for _, forbidden := range []string{"FLOWCBT_APP", "GRANT ", "REVOKE "} {
+	for _, forbidden := range []string{"NILAYKU_APP", "GRANT ", "REVOKE "} {
 		if strings.Contains(upper, forbidden) {
 			t.Errorf("migration tidak boleh mengubah hak role langsung: %s", forbidden)
 		}

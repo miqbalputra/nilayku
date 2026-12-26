@@ -20,13 +20,13 @@ importers:
 
   apps/student:
     dependencies:
-      '@flowcbt/api-client':
+      '@nilayku/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@flowcbt/shared':
+      '@nilayku/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@flowcbt/ui':
+      '@nilayku/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       dexie:
@@ -69,13 +69,13 @@ importers:
 
   apps/teacher:
     dependencies:
-      '@flowcbt/api-client':
+      '@nilayku/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@flowcbt/shared':
+      '@nilayku/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@flowcbt/ui':
+      '@nilayku/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -112,10 +112,10 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@flowcbt/shared':
+      '@nilayku/shared':
         specifier: workspace:*
         version: link:../shared
-      '@flowcbt/ui':
+      '@nilayku/ui':
         specifier: workspace:*
         version: link:../ui
       '@tanstack/react-query':

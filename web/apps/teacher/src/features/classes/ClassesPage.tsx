@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { api, useApiQuery, useApiMutation, QueryError } from '@flowcbt/api-client';
+import { api, useApiQuery, useApiMutation, QueryError } from '@nilayku/api-client';
 import {
   Button, Input, Modal, useToast, SkeletonTableRows, PageHeader, EmptyState, Icon,
   DataTableToolbar, SortTh, type SortState,
-} from '@flowcbt/ui';
+} from '@nilayku/ui';
 
 // CRUD kelas (FR-3.1).
 export default function ClassesPage() {

@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"time"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/xuri/excelize/v2"
@@ -103,7 +103,7 @@ func (m *Module) appendBillingSheet(ctx context.Context, destination *zip.Writer
 	}
 	defer rows.Close()
 
-	tmp, err := os.CreateTemp("", "flowcbt-billing-sheet-*.xlsx")
+	tmp, err := os.CreateTemp("", "nilayku-billing-sheet-*.xlsx")
 	if err != nil {
 		return err
 	}
@@ -214,7 +214,7 @@ func (m *Module) exportAll(w http.ResponseWriter, r *http.Request) {
 
 	// Seluruh ZIP dibuat di disk sebelum header dikirim. Error pada sheet kedua/
 	// ketiga karena itu tidak menghasilkan download parsial yang tampak sukses.
-	zipTmp, err := os.CreateTemp("", "flowcbt-billing-export-*.zip")
+	zipTmp, err := os.CreateTemp("", "nilayku-billing-export-*.zip")
 	if err != nil {
 		httpx.Error(w, err)
 		return
@@ -244,7 +244,7 @@ func (m *Module) exportAll(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="export-flowcbt-%s.zip"`, claims.TenantID))
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="export-nilayku-%s.zip"`, claims.TenantID))
 	if stat, err := zipTmp.Stat(); err == nil {
 		w.Header().Set("Content-Length", strconv.FormatInt(stat.Size(), 10))
 	}

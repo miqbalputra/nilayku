@@ -3,7 +3,7 @@ package reports
 import (
 	"net/http"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )

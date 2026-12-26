@@ -1,8 +1,8 @@
 [Unit]
-Description=Watchdog FlowCBT tiap 5 menit
+Description=Watchdog Nilayku tiap 5 menit
 
 [Timer]
-Unit=flowcbt-watchdog.service
+Unit=nilayku-watchdog.service
 OnBootSec=2min
 OnUnitActiveSec=5min
 Persistent=true

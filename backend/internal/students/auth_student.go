@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -24,7 +24,7 @@ type studentLoginReq struct {
 	Password string `json:"password" validate:"required"`
 }
 
-const studentRTCookieName = "flowcbt_student_rt"
+const studentRTCookieName = "nilayku_student_rt"
 
 type studentLoginRow struct {
 	ID           string
@@ -640,7 +640,7 @@ func (m *Module) clearStudentLogoutCookies(w http.ResponseWriter) {
 	})
 }
 
-// POST /student/auth/logout — publik tetapi wajib X-FlowCBT-Logout: 1.
+// POST /student/auth/logout — publik tetapi wajib X-Nilayku-Logout: 1.
 // Refresh cookie/body adalah kredensial utama sehingga access expired tidak
 // menghalangi revokasi. Access valid hanya fallback untuk client legacy.
 func (m *Module) studentLogout(w http.ResponseWriter, r *http.Request) {

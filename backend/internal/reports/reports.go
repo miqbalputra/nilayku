@@ -1,4 +1,4 @@
-// Package reports — modul laporan FlowCBT (PRD M9: FR-9.1..9.11, FR-3.6, FR-11 §10.4).
+// Package reports — modul laporan Nilayku (PRD M9: FR-9.1..9.11, FR-3.6, FR-11 §10.4).
 //
 // Paket ini READ-ONLY: tidak mengubah data. Semua query tabel data tenant
 // dijalankan lewat m.a.DB.WithTenant agar RLS aktif. Query agregat ditulis
@@ -17,10 +17,10 @@ import (
 	"sync"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 )

@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/argon2"
@@ -176,7 +176,7 @@ func SignAccessToken(secret string, c *Claims, ttl time.Duration) (string, error
 	c.RegisteredClaims = jwt.RegisteredClaims{
 		ExpiresAt: jwt.NewNumericDate(now.Add(ttl)),
 		IssuedAt:  jwt.NewNumericDate(now),
-		Issuer:    "flowcbt",
+		Issuer:    "nilayku",
 	}
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, c).SignedString([]byte(secret))
 }

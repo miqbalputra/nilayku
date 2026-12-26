@@ -1,7 +1,7 @@
 import React from 'react';
 import { Routes, Route, NavLink } from 'react-router-dom';
-import { useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Card, Badge, SkeletonTableRows, PageHeader, StatCard, Icon } from '@flowcbt/ui';
+import { useApiQuery, QueryError } from '@nilayku/api-client';
+import { Card, Badge, SkeletonTableRows, PageHeader, StatCard, Icon } from '@nilayku/ui';
 
 // Super Admin console (M12, FR-12.1–12.3): tenant, paket, pembayaran, metrik.
 export default function AdminPage() {

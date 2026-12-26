@@ -1,15 +1,15 @@
 [Unit]
-Description=FlowCBT static server + reverse proxy (loopback:5173)
-After=network-online.target flowcbt-api.service
+Description=Nilayku static server + reverse proxy (loopback:5173)
+After=network-online.target nilayku-api.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=flowcbt
-Group=flowcbt
-EnvironmentFile=-/opt/flowcbt/flowcbt.env
-WorkingDirectory=/opt/flowcbt
-ExecStart=/opt/flowcbt/bin/flowcbt-webserve -addr 127.0.0.1:5173 -dist /opt/flowcbt/frontend/dist -api http://127.0.0.1:8080
+User=nilayku
+Group=nilayku
+EnvironmentFile=-/opt/nilayku/nilayku.env
+WorkingDirectory=/opt/nilayku
+ExecStart=/opt/nilayku/bin/nilayku-webserve -addr 127.0.0.1:5173 -dist /opt/nilayku/frontend/dist -api http://127.0.0.1:8080
 Restart=on-failure
 RestartSec=5
 TimeoutStartSec=30
@@ -37,7 +37,7 @@ RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 CapabilityBoundingSet=
 AmbientCapabilities=
 LockPersonality=true
-ReadWritePaths=/opt/flowcbt/data
+ReadWritePaths=/opt/nilayku/data
 
 [Install]
 WantedBy=multi-user.target

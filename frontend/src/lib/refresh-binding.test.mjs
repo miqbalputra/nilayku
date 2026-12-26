@@ -70,13 +70,13 @@ test('R2 binding caller bertahan melintasi dynamic import saat akun berpindah', 
     globalThis.localStorage.clear()
     // setTokens membutuhkan modul api; pemanggil mengisi dedicated key langsung
     // agar fixture tidak secara tidak sengaja mengevaluasi session lebih awal.
-    globalThis.localStorage.setItem('flowcbt.student.access', access)
-    globalThis.localStorage.setItem('flowcbt.student.refresh', refresh)
-    globalThis.localStorage.setItem('flowcbt.student.account', account)
-    globalThis.localStorage.setItem('flowcbt.student.generation', String(generation))
-    globalThis.localStorage.setItem('flowcbt.student.auth_nonce', `nonce-${account}`)
-    globalThis.localStorage.setItem('flowcbt.access', access)
-    globalThis.localStorage.setItem('flowcbt.auth.scope', 'student')
+    globalThis.localStorage.setItem('nilayku.student.access', access)
+    globalThis.localStorage.setItem('nilayku.student.refresh', refresh)
+    globalThis.localStorage.setItem('nilayku.student.account', account)
+    globalThis.localStorage.setItem('nilayku.student.generation', String(generation))
+    globalThis.localStorage.setItem('nilayku.student.auth_nonce', `nonce-${account}`)
+    globalThis.localStorage.setItem('nilayku.access', access)
+    globalThis.localStorage.setItem('nilayku.auth.scope', 'student')
   }
 
   try {
@@ -102,7 +102,7 @@ test('R2 binding caller bertahan melintasi dynamic import saat akun berpindah', 
     assert.equal(api.getAccessToken('student'), accessB)
     assert.equal(api.getRefreshToken('student'), 'refresh-b')
     assert.equal(api.getStudentAccountId(), 'student-b')
-    assert.equal(globalThis.localStorage.getItem('flowcbt.student.generation'), '5')
+    assert.equal(globalThis.localStorage.getItem('nilayku.student.generation'), '5')
   } finally {
     globalThis.__releaseSessionImport?.()
     globalThis.fetch = original.fetch

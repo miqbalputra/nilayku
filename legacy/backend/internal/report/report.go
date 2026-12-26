@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/authz"
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/platform"
-	"flowcbt/backend/internal/realtime"
+	"nilayku/backend/internal/authz"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/platform"
+	"nilayku/backend/internal/realtime"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"

@@ -252,10 +252,10 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
 
     await t.test('legacy refresh bertbinding akun dikirim di body lalu salinan lokal dibersihkan', async () => {
       api.setTokens(staffA, '', 'staff')
-      globalThis.localStorage.setItem('flowcbt.access', staffA)
-      globalThis.localStorage.setItem('flowcbt.auth.scope', 'staff')
-      globalThis.localStorage.setItem('flowcbt.refresh', 'legacy-user-a')
-      globalThis.localStorage.setItem('flowcbt.legacy.staff.refresh.account', 'user-a')
+      globalThis.localStorage.setItem('nilayku.access', staffA)
+      globalThis.localStorage.setItem('nilayku.auth.scope', 'staff')
+      globalThis.localStorage.setItem('nilayku.refresh', 'legacy-user-a')
+      globalThis.localStorage.setItem('nilayku.legacy.staff.refresh.account', 'user-a')
       let request
       globalThis.fetch = async (url, init) => {
         request = { url: String(url), init }
@@ -267,9 +267,9 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
       assert.equal(await api.refreshSession('staff'), staffA)
       assert.equal(request.url, '/api/v1/auth/refresh')
       assert.deepEqual(JSON.parse(request.init.body), { refresh_token: 'legacy-user-a' })
-      assert.equal(globalThis.localStorage.getItem('flowcbt.refresh'), null)
-      assert.equal(globalThis.localStorage.getItem('flowcbt.legacy.staff.refresh.account'), null)
-      assert.equal(globalThis.localStorage.getItem('flowcbt.staff.refresh'), null)
+      assert.equal(globalThis.localStorage.getItem('nilayku.refresh'), null)
+      assert.equal(globalThis.localStorage.getItem('nilayku.legacy.staff.refresh.account'), null)
+      assert.equal(globalThis.localStorage.getItem('nilayku.staff.refresh'), null)
     })
 
     await t.test('H1 logout staf mengirim cookie+body+access captured dalam satu request', async () => {
@@ -289,7 +289,7 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
       const request = requests[0]
       assert.equal(request.url, '/api/v1/auth/logout')
       assert.equal(request.init.credentials, 'same-origin', 'preferred cookie tetap disertakan')
-      assert.equal(new Headers(request.init.headers).get('x-flowcbt-logout'), '1')
+      assert.equal(new Headers(request.init.headers).get('x-nilayku-logout'), '1')
       assert.equal(new Headers(request.init.headers).get('authorization'), `Bearer ${staffA}`)
       assert.equal(request.init.body, '{"refresh_token":"legacy-user-a"}')
       assert.deepEqual(JSON.parse(request.init.body), { refresh_token: 'legacy-user-a' })
@@ -313,7 +313,7 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
       assert.equal(result.retryRequired, true)
       assert.equal(requests.length, 1)
       assert.equal(requests[0].init.body, '{"refresh_token":"legacy-user-a"}')
-      assert.equal(new Headers(requests[0].init.headers).get('x-flowcbt-logout'), '1')
+      assert.equal(new Headers(requests[0].init.headers).get('x-nilayku-logout'), '1')
       assert.equal(new Headers(requests[0].init.headers).get('authorization'), `Bearer ${staffA}`)
       assert.equal(api.getAccessToken('staff'), staffA)
       assert.equal(api.getRefreshToken('staff'), 'legacy-user-a')
@@ -382,7 +382,7 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
       const expected = api.getStaffTabBinding()
       const originalRemove = globalThis.localStorage.removeItem
       globalThis.localStorage.removeItem = key => {
-        if (key === 'flowcbt.staff.access') throw new Error('access removal denied')
+        if (key === 'nilayku.staff.access') throw new Error('access removal denied')
         return originalRemove(key)
       }
       let after = 0
@@ -390,7 +390,7 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
         const failed = await api.logoutStaffSession(expected, async () => ({ ok: true }), () => { after += 1 })
         assert.equal(failed.applied, false)
         assert.equal(failed.dataMayRemain, true)
-        assert.match(failed.cleanupError.message, /flowcbt.staff.access/)
+        assert.match(failed.cleanupError.message, /nilayku.staff.access/)
         assert.equal(after, 0)
         assert.equal(api.getAccessToken('staff'), staffA)
         assert.equal(api.getRefreshToken('staff'), 'refresh-a')
@@ -408,14 +408,14 @@ test('staff Web Lock session commit/logout dan legacy refresh binding', async t 
 
     await t.test('legacy refresh akun lain tidak dikirim dan tidak dihapus oleh akun aktif', async () => {
       api.setTokens(staffA, '', 'staff')
-      globalThis.localStorage.setItem('flowcbt.access', staffA)
-      globalThis.localStorage.setItem('flowcbt.auth.scope', 'staff')
-      globalThis.localStorage.setItem('flowcbt.refresh', 'legacy-user-a')
-      globalThis.localStorage.setItem('flowcbt.legacy.staff.refresh.account', 'user-a')
+      globalThis.localStorage.setItem('nilayku.access', staffA)
+      globalThis.localStorage.setItem('nilayku.auth.scope', 'staff')
+      globalThis.localStorage.setItem('nilayku.refresh', 'legacy-user-a')
+      globalThis.localStorage.setItem('nilayku.legacy.staff.refresh.account', 'user-a')
       api.setTokens(staffB, '', 'staff')
       assert.equal(api.getRefreshToken('staff'), '')
-      assert.equal(globalThis.localStorage.getItem('flowcbt.refresh'), 'legacy-user-a')
-      assert.equal(globalThis.localStorage.getItem('flowcbt.legacy.staff.refresh.account'), 'user-a')
+      assert.equal(globalThis.localStorage.getItem('nilayku.refresh'), 'legacy-user-a')
+      assert.equal(globalThis.localStorage.getItem('nilayku.legacy.staff.refresh.account'), 'user-a')
     })
   } finally {
     globalThis.fetch = original.fetch

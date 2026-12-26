@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, useApiQuery } from '@flowcbt/api-client';
-import { Button, Input, Card, useToast, Badge, Icon, ThemeToggle } from '@flowcbt/ui';
+import { api, useApiQuery } from '@nilayku/api-client';
+import { Button, Input, Card, useToast, Badge, Icon, ThemeToggle } from '@nilayku/ui';
 import { db } from '../offline/db';
-import { fmtDateTime } from '@flowcbt/shared';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Alur mulai ujian (FR-6.2): token → tata tertib → mulai; paket soal di-cache ke IndexedDB (FR-7.2).
 export default function StartPage() {

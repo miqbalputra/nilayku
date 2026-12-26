@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { api, useApiQuery } from '@flowcbt/api-client';
-import { sanitizeHtml } from '@flowcbt/shared';
-import { Button, Card, Input, Textarea, Badge, useToast, SkeletonList, PageHeader, EmptyState, Icon } from '@flowcbt/ui';
+import { api, useApiQuery } from '@nilayku/api-client';
+import { sanitizeHtml } from '@nilayku/shared';
+import { Button, Card, Input, Textarea, Badge, useToast, SkeletonList, PageHeader, EmptyState, Icon } from '@nilayku/ui';
 
 // Koreksi manual uraian + override skor (FR-8.3), dengan alasan (audit).
 export default function GradingPage() {

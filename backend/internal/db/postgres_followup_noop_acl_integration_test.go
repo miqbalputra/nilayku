@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -62,9 +62,9 @@ func newFollowupPostgresScenario(t *testing.T, superURL string) *followupPostgre
 	suffix := followupRandomSuffix(t)
 	s := &followupPostgresScenario{
 		superURL: superURL, baseURL: baseURL,
-		adminRole:     "flowcbt_followup_admin_" + suffix,
-		appRole:       "flowcbt_followup_app_" + suffix,
-		database:      "flowcbt_followup_" + suffix,
+		adminRole:     "nilayku_followup_admin_" + suffix,
+		appRole:       "nilayku_followup_app_" + suffix,
+		database:      "nilayku_followup_" + suffix,
 		adminPassword: followupRandomSuffix(t) + followupRandomSuffix(t),
 		appPassword:   followupRandomSuffix(t) + followupRandomSuffix(t),
 	}
@@ -201,9 +201,9 @@ func (s *followupPostgresScenario) canLogin(ctx context.Context, t *testing.T, r
 }
 
 func TestPostgresFollowupNoopAndACLIntegration(t *testing.T) {
-	adminURL := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_ADMIN_URL"))
+	adminURL := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_ADMIN_URL"))
 	if adminURL == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_ADMIN_URL ke disposable PostgreSQL")
+		t.Skip("set NILAYKU_TEST_POSTGRES_ADMIN_URL ke disposable PostgreSQL")
 	}
 	if err := testutil.RequireDisposablePostgres(adminURL); err != nil {
 		t.Fatal(err)
@@ -455,7 +455,7 @@ func TestPostgresFollowupNoopAndACLIntegration(t *testing.T) {
 	t.Run("parent_truncate_inherit_is_rejected_by_membership_and_acl", func(t *testing.T) {
 		s := newFollowupPostgresScenario(t, adminURL)
 		s.provisionApp(ctx, t)
-		parent := "flowcbt_followup_parent_" + followupRandomSuffix(t)
+		parent := "nilayku_followup_parent_" + followupRandomSuffix(t)
 		s.addRole(ctx, t, parent, `NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`)
 		conn := s.superConnect(ctx, t)
 		defer conn.Close(context.Background())
@@ -480,7 +480,7 @@ func TestPostgresFollowupNoopAndACLIntegration(t *testing.T) {
 	t.Run("parent_broad_dml_noinherit_set_is_rejected", func(t *testing.T) {
 		s := newFollowupPostgresScenario(t, adminURL)
 		s.provisionApp(ctx, t)
-		parent := "flowcbt_followup_parent_" + followupRandomSuffix(t)
+		parent := "nilayku_followup_parent_" + followupRandomSuffix(t)
 		s.addRole(ctx, t, parent, `NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`)
 		conn := s.superConnect(ctx, t)
 		defer conn.Close(context.Background())
@@ -560,7 +560,7 @@ func TestPostgresFollowupNoopAndACLIntegration(t *testing.T) {
 	t.Run("dedicated_backup_bypassrls_is_not_changed_by_app_guard", func(t *testing.T) {
 		s := newFollowupPostgresScenario(t, adminURL)
 		s.provisionApp(ctx, t)
-		backup := "flowcbt_followup_backup_" + followupRandomSuffix(t)
+		backup := "nilayku_followup_backup_" + followupRandomSuffix(t)
 		s.addRole(ctx, t, backup, fmt.Sprintf(`LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION BYPASSRLS PASSWORD '%s'`, s.appPassword))
 		conn := s.superConnect(ctx, t)
 		defer conn.Close(context.Background())

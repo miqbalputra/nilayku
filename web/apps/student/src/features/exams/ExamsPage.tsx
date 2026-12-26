@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useApiQuery, logout as logoutAll, QueryError } from '@flowcbt/api-client';
-import { Badge, Button, Card, ThemeToggle, SkeletonList, EmptyState, Icon, Logo } from '@flowcbt/ui';
-import { fmtDateTime } from '@flowcbt/shared';
+import { useApiQuery, logout as logoutAll, QueryError } from '@nilayku/api-client';
+import { Badge, Button, Card, ThemeToggle, SkeletonList, EmptyState, Icon, Logo } from '@nilayku/ui';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Dashboard siswa (FR-6.1): sedang dibuka / akan datang / selesai.
 export default function ExamsPage() {

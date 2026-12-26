@@ -1,4 +1,4 @@
-# PROGRESS — Status Pembangunan FlowCBT
+# PROGRESS — Status Pembangunan Nilayku
 
 Update terakhir: SSE real-time (FR-9.3) + export PDF (FR-9.11/3.7) selesai; smoke test E2E 51/51 PASS.
 
@@ -20,7 +20,7 @@ gating, penalti, isolasi tenant, import siswa, retensi stub, mobile payload).
 | laporan live/history/exam stats/item-analysis/export xlsx+csv | ✅ | internal/reports |
 | worker (retensi 7 hari + email jobs) | ✅ | cmd/worker |
 | seeder data demo | ✅ | cmd/seed (tenant SMA Demo CBT, guru@demo.cbt / Guru#12345, 30 siswa, ujian DEMO01/AA3141) |
-| superadmin | ✅ | superadmin@flowcbt.id / Admin#12345 |
+| superadmin | ✅ | superadmin@nilayku.id / Admin#12345 |
 
 ## Halaman frontend
 
@@ -131,7 +131,7 @@ Unit test baru: auth limiter, webhook HMAC/fail-closed, recoverer JSON, worker e
 ## Tambahan 2026-11-21 (putaran 6 — "Portal Ujian" gaya ANBK/Pusmendik)
 
 Audit UI/UX menyeluruh bermula dari referensi simulasi TKA Pusmendik (via snapshot arsip),
-dengan palet khas FlowCBT (Slate + Precision Blue, aksen ink `#0f1e33` + garis aksen 3px).
+dengan palet khas Nilayku (Slate + Precision Blue, aksen ink `#0f1e33` + garis aksen 3px).
 Spesifikasi di `docs/DESIGN_SYSTEM.md`.
 
 ### Desain
@@ -311,7 +311,7 @@ unduh PDF semua/per siswa, dan kirim otomatis lewat WhatsApp.
 - `GET /exams/{id}/cards/pdf` (semua peserta) dan
   `GET /exams/{id}/cards/{studentID}/pdf` (satu peserta).
 - QR memakai `github.com/skip2/go-qrcode`, payload
-  `FLOWCBT|{examCode}|{number}|{studentCode}`.
+  `NILAYKU|{examCode}|{number}|{studentCode}`.
 - Teks WhatsApp dibuat backend (nama, nomor peserta, kelas, TTL, ujian, jadwal
   WIB, durasi, token, tautan PDF) → FE hanya menyusun `https://wa.me/<62…>?text=`.
   `08xx` dinormalkan ke `628xx`; tautan PDF muncul bila `PUBLIC_BASE_URL` diisi
@@ -791,7 +791,7 @@ per siswa di tabel terlihat rusak.
 ## Tambahan 2026-11-23 (putaran 19 — login mengikuti pola referensi tebar.app)
 
 **Masukan pengguna**: desain putaran 18 dinilai "jelek norak"; jadikan
-seperti `publish.tebar.app/login`, konten disesuaikan FlowCBT.
+seperti `publish.tebar.app/login`, konten disesuaikan Nilayku.
 
 ### Acuan yang diamati langsung dari referensi (Playwright)
 Split `_1.1fr_1fr_`; panel kiri charcoal `oklch(0.18 0.004 286)` dengan
@@ -808,7 +808,7 @@ rounded-lg, toggle mata password, tombol utama penuh.
   (garis + teks "atau").
 - **AuthShell**: pola tebar — panel kiri = eyebrow + headline 46px
   "Ujian sekolah, rapi terkendali." + paragraf + **mock percakapan
-  FlowCBT** (permintaan guru → jawaban sistem: paket siap, jadwal 84
+  Nilayku** (permintaan guru → jawaban sistem: paket siap, jadwal 84
   peserta, kartu PDF) + 2 kartu statistik mini (pantauan live 28/84,
   sisa waktu) + strip fitur; kanan = logo + ThemeToggle, judul 28px,
   formulir tanpa card, footnote keamanan. Register/forgot/reset ikut
@@ -991,37 +991,37 @@ namun tetap aman.
 **Tindak lanjut audit sistem** (putaran 24): P0 diperbaiki step-by-step.
 
 ### Perbaikan yang dikerjakan (bukti per langkah)
-1. **Fakta lingkungan**: DB produksi = container `flowcbt-pg`
+1. **Fakta lingkungan**: DB produksi = container `nilayku-pg`
    (postgres:16-alpine, volume persisten, 127.0.0.1:5433) dengan
-   **restart=no**; embedded-postgres 55432 (dir `/tmp/flowcbt-pg`) sisa
+   **restart=no**; embedded-postgres 55432 (dir `/tmp/nilayku-pg`) sisa
    setup lama hidup tanpa pemakai; API/webserve berjalan via `setsid`
    dari /tmp tanpa supervisi & tanpa rotasi log.
 2. **Guard secret** (`internal/config`): `Config.FailFast()` — API & worker
    menolak start di `APP_ENV=production` bila `JWT_SECRET` masih default
    (`dev-secret-change-me-in-production`), `SEED_SUPERADMIN_PASS` default
    (`Admin#12345`), atau DSN DB masih password default
-   (`flowcbt_dev`/`app_user_dev`). 3 unit test; terbukti live: start
+   (`nilayku_dev`/`app_user_dev`). 3 unit test; terbukti live: start
    manual dengan default → `ERROR tolak start` + daftar masalah.
-3. **Rotasi kredensial**: password DB `flowcbt` & `flowcbt_app` diganti
+3. **Rotasi kredensial**: password DB `nilayku` & `nilayku_app` diganti
    (openssl rand) via ALTER ROLE; JWT_SECRET baru 64-hex;
-   SEED_SUPERADMIN_PASS baru (catatan di `/root/flowcbt-secrets-note.txt`,
-   600). Semua di `/opt/flowcbt/flowcbt.env` (600, root). Backup DB diambil
+   SEED_SUPERADMIN_PASS baru (catatan di `/root/nilayku-secrets-note.txt`,
+   600). Semua di `/opt/nilayku/nilayku.env` (600, root). Backup DB diambil
    SEBELUM rotasi (`/tmp/db-before-rotate.sql.gz`, 52 KB, valid).
 4. **systemd** (	unit didefinisikan dan dijalankan):
-   `flowcbt-api.service`, `flowcbt-webserve.service`,
-   `flowcbt-worker.service`, `flowcbt-backup.service` + `.timer`
+   `nilayku-api.service`, `nilayku-webserve.service`,
+   `nilayku-worker.service`, `nilayku-backup.service` + `.timer`
    (OnCalendar 02:30, Persistent). Semua `active` + `enabled` (nyala
    setelah reboot). **Crash test**: `kill -9` API → systemd menaikkan
    ulang (PID baru) → `/healthz` 200 dalam 4 detik.
-5. **Binary keluar dari /tmp**: dibangun ke `/opt/flowcbt/bin/`
-   (`flowcbt-api`, `flowcbt-webserve`, `flowcbt-worker`), plus
+5. **Binary keluar dari /tmp**: dibangun ke `/opt/nilayku/bin/`
+   (`nilayku-api`, `nilayku-webserve`, `nilayku-worker`), plus
    `backup-db.sh` (pg_dump via `docker exec`, gzip 600, retensi 14).
-   Backup manual dijalankan: `flowcbt-20261123-070617.sql.gz` (52 KB).
-   Restore: `gunzip -c | docker exec -i flowcbt-pg psql -U flowcbt -d flowcbt`.
-6. **Worker kini hidup**: `journalctl -u flowcbt-worker` → "worker
+   Backup manual dijalankan: `nilayku-20261123-070617.sql.gz` (52 KB).
+   Restore: `gunzip -c | docker exec -i nilayku-pg psql -U nilayku -d nilayku`.
+6. **Worker kini hidup**: `journalctl -u nilayku-worker` → "worker
    berjalan interval=60s" — retensi tenant, queue email (retry
    eksponensial), pembersih snapshot proktor aktif untuk pertama kalinya.
-7. **Docker restart policy** `flowcbt-pg` → `unless-stopped` (reboot host
+7. **Docker restart policy** `nilayku-pg` → `unless-stopped` (reboot host
    tidak lagi mematikan DB diam-diam). Embedded-postgres 55432
    diberhentikan (SIGTERM; 0 koneksi aktif sebelumnya; datadir memang di
    /tmp).
@@ -1065,7 +1065,7 @@ namun tetap aman.
 
 ### 3. Refresh token staf → cookie httpOnly (P1-10)
 - `users/handlers_auth.go`: login & refresh meng-set cookie
-  `flowcbt_rt` (HttpOnly, SameSite=Lax, Path=/api/v1/auth, Max-Age 30
+  `nilayku_rt` (HttpOnly, SameSite=Lax, Path=/api/v1/auth, Max-Age 30
   hari) dan **menghapus refresh dari body respons** (`refresh_in_cookie:
   true`); refresh menerima cookie ATAU body (kompatibel); logout
   mencabut token dari cookie & menghapus cookie. Area siswa
@@ -1074,7 +1074,7 @@ namun tetap aman.
   refresh lama dari localStorage; tryRefresh `credentials:'same-origin'`
   & body opsional. Guru layout logout tetap memanggil POST /auth/logout.
 - Verifikasi: setelah login UI — localStorage refresh **KOSONG**,
-  cookie `flowcbt_rt` HttpOnly tersimpan, POST /auth/refresh tanpa body
+  cookie `nilayku_rt` HttpOnly tersimpan, POST /auth/refresh tanpa body
   → 200 access baru, logout menghapus cookie.
 
 ### 4. CORS dari env (P1-5)
@@ -1083,9 +1083,9 @@ namun tetap aman.
   `http://129.226.92.76:5173`.
 
 ### 5. Watchdog monitoring (P1-8)
-- `deploy/watchdog.sh` + `flowcbt-watchdog.{service,timer}` (tiap 5
-  menit): cek /readyz, frontend, container flowcbt-pg, berikut is-active
-  api/webserve/worker; status → /opt/flowcbt/status.txt; WARNING ke
+- `deploy/watchdog.sh` + `nilayku-watchdog.{service,timer}` (tiap 5
+  menit): cek /readyz, frontend, container nilayku-pg, berikut is-active
+  api/webserve/worker; status → /opt/nilayku/status.txt; WARNING ke
   journald; webhook opsional `WATCH_WEBHOOK_URL`. Manual run: status ok.
 
 ### Verifikasi keseluruhan

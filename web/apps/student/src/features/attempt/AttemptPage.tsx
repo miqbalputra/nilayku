@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { api } from '@flowcbt/api-client';
-import { Button, Card, Badge, BottomSheet, useToast, ThemeToggle, Icon } from '@flowcbt/ui';
-import { fmtDuration, QUESTION_TYPE_LABEL, sanitizeHtml, stripHtml, type ExamPacket, type Question, type SyncEvent } from '@flowcbt/shared';
+import { api } from '@nilayku/api-client';
+import { Button, Card, Badge, BottomSheet, useToast, ThemeToggle, Icon } from '@nilayku/ui';
+import { fmtDuration, QUESTION_TYPE_LABEL, sanitizeHtml, stripHtml, type ExamPacket, type Question, type SyncEvent } from '@nilayku/shared';
 import { db, LocalAttempt } from '../offline/db';
 import { calibrate, deadlineCountdownMs, drainOutbox, newEventId, type ServerClock } from '../offline/engine';
 
@@ -23,7 +23,7 @@ export default function AttemptPage() {
   const [warned, setWarned] = useState(0);
   const [lastSyncAt, setLastSyncAt] = useState<string | null>(null);
   const [studentName] = useState<string>(() => {
-    try { return localStorage.getItem('flowcbt-student-name') || 'Siswa'; } catch { return 'Siswa'; }
+    try { return localStorage.getItem('nilayku-student-name') || 'Siswa'; } catch { return 'Siswa'; }
   });
   const seqRef = useRef(0);
   const announcedRef = useRef<Set<number>>(new Set()); // ambang waktu yang sudah diumumkan ke screen reader
@@ -35,7 +35,7 @@ export default function AttemptPage() {
   const q: Question | undefined = questions[idx];
   const [scale, setScale] = useState(1);
   const initials = studentName.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'S';
-  const tenantName = packet?.exam.tenant_name || 'FlowCBT';
+  const tenantName = packet?.exam.tenant_name || 'Nilayku';
   const schoolInitials = tenantName.replace(/\([^)]*\)/g, '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'FC';
 
   // muat attempt dari IndexedDB (pemulihan, FR-7.8) + mulai jam monotonic terkalibrasi server

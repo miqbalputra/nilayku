@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 )
 
 const cursorTestID = "123e4567-e89b-42d3-a456-426614174000"

@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/examaccess"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/examaccess"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )

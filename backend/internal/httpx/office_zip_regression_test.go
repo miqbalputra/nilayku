@@ -57,10 +57,10 @@ func TestValidateZipEnforcesEntryCount(t *testing.T) {
 }
 
 func TestSpoolUploadLimitAndCleanup(t *testing.T) {
-	if _, err := SpoolUpload(strings.NewReader("12345678901"), 10, "flowcbt-test-*"); err == nil {
+	if _, err := SpoolUpload(strings.NewReader("12345678901"), 10, "nilayku-test-*"); err == nil {
 		t.Fatal("file melebihi batas harus ditolak")
 	}
-	file, err := SpoolUpload(strings.NewReader("1234567890"), 10, "flowcbt-test-*")
+	file, err := SpoolUpload(strings.NewReader("1234567890"), 10, "nilayku-test-*")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -98,7 +98,7 @@ func TestMultipartTotalLimitAppliedBeforeParse(t *testing.T) {
 	}
 }
 
-const testMultipartBoundary = "flowcbt-test-boundary-7f3a9c"
+const testMultipartBoundary = "nilayku-test-boundary-7f3a9c"
 
 func writeRepeatedTestByte(t *testing.T, dst io.Writer, count int, value byte) {
 	t.Helper()
@@ -189,7 +189,7 @@ func TestMultipartActualUploadBoundaries(t *testing.T) {
 			t.Fatal(err)
 		}
 		defer src.Close()
-		spooled, err := SpoolUpload(src, fileMax, "flowcbt-boundary-*")
+		spooled, err := SpoolUpload(src, fileMax, "nilayku-boundary-*")
 		if err != nil {
 			t.Fatalf("file tepat 20MiB harus diterima SpoolUpload: %v", err)
 		}
@@ -221,7 +221,7 @@ func TestMultipartActualUploadBoundaries(t *testing.T) {
 			t.Fatal(err)
 		}
 		defer src.Close()
-		spooled, err := SpoolUpload(src, fileMax, "flowcbt-boundary-*")
+		spooled, err := SpoolUpload(src, fileMax, "nilayku-boundary-*")
 		if spooled != nil {
 			CleanupTempFile(spooled)
 		}

@@ -1,4 +1,4 @@
-package id.flowcbt.exam
+package id.nilayku.exam
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -40,8 +40,8 @@ fun WebViewScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val allowedHost = remember { Uri.parse(BuildConfig.FLOWCBT_BASE_URL).host?.lowercase().orEmpty() }
-    val entryUrl = remember { BuildConfig.FLOWCBT_BASE_URL.trimEnd('/') + "/s/login" }
+    val allowedHost = remember { Uri.parse(BuildConfig.NILAYKU_BASE_URL).host?.lowercase().orEmpty() }
+    val entryUrl = remember { BuildConfig.NILAYKU_BASE_URL.trimEnd('/') + "/s/login" }
     val webViewRef = remember { mutableStateOf<WebView?>(null) }
     var pendingPermission by remember { mutableStateOf<PermissionRequest?>(null) }
 
@@ -85,20 +85,20 @@ fun WebViewScreen(
                     setSupportMultipleWindows(false)
                     mediaPlaybackRequiresUserGesture = false
                     cacheMode = WebSettings.LOAD_DEFAULT
-                    userAgentString = "$userAgentString FlowCBTAndroid/${BuildConfig.VERSION_NAME}"
+                    userAgentString = "$userAgentString NilaykuAndroid/${BuildConfig.VERSION_NAME}"
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         safeBrowsingEnabled = true
                     }
                 }
                 addJavascriptInterface(
                     NativeBridge(ctx.applicationContext) { onOpenDeviceCheck() },
-                    "FlowCBTNative",
+                    "NilaykuNative",
                 )
                 webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                         val url = request?.url ?: return true
                         val host = url.host?.lowercase()
-                        // Hanya izinkan navigasi HTTPS ke domain FlowCBT yang dikonfigurasi.
+                        // Hanya izinkan navigasi HTTPS ke domain Nilayku yang dikonfigurasi.
                         return url.scheme != "https" || host != allowedHost
                     }
 
@@ -161,7 +161,7 @@ fun WebViewScreen(
             pendingPermission = null
             webViewRef.value?.apply {
                 stopLoading()
-                removeJavascriptInterface("FlowCBTNative")
+                removeJavascriptInterface("NilaykuNative")
                 destroy()
             }
             webViewRef.value = null

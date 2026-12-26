@@ -74,7 +74,7 @@ async function main() {
 
   // Set refresh token sekali via evaluate (addInitScript akan menimpa token hasil
   // rotasi di setiap navigasi sehingga sesi guru selalu jatuh kembali ke /login).
-  await page.evaluate((rt) => localStorage.setItem('flowcbt-refresh', rt), refresh);
+  await page.evaluate((rt) => localStorage.setItem('nilayku-refresh', rt), refresh);
   await page.goto(TEACHER + '/dashboard', { waitUntil: 'networkidle' });
 
   const teacherRoutes = [

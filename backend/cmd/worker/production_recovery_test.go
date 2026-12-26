@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/config"
 )
 
 func TestValidateWorkerProductionSMTP(t *testing.T) {

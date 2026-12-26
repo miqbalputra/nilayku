@@ -1,4 +1,4 @@
-// Kontrak data Area Siswa — FlowCBT client offline-first (PWA).
+// Kontrak data Area Siswa — Nilayku client offline-first (PWA).
 
 export type QuestionType = 'mcq' | 'mcq_complex' | 'matching' | 'short_answer' | 'essay'
 

@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
@@ -67,9 +67,9 @@ func studentLockPGApplyMigration(ctx context.Context, conn *pgx.Conn, name strin
 
 func newStudentLockPGEnv(t *testing.T) *studentLockPGEnv {
 	t.Helper()
-	dsn := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
+		t.Skip("set NILAYKU_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
 		return nil
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {

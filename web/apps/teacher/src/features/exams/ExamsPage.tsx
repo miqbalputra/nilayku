@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Button, Badge, SkeletonTableRows, PageHeader, EmptyState, Icon, Input, DataTableToolbar, SortTh, type SortState } from '@flowcbt/ui';
-import { fmtDateTime, statusLabel, statusTone } from '@flowcbt/shared';
+import { useApiQuery, QueryError } from '@nilayku/api-client';
+import { Button, Badge, SkeletonTableRows, PageHeader, EmptyState, Icon, Input, DataTableToolbar, SortTh, type SortState } from '@nilayku/ui';
+import { fmtDateTime, statusLabel, statusTone } from '@nilayku/shared';
 
 export default function ExamsPage() {
   const { data: exams, refetch, error, isLoading } = useApiQuery<any[]>(['exams'], '/exams');

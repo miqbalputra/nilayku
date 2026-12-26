@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, useApiQuery, useApiPage, apiDownload, getAccessToken, API_BASE, QueryError } from '@flowcbt/api-client';
+import { api, useApiQuery, useApiPage, apiDownload, getAccessToken, API_BASE, QueryError } from '@nilayku/api-client';
 import {
   Button, Modal, useToast, Badge, Input, SkeletonTableRows, PageHeader, EmptyState, Icon,
   DataTableToolbar, SortTh, type SortState,
-} from '@flowcbt/ui';
-import { statusLabel, statusTone } from '@flowcbt/shared';
+} from '@nilayku/ui';
+import { statusLabel, statusTone } from '@nilayku/shared';
 
 // Manajemen siswa (FR-3.2/3.3/3.4): tabel padat, import 3 langkah, export, pindah kelas massal.
 export default function StudentsPage() {

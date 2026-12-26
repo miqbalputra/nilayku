@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 )
 
 // studentCursor adalah cursor keyset (name, id) yang terikat ke filter aktif.

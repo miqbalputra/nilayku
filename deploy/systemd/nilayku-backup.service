@@ -1,22 +1,22 @@
 [Unit]
-Description=FlowCBT backup database dan media melalui libpq network (terjadwal)
+Description=Nilayku backup database dan media melalui libpq network (terjadwal)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=flowcbt
-Group=flowcbt
-EnvironmentFile=-/opt/flowcbt/flowcbt.env
-Environment=BACKUP_DIR=/opt/flowcbt/data/backups
-Environment=BACKUP_LOCK_FILE=/opt/flowcbt/data/.backup.lock
-Environment=BACKUP_MEDIA_DIR=/opt/flowcbt/data/uploads
+User=nilayku
+Group=nilayku
+EnvironmentFile=-/opt/nilayku/nilayku.env
+Environment=BACKUP_DIR=/opt/nilayku/data/backups
+Environment=BACKUP_LOCK_FILE=/opt/nilayku/data/.backup.lock
+Environment=BACKUP_MEDIA_DIR=/opt/nilayku/data/uploads
 Environment=BACKUP_QUIESCE=required
-ExecStart=/opt/flowcbt/bin/backup-db.sh
+ExecStart=/opt/nilayku/bin/backup-db.sh
 # Fallback root hanya untuk unit start fixed bila shell utama terputus.
-# User flowcbt hanya boleh start stop/start unit berikut melalui polkit rule
+# User nilayku hanya boleh start stop/start unit berikut melalui polkit rule
 # yang sangat sempit; tidak ada sudo umum atau group daemon tambahan.
-ExecStopPost=+/usr/bin/systemctl start flowcbt-backup-quiesce-start.service
+ExecStopPost=+/usr/bin/systemctl start nilayku-backup-quiesce-start.service
 TimeoutStartSec=15min
 TimeoutStopSec=90
 UMask=0077
@@ -38,4 +38,4 @@ RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 CapabilityBoundingSet=
 AmbientCapabilities=
 LockPersonality=true
-ReadWritePaths=/opt/flowcbt/data
+ReadWritePaths=/opt/nilayku/data

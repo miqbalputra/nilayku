@@ -1,7 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { getAccessToken, logout as logoutAll, SESSION_END_EVENT } from '@flowcbt/api-client';
-import { Icon } from '@flowcbt/ui';
+import { getAccessToken, logout as logoutAll, SESSION_END_EVENT } from '@nilayku/api-client';
+import { Icon } from '@nilayku/ui';
 import LoginPage from './features/auth/LoginPage';
 import GuestPage from './features/auth/GuestPage';
 import ExamsPage from './features/exams/ExamsPage';

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/config"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"

@@ -37,7 +37,7 @@ self.addEventListener('push', (event: any) => {
       body: d.body || '',
       icon: '/pwa-192.png',
       badge: '/pwa-192.png',
-      tag: d.tag || 'flowcbt',
+      tag: d.tag || 'nilayku',
       data: { url: d.url || '/s/login' },
     }),
   )

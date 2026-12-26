@@ -1,4 +1,4 @@
-// Jembatan native Android FlowCBT. Browser/PWA tidak memiliki objek ini;
+// Jembatan native Android Nilayku. Browser/PWA tidak memiliki objek ini;
 // semua status hanya boolean/alasan perangkat, tanpa koordinat atau daftar app.
 export type NativeDeviceStatus = {
   app_version: string
@@ -14,7 +14,7 @@ export type NativeDeviceStatus = {
   ready?: boolean
 }
 
-type FlowCBTNativeBridge = {
+type NilaykuNativeBridge = {
   getDeviceStatus?: () => string | NativeDeviceStatus
   openDeviceCheck?: () => void
 }
@@ -41,24 +41,24 @@ function normalizeStatus(raw: unknown): NativeDeviceStatus | null {
   }
 }
 
-function browserWindow(): (Window & { FlowCBTNative?: FlowCBTNativeBridge }) | null {
+function browserWindow(): (Window & { NilaykuNative?: NilaykuNativeBridge }) | null {
   try {
-    return typeof window === 'undefined' ? null : window as Window & { FlowCBTNative?: FlowCBTNativeBridge }
+    return typeof window === 'undefined' ? null : window as Window & { NilaykuNative?: NilaykuNativeBridge }
   } catch {
     return null
   }
 }
 
-export function nativeAndroidBridge(): FlowCBTNativeBridge | null {
+export function nativeAndroidBridge(): NilaykuNativeBridge | null {
   const w = browserWindow()
-  const bridge = w?.FlowCBTNative
+  const bridge = w?.NilaykuNative
   return bridge && typeof bridge === 'object' ? bridge : null
 }
 
 export function isNativeAndroidApp(): boolean {
   if (nativeAndroidBridge()) return true
   try {
-    return typeof navigator !== 'undefined' && /FlowCBTAndroid\//.test(navigator.userAgent || '')
+    return typeof navigator !== 'undefined' && /NilaykuAndroid\//.test(navigator.userAgent || '')
   } catch {
     return false
   }

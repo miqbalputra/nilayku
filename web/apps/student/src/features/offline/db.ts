@@ -1,6 +1,6 @@
 // Penyimpanan lokal IndexedDB via Dexie (FR-7.2/7.3): paket soal ter-cache + outbox event.
 import Dexie, { Table } from 'dexie';
-import type { SyncEvent, ExamPacket, Question } from '@flowcbt/shared';
+import type { SyncEvent, ExamPacket, Question } from '@nilayku/shared';
 
 export interface LocalAttempt {
   attemptId: string;
@@ -20,7 +20,7 @@ export class FlowDB extends Dexie {
   outbox!: Table<SyncEvent & { attemptId: string }, string>;
   questions!: Table<LocalQuestion, string>;
   constructor() {
-    super('flowcbt-student');
+    super('nilayku-student');
     this.version(1).stores({
       attempts: 'attemptId, examId, status',
       outbox: 'client_event_id, attemptId, seq',

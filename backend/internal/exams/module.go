@@ -1,4 +1,4 @@
-// Package exams — modul Ujian & Pengerjaan FlowCBT (PRD M5, M6, M7, M8).
+// Package exams — modul Ujian & Pengerjaan Nilayku (PRD M5, M6, M7, M8).
 //
 // M5  Pengaturan & penjadwalan ujian: CRUD staf, publish (kuota billing),
 //
@@ -26,10 +26,10 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/billing"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/billing"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 )

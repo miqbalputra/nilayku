@@ -1,4 +1,4 @@
-# Status Remediation Hardening FlowCBT
+# Status Remediation Hardening Nilayku
 
 > **Baseline:** commit `079d80f`  
 > **Branch:** `fix/quality-remediation`  
@@ -65,9 +65,9 @@ hasil satu workstream tidak diklaim sebagai hasil workstream lain.
 | Area | Perubahan |
 |---|---|
 | CI | `actions/setup-go` membaca `backend/go.mod` melalui `go-version-file`; backend di-vet/test/build; frontend di-typecheck/test/build; test Node `.mjs` benar-benar dijalankan; audit produksi `frontend` memakai `npm audit --omit=dev --audit-level=high` selain audit web legacy; `govulncheck`, gitleaks, dan pemanggilan bersyarat skrip route/contract tersedia. |
-| Build/image | `Makefile` memiliki target terpisah untuk `flowcbt-api`, `flowcbt-worker`, dan `flowcbt-webserve`, serta test backend/frontend. Dockerfile backend mengikuti minor Go pada `go.mod` dan membangun ketiga binary. Dockerfile frontend memakai context root yang eksplisit, Node sesuai CI, copy selektif, dan ikon reproducible. |
+| Build/image | `Makefile` memiliki target terpisah untuk `nilayku-api`, `nilayku-worker`, dan `nilayku-webserve`, serta test backend/frontend. Dockerfile backend mengikuti minor Go pada `go.mod` dan membangun ketiga binary. Dockerfile frontend memakai context root yang eksplisit, Node sesuai CI, copy selektif, dan ikon reproducible. |
 | Runtime cmd | Selain integrasi config pada bagian follow-up, API mempertahankan `HTTP_PORT`/`HTTP_ADDR` loopback, deadline migrasi/startup/shutdown, `-migrate-only`, dan graceful shutdown. Worker mempertahankan format job/loop tanpa Redis dengan deadline dan SMTP context+TLS. `webserve` mendapat timeout, graceful shutdown, containment path, dan trusted-proxy handling. Seeder/probe memiliki validasi konfigurasi dan deadline. |
-| systemd | Semua service memakai `User=flowcbt`/`Group=flowcbt`, `NoNewPrivileges`, filesystem protektif, `ReadWritePaths` hanya `/opt/flowcbt/data`, serta `MemoryMax`, `CPUQuota`, dan `TasksMax`. API/webserve listen loopback. Unit backup/watchdog memerlukan provisioning grup Docker atau socket proxy yang setara aman. |
+| systemd | Semua service memakai `User=nilayku`/`Group=nilayku`, `NoNewPrivileges`, filesystem protektif, `ReadWritePaths` hanya `/opt/nilayku/data`, serta `MemoryMax`, `CPUQuota`, dan `TasksMax`. API/webserve listen loopback. Unit backup/watchdog memerlukan provisioning grup Docker atau socket proxy yang setara aman. |
 | nginx/proxy | `X-Forwarded-For` ditulis dari `$remote_addr`, bukan `$proxy_add_x_forwarded_for`; header `Forwarded` dihapus. Default tidak mempercayai upstream proxy. Allowlist `set_real_ip_from` dan `TRUSTED_PROXIES` harus diisi secara eksplisit dan konsisten bila ada proxy tepercaya. |
 | Backup | `umask 077`, lock bila `flock` tersedia, temporary file, `gzip -t`, SHA-256 manifest, marker `.complete`, rename atomic, retensi aman, dan arsip media opsional. Offsite dapat berupa direktori mount, remote rclone, atau command dengan argumen; tidak ada kredensial offsite hardcoded. Nama dump mempertahankan pola lama dengan suffix hanya untuk menghindari collision. |
 | Restore | Verifikasi gzip dan checksum/manifest, penolakan symlink, `chmod 600`, pemeriksaan tabel target, konfirmasi frase/`--yes`, transaksi `ON_ERROR_STOP`, dan backup pra-restore produksi. Target non-empty hanya melalui break-glass `--force` yang tetap memerlukan konfirmasi; jalur normal memakai database bersih. Media tidak ditimpa otomatis. |
@@ -88,7 +88,7 @@ perubahan di luar scope selesai.
 | `go build ./...` dan `go vet ./...` di `backend` | **PASS** pada pemeriksaan penuh yang sama. |
 | `go test ./cmd/api ./cmd/worker ./cmd/webserve -count=1` | **PASS**. |
 | `go test -race ./cmd/... -count=1` | **PASS** pada follow-up, termasuk package runtimeconfig dan test production recovery. |
-| `make BACKEND_BIN=<temp> build-backend` | **PASS** pada rerun setelah tree konsisten: `flowcbt-api`, `flowcbt-worker`, dan `flowcbt-webserve` semuanya dihasilkan dan executable. Percobaan sebelumnya sempat terblokir oleh perubahan konkuren di luar scope, sehingga tetap perlu rerun pada CI yang bersih. |
+| `make BACKEND_BIN=<temp> build-backend` | **PASS** pada rerun setelah tree konsisten: `nilayku-api`, `nilayku-worker`, dan `nilayku-webserve` semuanya dihasilkan dan executable. Percobaan sebelumnya sempat terblokir oleh perubahan konkuren di luar scope, sehingga tetap perlu rerun pada CI yang bersih. |
 | `make BACKEND_BIN=<temp> test build` | **PASS** pada follow-up: test backend/frontend, ketiga binary, ikon, dan build frontend setelah integrasi runtimeconfig. |
 | `bash scripts/test-frontend.sh` | **PASS**: typecheck dan seluruh test Node `.mjs` yang ditemukan (35 pada pemeriksaan follow-up terakhir). |
 | `npm run build` di `frontend` | **PASS** pada follow-up; TypeScript, Vite, dan generasi service worker/PWA berhasil. |
@@ -126,7 +126,7 @@ perubahan di luar scope selesai.
   cookie device, memiliki `Secure` pada production.
 - Verifikasi nilai DB pool/upload/import/cards/Argon2/SSE dari environment
   benar-benar sampai ke pool/handler, bukan hanya tercantum di `.env.example`.
-- Provisioning dan verifikasi aktual user `flowcbt`, permission `0600` env,
+- Provisioning dan verifikasi aktual user `nilayku`, permission `0600` env,
   direktori data, systemd daemon-reload, restart, resource limit, dan journald.
 - `nginx -t` serta uji header melalui topologi proxy nyata. Tentukan IP/CIDR
   trusted proxy yang sama di nginx dan API; jangan mempercayai semua peer.
@@ -149,7 +149,7 @@ perubahan di luar scope selesai.
 ## Tindakan operator sebelum memakai konfigurasi ini
 
 1. Baca `README.md` bagian operasional dan sesuaikan provisioning dengan host.
-2. Isi secret melalui secret manager/`/opt/flowcbt/flowcbt.env` mode `0600`;
+2. Isi secret melalui secret manager/`/opt/nilayku/nilayku.env` mode `0600`;
    jangan memindahkan kredensial ke repo atau argumen skrip.
 3. Tentukan topologi loopback/nginx/trusted proxy dan direktori offsite.
 4. Jalankan seluruh gate lokal dan staging di atas, lalu catat buktinya di

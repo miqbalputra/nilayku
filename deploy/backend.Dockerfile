@@ -9,19 +9,19 @@ RUN go mod download
 # tidak diperlukan untuk kompilasi dan tidak boleh masuk ke image.
 COPY cmd ./cmd
 COPY internal ./internal
-RUN CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/flowcbt-api ./cmd/api && \
-    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/flowcbt-worker ./cmd/worker && \
-    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/flowcbt-webserve ./cmd/webserve
+RUN CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/nilayku-api ./cmd/api && \
+    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/nilayku-worker ./cmd/worker && \
+    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /out/nilayku-webserve ./cmd/webserve
 
 FROM alpine:3.22
 RUN apk add --no-cache ca-certificates tzdata && \
-    addgroup -S -g 10001 flowcbt && \
-    adduser -S -D -H -u 10001 -G flowcbt flowcbt && \
+    addgroup -S -g 10001 nilayku && \
+    adduser -S -D -H -u 10001 -G nilayku nilayku && \
     mkdir -p /data/uploads /data/backups && \
-    chown -R flowcbt:flowcbt /data
-COPY --from=build /out/flowcbt-api /usr/local/bin/flowcbt-api
-COPY --from=build /out/flowcbt-worker /usr/local/bin/flowcbt-worker
-COPY --from=build /out/flowcbt-webserve /usr/local/bin/flowcbt-webserve
+    chown -R nilayku:nilayku /data
+COPY --from=build /out/nilayku-api /usr/local/bin/nilayku-api
+COPY --from=build /out/nilayku-worker /usr/local/bin/nilayku-worker
+COPY --from=build /out/nilayku-webserve /usr/local/bin/nilayku-webserve
 # Container perlu listen pada interface internal agar nginx/service lain bisa
 # menjangkaunya. Deployment host/systemd tetap memakai 127.0.0.1 secara default.
 ENV TZ=Asia/Jakarta \
@@ -34,4 +34,4 @@ EXPOSE 8080
 # /healthz tetap liveness ringan dan sengaja tidak dipakai untuk gate traffic.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
     CMD wget -q -O /dev/null http://127.0.0.1:8080/readyz || exit 1
-CMD ["flowcbt-api"]
+CMD ["nilayku-api"]

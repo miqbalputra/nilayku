@@ -1,7 +1,7 @@
 // Unit test mesin offline (AC-1..AC-5) — dijalankan via vitest (node, tanpa browser).
 import { describe, expect, it } from 'vitest';
 import { drainOutbox, reduceAnswers, monotonicClock, calibrate, deadlineCountdownMs, connState, newEventId, toWireEvents } from './engine';
-import type { SyncEvent } from '@flowcbt/shared';
+import type { SyncEvent } from '@nilayku/shared';
 import type { OutboxStore } from './engine';
 
 class MemStore implements OutboxStore {

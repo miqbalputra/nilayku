@@ -8,7 +8,7 @@ import (
 )
 
 func TestRequireDisposablePostgresGuard(t *testing.T) {
-	const remoteDSN = "postgresql://user:pass@192.0.2.1:5432/flowcbt?sslmode=disable"
+	const remoteDSN = "postgresql://user:pass@192.0.2.1:5432/nilayku?sslmode=disable"
 
 	t.Run("opt-in wajib sebelum parse/koneksi", func(t *testing.T) {
 		t.Setenv(AllowDestructivePostgresEnv, "")
@@ -29,9 +29,9 @@ func TestRequireDisposablePostgresGuard(t *testing.T) {
 	for _, host := range []string{"127.0.0.1", "::1", "localhost"} {
 		t.Run("loopback_"+host, func(t *testing.T) {
 			t.Setenv(AllowDestructivePostgresEnv, "true")
-			dsn := "postgresql://user:pass@" + host + ":5432/flowcbt?sslmode=disable"
+			dsn := "postgresql://user:pass@" + host + ":5432/nilayku?sslmode=disable"
 			if host == "::1" {
-				dsn = "postgresql://user:pass@[::1]:5432/flowcbt?sslmode=disable"
+				dsn = "postgresql://user:pass@[::1]:5432/nilayku?sslmode=disable"
 			}
 			if err := RequireDisposablePostgres(dsn); err != nil {
 				t.Fatalf("loopback disposable ditolak: %v", err)

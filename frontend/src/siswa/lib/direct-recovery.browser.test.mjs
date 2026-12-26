@@ -51,11 +51,11 @@ test('H3 direct recovery pada IndexedDB nyata menolak missing/mismatch tanpa rep
   const context = await browser.newContext({ serviceWorkers: 'block' })
   await context.addInitScript(() => {
     localStorage.clear()
-    localStorage.setItem('flowcbt.student.account', 'account-a')
-    localStorage.setItem('flowcbt.student.access', 'access-a')
-    localStorage.setItem('flowcbt.student.refresh', 'refresh-a')
-    localStorage.setItem('flowcbt.student.generation', '0')
-    localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-a')
+    localStorage.setItem('nilayku.student.account', 'account-a')
+    localStorage.setItem('nilayku.student.access', 'access-a')
+    localStorage.setItem('nilayku.student.refresh', 'refresh-a')
+    localStorage.setItem('nilayku.student.generation', '0')
+    localStorage.setItem('nilayku.student.auth_nonce', 'nonce-a')
     window.__recoveryCalls = []
     window.fetch = async (input, init) => {
       window.__recoveryCalls.push({ url: String(input), body: init?.body ?? null })

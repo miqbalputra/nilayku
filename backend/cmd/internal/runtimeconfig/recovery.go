@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 const (

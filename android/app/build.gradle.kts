@@ -4,20 +4,20 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val flowcbtBaseUrl = (project.findProperty("flowcbtBaseUrl") as String?)
-    ?: "https://flowcbt.129.226.92.76.sslip.io"
+val nilaykuBaseUrl = (project.findProperty("nilaykuBaseUrl") as String?)
+    ?: "https://nilayku.129.226.92.76.sslip.io"
 
 android {
-    namespace = "id.flowcbt.exam"
+    namespace = "id.nilayku.exam"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "id.flowcbt.exam"
+        applicationId = "id.nilayku.exam"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
-        buildConfigField("String", "FLOWCBT_BASE_URL", "\"$flowcbtBaseUrl\"")
+        versionCode = 3
+        versionName = "1.2.0"
+        buildConfigField("String", "NILAYKU_BASE_URL", "\"$nilaykuBaseUrl\"")
     }
 
     buildTypes {
@@ -33,18 +33,18 @@ android {
                 "proguard-rules.pro",
             )
             // Signing release diisi lewat properties/env saat build rilis.
-            val storePath = (project.findProperty("flowcbtReleaseStoreFile") as String?)
-                ?: System.getenv("FLOWCBT_RELEASE_STORE_FILE")
+            val storePath = (project.findProperty("nilaykuReleaseStoreFile") as String?)
+                ?: System.getenv("NILAYKU_RELEASE_STORE_FILE")
             if (!storePath.isNullOrBlank()) {
                 signingConfigs {
                     create("release") {
                         storeFile = file(storePath)
-                        storePassword = (project.findProperty("flowcbtReleaseStorePassword") as String?)
-                            ?: System.getenv("FLOWCBT_RELEASE_STORE_PASSWORD")
-                        keyAlias = (project.findProperty("flowcbtReleaseKeyAlias") as String?)
-                            ?: System.getenv("FLOWCBT_RELEASE_KEY_ALIAS")
-                        keyPassword = (project.findProperty("flowcbtReleaseKeyPassword") as String?)
-                            ?: System.getenv("FLOWCBT_RELEASE_KEY_PASSWORD")
+                        storePassword = (project.findProperty("nilaykuReleaseStorePassword") as String?)
+                            ?: System.getenv("NILAYKU_RELEASE_STORE_PASSWORD")
+                        keyAlias = (project.findProperty("nilaykuReleaseKeyAlias") as String?)
+                            ?: System.getenv("NILAYKU_RELEASE_KEY_ALIAS")
+                        keyPassword = (project.findProperty("nilaykuReleaseKeyPassword") as String?)
+                            ?: System.getenv("NILAYKU_RELEASE_KEY_PASSWORD")
                     }
                 }
                 signingConfig = signingConfigs.getByName("release")

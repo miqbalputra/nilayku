@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/grading"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/grading"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )

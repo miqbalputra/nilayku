@@ -5,7 +5,7 @@
 import type { GuestLoginInput } from './guest-utils'
 
 export const GUEST_IDEMPOTENCY_HEADER = 'Idempotency-Key'
-export const GUEST_IDEMPOTENCY_PREFIX = 'flowcbt.guest_idempotency.v1.'
+export const GUEST_IDEMPOTENCY_PREFIX = 'nilayku.guest_idempotency.v1.'
 
 export interface GuestIdempotencyRecord {
   version: 1

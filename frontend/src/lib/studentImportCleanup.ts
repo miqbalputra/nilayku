@@ -1,4 +1,4 @@
-export const STUDENT_IMPORT_STORAGE_PREFIX = 'flowcbt.student-import.v1.'
+export const STUDENT_IMPORT_STORAGE_PREFIX = 'nilayku.student-import.v1.'
 
 type ImportStorage = Pick<Storage, 'length' | 'key' | 'getItem' | 'removeItem'>
 

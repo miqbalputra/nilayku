@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { api, useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Button, Card, Badge, useToast, SkeletonList, SkeletonTableRows, PageHeader, EmptyState, Icon } from '@flowcbt/ui';
-import { fmtDateTime } from '@flowcbt/shared';
+import { api, useApiQuery, QueryError } from '@nilayku/api-client';
+import { Button, Card, Badge, useToast, SkeletonList, SkeletonTableRows, PageHeader, EmptyState, Icon } from '@nilayku/ui';
+import { fmtDateTime } from '@nilayku/shared';
 
 // Halaman paket & langganan (FR-10.1–10.3): beli self-service via checkout, riwayat invoice.
 export default function BillingPage() {

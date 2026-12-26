@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/auth"
+	"nilayku/backend/internal/auth"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -227,18 +227,18 @@ func TestRevokeSubjectFamilyTxSuperadminWithoutTenant(t *testing.T) {
 func TestLogoutCSRFAndRefreshCredentialContract(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/logout", strings.NewReader(`{"refresh_token":"body-token"}`))
 	req.Header.Set(LogoutCSRFHeader, LogoutCSRFValue)
-	req.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: "cookie-token"})
+	req.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: "cookie-token"})
 	if !ValidLogoutCSRF(req) {
 		t.Fatal("header CSRF tunggal harus diterima")
 	}
-	token, err := RefreshTokenFromRequest(req, "flowcbt_rt")
+	token, err := RefreshTokenFromRequest(req, "nilayku_rt")
 	if err != nil || token != "body-token" {
 		t.Fatalf("body harus precedence: token=%q err=%v", token, err)
 	}
 
 	cookieReq := httptest.NewRequest(http.MethodPost, "/logout", nil)
-	cookieReq.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: "cookie-token"})
-	token, err = RefreshTokenFromRequest(cookieReq, "flowcbt_rt")
+	cookieReq.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: "cookie-token"})
+	token, err = RefreshTokenFromRequest(cookieReq, "nilayku_rt")
 	if err != nil || token != "cookie-token" || ValidLogoutCSRF(cookieReq) {
 		t.Fatalf("cookie fallback/CSRF salah: token=%q err=%v csrf=%v", token, err, ValidLogoutCSRF(cookieReq))
 	}
@@ -265,22 +265,22 @@ func TestRevokeRefreshFamilyTxPropagatesDBFailure(t *testing.T) {
 
 func TestRefreshTokensFromRequestKeepsAllLogoutCredentials(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/logout", strings.NewReader(`{"refresh_token":"body-token"}`))
-	req.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: "cookie-token"})
-	tokens, err := RefreshTokensFromRequest(req, "flowcbt_rt")
+	req.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: "cookie-token"})
+	tokens, err := RefreshTokensFromRequest(req, "nilayku_rt")
 	if err != nil || strings.Join(tokens, ",") != "body-token,cookie-token" {
 		t.Fatalf("logout harus menerima body+cookie: tokens=%#v err=%v", tokens, err)
 	}
 
 	duplicate := httptest.NewRequest(http.MethodPost, "/logout", strings.NewReader(`{"refresh_token":"same-token"}`))
-	duplicate.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: "same-token"})
-	tokens, err = RefreshTokensFromRequest(duplicate, "flowcbt_rt")
+	duplicate.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: "same-token"})
+	tokens, err = RefreshTokensFromRequest(duplicate, "nilayku_rt")
 	if err != nil || len(tokens) != 1 || tokens[0] != "same-token" {
 		t.Fatalf("credential identik harus di-deduplikasi: tokens=%#v err=%v", tokens, err)
 	}
 
 	legacy := httptest.NewRequest(http.MethodPost, "/refresh", strings.NewReader(`{"refresh_token":"body-token"}`))
-	legacy.AddCookie(&http.Cookie{Name: "flowcbt_rt", Value: "cookie-token"})
-	token, err := RefreshTokenFromRequest(legacy, "flowcbt_rt")
+	legacy.AddCookie(&http.Cookie{Name: "nilayku_rt", Value: "cookie-token"})
+	token, err := RefreshTokenFromRequest(legacy, "nilayku_rt")
 	if err != nil || token != "body-token" {
 		t.Fatalf("precedence refresh lama berubah: token=%q err=%v", token, err)
 	}

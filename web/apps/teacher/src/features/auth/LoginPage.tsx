@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, setAccessToken, setRefreshToken } from '@flowcbt/api-client';
-import { Button, Input, useToast, Icon, AuthLayout } from '@flowcbt/ui';
+import { api, setAccessToken, setRefreshToken } from '@nilayku/api-client';
+import { Button, Input, useToast, Icon, AuthLayout } from '@nilayku/ui';
 
 export default function LoginPage() {
   const nav = useNavigate();
@@ -30,7 +30,7 @@ export default function LoginPage() {
         'Pantau peserta live dengan pencatatan pelanggaran.',
         'Laporan instan siap diekspor ke Excel dan CSV.',
       ]}
-      asideFoot="FlowCBT · Ruang guru & admin"
+      asideFoot="Nilayku · Ruang guru & admin"
       footer={<>Belum punya akun? <Link to="/register">Daftarkan sekolah Anda</Link></>}
     >
         <form onSubmit={submit} style={{ display: 'grid', gap: 14 }}>

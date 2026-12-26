@@ -70,11 +70,11 @@ func TestBackupCodeFormat(t *testing.T) {
 }
 
 func TestProvisioningURI(t *testing.T) {
-	u := TOTPProvisioningURI("FlowCBT", "guru@sekolah.sch.id", "ABC123")
-	if !strings.HasPrefix(u, "otpauth://totp/FlowCBT:") {
+	u := TOTPProvisioningURI("Nilayku", "guru@sekolah.sch.id", "ABC123")
+	if !strings.HasPrefix(u, "otpauth://totp/Nilayku:") {
 		t.Fatalf("URI tidak valid: %s", u)
 	}
-	if !strings.Contains(u, "secret=ABC123") || !strings.Contains(u, "issuer=FlowCBT") {
+	if !strings.Contains(u, "secret=ABC123") || !strings.Contains(u, "issuer=Nilayku") {
 		t.Fatalf("URI tidak memuat secret/issuer: %s", u)
 	}
 }

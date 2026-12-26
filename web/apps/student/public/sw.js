@@ -3,7 +3,7 @@
 // X-01: anotasi `(e: any)` sebelumnya membuat SyntaxError sehingga SW tidak pernah terdaftar.
 // P0: produksi menyajikan app ini di bawah /exam/ (base vite) — semua path shell
 // harus absolut dengan prefix /exam/.
-const CACHE = 'flowcbt-shell-v3';
+const CACHE = 'nilayku-shell-v3';
 const BASE = '/exam/';
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'favicon.svg'];
 

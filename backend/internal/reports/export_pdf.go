@@ -2,7 +2,7 @@
 // Generator tabel ada di internal/pdfgen (dipakai bersama students).
 package reports
 
-import "flowcbt/backend/internal/pdfgen"
+import "nilayku/backend/internal/pdfgen"
 
 import (
 	"fmt"

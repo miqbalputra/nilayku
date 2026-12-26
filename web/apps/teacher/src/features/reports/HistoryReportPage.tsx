@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useApiQuery, QueryError } from '@flowcbt/api-client';
+import { useApiQuery, QueryError } from '@nilayku/api-client';
 import {
   Badge, SkeletonTableRows, PageHeader, EmptyState, Button, Icon, Input,
   DataTableToolbar, SortTh, type SortState,
-} from '@flowcbt/ui';
-import { fmtDateTime, statusLabel, statusTone } from '@flowcbt/shared';
+} from '@nilayku/ui';
+import { fmtDateTime, statusLabel, statusTone } from '@nilayku/shared';
 
 // Laporan historis (FR-9.6/9.7): daftar ujian + pencarian, filter, dan pengurutan.
 export default function HistoryReportPage() {

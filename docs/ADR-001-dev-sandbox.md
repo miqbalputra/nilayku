@@ -26,8 +26,8 @@ yang dipakai selama pengembangan di sandbox, beserta alasannya. Semua penyimpang
 - Migrasi database 000001–000013: 000001–000010 dari PRD §18.6 (kecuali nilai tambahan `'mock'` pada enum payment provider), ditambah 000011–000013 untuk penguatan (status tenant, outbox email, integritas)
   pada CHECK constraint seperti tabel di atas). Migrasi **000011** ditambahkan di luar PRD
   untuk menegakkan status tenant di RLS (lihat `rencana_update.md`, temuan `X-04`).
-- RLS PostgreSQL dengan `app.tenant_id` per transaksi, dua role DB (`flowcbt_app` /
-  `flowcbt_system`), diverifikasi oleh integration test AC-9.
+- RLS PostgreSQL dengan `app.tenant_id` per transaksi, dua role DB (`nilayku_app` /
+  `nilayku_system`), diverifikasi oleh integration test AC-9.
 - Semua endpoint API, AC-1..AC-12, skema JWT + rotasi refresh dengan deteksi reuse,
   idempotensi `answers:sync` via `client_event_id`, anti-cheat, grading, billing
   (trial/per-exam/monthly + refund saat unpublish), retensi 7 hari + purge, SSE live report.

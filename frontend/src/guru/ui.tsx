@@ -315,7 +315,7 @@ export function ProgressBar({ value, max = 100, tone = 'primary', label }: { val
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-label={label}
+      aria-label={label ?? 'Kemajuan'}
     >
       <span style={{ width: `${pct}%`, background: color }} />
     </div>

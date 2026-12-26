@@ -1,10 +1,10 @@
-# PRD — FlowCBT
+# PRD — Nilayku
 
 **Computer Based Test (CBT) Ujian Online Multi-Sekolah, Berbayar (SaaS)**
 
 | Item | Detail |
 |---|---|
-| Nama Produk | FlowCBT |
+| Nama Produk | Nilayku |
 | Versi Dokumen | 1.2 (final untuk implementasi v1) |
 | Tanggal | 15 November 2026 |
 | Stack | Backend: Golang · Database: PostgreSQL · Frontend: React |
@@ -38,7 +38,7 @@
 
 ## 1. Ringkasan Produk
 
-FlowCBT adalah platform ujian berbasis komputer (CBT) yang dapat digunakan oleh sekolah/lembaga dari jenjang apa pun (PAUD sampai perguruan tinggi, bimbel, pesantren, PKBM, kursus). Guru/admin mendaftar sendiri, membuat soal dengan format AKM, menjadwalkan ujian, dan memantau pelaksanaan secara real-time. Siswa mengerjakan ujian lewat browser di HP atau komputer, **tetap bisa mengerjakan saat koneksi terputus** dan jawaban akan **tersinkronisasi otomatis** saat online kembali.
+Nilayku adalah platform ujian berbasis komputer (CBT) yang dapat digunakan oleh sekolah/lembaga dari jenjang apa pun (PAUD sampai perguruan tinggi, bimbel, pesantren, PKBM, kursus). Guru/admin mendaftar sendiri, membuat soal dengan format AKM, menjadwalkan ujian, dan memantau pelaksanaan secara real-time. Siswa mengerjakan ujian lewat browser di HP atau komputer, **tetap bisa mengerjakan saat koneksi terputus** dan jawaban akan **tersinkronisasi otomatis** saat online kembali.
 
 ### 1.1 Masalah yang Diselesaikan
 1. Ujian berbasis kertas mahal, lambat dikoreksi, dan rekap nilai manual.
@@ -67,7 +67,7 @@ FlowCBT adalah platform ujian berbasis komputer (CBT) yang dapat digunakan oleh 
 
 | Peran | Deskripsi | Hak Akses Utama |
 |---|---|---|
-| **Super Admin (Platform)** | Tim FlowCBT | Kelola tenant, paket, harga, pembayaran, monitoring platform |
+| **Super Admin (Platform)** | Tim Nilayku | Kelola tenant, paket, harga, pembayaran, monitoring platform |
 | **Admin Sekolah (Owner)** | Pendaftar pertama/penanggung jawab langganan | Semua fitur tenant, kelola guru, billing |
 | **Guru** | Pembuat soal & pengawas | Kelola soal, ujian, siswa pada kelas yang ditugaskan, laporan |
 | **Siswa** | Peserta ujian | Mengerjakan ujian yang ditugaskan, lihat riwayat & nilai (jika diizinkan) |
@@ -580,9 +580,9 @@ Persyaratan inti: **koneksi terputus → tetap bisa mengerjakan → otomatis sin
 
 | Layanan | Keterangan |
 |---|---|
-| `flowcbt-api` | Go API (stateless), health check `/healthz` |
-| `flowcbt-worker` | Go worker (import/export, email, re-grade, retensi, rekonsiliasi pembayaran) |
-| `flowcbt-web` | React (build statis, disajikan Nginx/Caddy), mencakup PWA siswa dan SPA guru |
+| `nilayku-api` | Go API (stateless), health check `/healthz` |
+| `nilayku-worker` | Go worker (import/export, email, re-grade, retensi, rekonsiliasi pembayaran) |
+| `nilayku-web` | React (build statis, disajikan Nginx/Caddy), mencakup PWA siswa dan SPA guru |
 | `postgres` | PostgreSQL 16 dengan volume persisten |
 | `redis` | Cache, pub/sub realtime, antrean job, rate limit |
 | `minio` atau S3-compatible eksternal | Media soal, snapshot kamera, file import/export |

@@ -122,7 +122,7 @@ var weakSeedPasswords = map[string]bool{
 	"admin":         true,
 	"admin123":      true,
 	"changeme":      true,
-	"flowcbt":       true,
+	"nilayku":       true,
 	"password":      true,
 	"password123":   true,
 	"password1234":  true,
@@ -138,7 +138,7 @@ func isWeakSeedPassword(lower string) bool {
 	return strings.HasPrefix(lower, "admin") ||
 		strings.Contains(lower, "password") ||
 		strings.Contains(lower, "changeme") ||
-		strings.Contains(lower, "flowcbt")
+		strings.Contains(lower, "nilayku")
 }
 
 func passwordClasses(value string) int {

@@ -47,20 +47,20 @@ async function newContext(browser) {
       localStorage.clear()
       sessionStorage.clear()
       localStorage.setItem('__student_cleanup_seeded', '1')
-      localStorage.setItem('flowcbt.student.account', 'student-a')
-      localStorage.setItem('flowcbt.student.access', accessA)
-      localStorage.setItem('flowcbt.student.refresh', 'refresh-a')
-      localStorage.setItem('flowcbt.student.generation', '0')
-      localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-a')
-      localStorage.setItem('flowcbt.access', accessA)
-      localStorage.setItem('flowcbt.refresh', 'refresh-a')
-      localStorage.setItem('flowcbt.auth.scope', 'student')
+      localStorage.setItem('nilayku.student.account', 'student-a')
+      localStorage.setItem('nilayku.student.access', accessA)
+      localStorage.setItem('nilayku.student.refresh', 'refresh-a')
+      localStorage.setItem('nilayku.student.generation', '0')
+      localStorage.setItem('nilayku.student.auth_nonce', 'nonce-a')
+      localStorage.setItem('nilayku.access', accessA)
+      localStorage.setItem('nilayku.refresh', 'refresh-a')
+      localStorage.setItem('nilayku.auth.scope', 'student')
       for (const store of [localStorage, sessionStorage]) {
-        store.setItem('flowcbt.profile', '{"name":"Legacy Name"}')
+        store.setItem('nilayku.profile', '{"name":"Legacy Name"}')
         store.setItem('cbt.last_exam_token', 'LEGACY-TOKEN')
-        store.setItem('flowcbt.profile.student-a', '{"name":"Account A"}')
+        store.setItem('nilayku.profile.student-a', '{"name":"Account A"}')
         store.setItem('cbt.last_exam_token.student-a', 'TOKEN-A')
-        store.setItem('flowcbt.profile.student-b', '{"name":"Other B"}')
+        store.setItem('nilayku.profile.student-b', '{"name":"Other B"}')
         store.setItem('cbt.last_exam_token.student-b', 'TOKEN-B')
       }
     }
@@ -187,18 +187,18 @@ test('H1/M2/M3 binding dan strict cleanup siswa pada Chromium+IndexedDB nyata', 
       const cleaned = await page.evaluate(async () => {
         const db = await import('/src/siswa/db.ts')
         const read = store => ({
-          legacyProfile: store.getItem('flowcbt.profile'),
+          legacyProfile: store.getItem('nilayku.profile'),
           legacyToken: store.getItem('cbt.last_exam_token'),
-          scopedProfile: store.getItem('flowcbt.profile.student-a'),
+          scopedProfile: store.getItem('nilayku.profile.student-a'),
           scopedToken: store.getItem('cbt.last_exam_token.student-a'),
-          otherProfile: store.getItem('flowcbt.profile.student-b'),
+          otherProfile: store.getItem('nilayku.profile.student-b'),
           otherToken: store.getItem('cbt.last_exam_token.student-b'),
         })
         return {
           local: read(localStorage), session: read(sessionStorage),
           attempt: await db.getAttempt('wipe-me') ?? null,
-          access: localStorage.getItem('flowcbt.student.access'),
-          refresh: localStorage.getItem('flowcbt.student.refresh'),
+          access: localStorage.getItem('nilayku.student.access'),
+          refresh: localStorage.getItem('nilayku.student.refresh'),
         }
       })
       for (const store of [cleaned.local, cleaned.session]) {
@@ -222,7 +222,7 @@ test('H1/M2/M3 binding dan strict cleanup siswa pada Chromium+IndexedDB nyata', 
         path: location.pathname,
         inputs: [...document.querySelectorAll('input')].map(input => input.value),
         body: document.body.innerText,
-        otherProfile: localStorage.getItem('flowcbt.profile.student-b'),
+        otherProfile: localStorage.getItem('nilayku.profile.student-b'),
       }))
       assert.equal(start.path, '/s/exams/start-id/start')
       assert.equal(start.inputs.some(value => /TOKEN|LEGACY/.test(value)), false)

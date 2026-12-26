@@ -8,7 +8,7 @@ import (
 )
 
 func effectiveTestDSN(authority, query string) string {
-	return "postgres://flowcbt_app:app-secret-123!@" + authority + "/flowcbt?" + query
+	return "postgres://nilayku_app:app-secret-123!@" + authority + "/nilayku?" + query
 }
 
 func TestPgxCharacterizationAndRejectSSLAliasEveryForm(t *testing.T) {
@@ -21,7 +21,7 @@ func TestPgxCharacterizationAndRejectSSLAliasEveryForm(t *testing.T) {
 		t.Fatal("bukti F2 berubah: trailing ssl=true tidak lagi menonaktifkan verifikasi pada pgx ini")
 	}
 	if _, err := ParseEffectivePostgresConfig(trailing); err == nil {
-		t.Fatal("parser FlowCBT menerima trailing ssl=true")
+		t.Fatal("parser Nilayku menerima trailing ssl=true")
 	}
 
 	validTLS := followupValidTLSQuery(writeFollowupValidRootCA(t))
@@ -67,7 +67,7 @@ func TestEffectivePostgresConfigRejectsEveryFallback(t *testing.T) {
 	rootCA := writeFollowupValidRootCA(t)
 	validTLS := followupValidTLSQuery(rootCA)
 
-	// Karakterisasi langsung membuktikan bahwa input yang ditolak FlowCBT
+	// Karakterisasi langsung membuktikan bahwa input yang ditolak Nilayku
 	// memang menghasilkan fallback pada pgx; ini bukan fixture yang invalid
 	// secara kebetulan sebelum mencapai guard.
 	multi := effectiveTestDSN("db1.example:1111,db2.example:2222", validTLS)
@@ -105,7 +105,7 @@ func TestEffectivePostgresConfigRejectsEveryFallback(t *testing.T) {
 	if effective.PoolConfig.ConnConfig != effective.ConnConfig {
 		t.Fatal("validasi dan pool tidak memakai representasi efektif yang sama")
 	}
-	if effective.ConnConfig.User != "flowcbt_app" || effective.ConnConfig.Password != "app-secret-123!" || effective.ConnConfig.Database != "flowcbt" {
+	if effective.ConnConfig.User != "nilayku_app" || effective.ConnConfig.Password != "app-secret-123!" || effective.ConnConfig.Database != "nilayku" {
 		t.Fatalf("identitas efektif berubah: user=%q database=%q", effective.ConnConfig.User, effective.ConnConfig.Database)
 	}
 	if got := effective.ConnConfig.RuntimeParams["search_path"]; got != "public" {
@@ -144,7 +144,7 @@ func TestFailFastRejectsFallbackAndValidatesSingleEffectiveTLS(t *testing.T) {
 func TestEffectivePostgresConfigLoopbackUnixSocketAndAmbientGuard(t *testing.T) {
 	for _, raw := range []string{
 		effectiveTestDSN("127.0.0.1:5432", "sslmode=disable"),
-		"postgres://flowcbt_app:app-secret-123!@%2Ftmp%2Fflowcbt.sock:5432/flowcbt?sslmode=disable",
+		"postgres://nilayku_app:app-secret-123!@%2Ftmp%2Fnilayku.sock:5432/nilayku?sslmode=disable",
 	} {
 		effective, err := ParseEffectivePostgresConfig(raw)
 		if err != nil {
@@ -154,7 +154,7 @@ func TestEffectivePostgresConfigLoopbackUnixSocketAndAmbientGuard(t *testing.T) 
 			t.Fatalf("pengecualian lokal tidak berlaku: %v", err)
 		}
 	}
-	socket := "postgres://flowcbt_app:app-secret-123!@%2Ftmp%2Fflowcbt.sock:5432/flowcbt?sslmode=disable&host=%2Ftmp%2Fevil.sock"
+	socket := "postgres://nilayku_app:app-secret-123!@%2Ftmp%2Fnilayku.sock:5432/nilayku?sslmode=disable&host=%2Ftmp%2Fevil.sock"
 	if _, err := ParseEffectivePostgresConfig(socket); err == nil {
 		t.Fatal("Unix socket local exception dapat di-override query host")
 	}

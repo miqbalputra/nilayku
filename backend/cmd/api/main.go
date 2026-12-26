@@ -15,14 +15,14 @@ import (
 	"syscall"
 	"time"
 
-	"flowcbt/backend/cmd/internal/httpruntime"
-	"flowcbt/backend/cmd/internal/runtimeconfig"
-	"flowcbt/backend/internal/api"
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/cmd/internal/httpruntime"
+	"nilayku/backend/cmd/internal/runtimeconfig"
+	"nilayku/backend/internal/api"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/httpx"
 )
 
 const (

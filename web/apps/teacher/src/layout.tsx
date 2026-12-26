@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useApiQuery, logout as logoutAll } from '@flowcbt/api-client';
-import { ThemeToggle, Icon, Logo, BottomSheet, type IconName } from '@flowcbt/ui';
+import { useApiQuery, logout as logoutAll } from '@nilayku/api-client';
+import { ThemeToggle, Icon, Logo, BottomSheet, type IconName } from '@nilayku/ui';
 
 const NAV: { to: string; label: string; icon: IconName }[] = [
   { to: '/dashboard', label: 'Dashboard', icon: 'dashboard' },

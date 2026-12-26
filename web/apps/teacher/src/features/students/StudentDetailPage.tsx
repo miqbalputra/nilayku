@@ -1,8 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useApiQuery } from '@flowcbt/api-client';
-import { Card, Badge, SkeletonTableRows, Button, PageHeader, EmptyState, Icon } from '@flowcbt/ui';
-import { fmtDateTime, statusLabel, statusTone } from '@flowcbt/shared';
+import { useApiQuery } from '@nilayku/api-client';
+import { Card, Badge, SkeletonTableRows, Button, PageHeader, EmptyState, Icon } from '@nilayku/ui';
+import { fmtDateTime, statusLabel, statusTone } from '@nilayku/shared';
 
 // Track record siswa (FR-3.7): seluruh ujian, nilai, status — melekat ke siswa walau pindah kelas.
 export default function StudentDetailPage() {

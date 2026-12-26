@@ -238,7 +238,7 @@ func makeSMTPTestTLS(t *testing.T) (*tls.Config, string) {
 		t.Fatal(err)
 	}
 	caTemplate := &x509.Certificate{
-		SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "FlowCBT SMTP test CA"},
+		SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "Nilayku SMTP test CA"},
 		NotBefore: now.Add(-time.Hour), NotAfter: now.Add(time.Hour),
 		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageCRLSign | x509.KeyUsageDigitalSignature,
 		BasicConstraintsValid: true, IsCA: true,

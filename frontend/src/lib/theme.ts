@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 type Theme = 'light' | 'dark'
 
-const KEY = 'flowcbt.theme'
+const KEY = 'nilayku.theme'
 
 function initial(): Theme {
   const saved = localStorage.getItem(KEY)

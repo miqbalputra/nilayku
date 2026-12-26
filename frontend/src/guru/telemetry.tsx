@@ -71,7 +71,7 @@ export default function TelemetryPage() {
       <Callout tone="info" title="Privasi terlindungi" icon={<IconShield size={16} />}>
         Identitas pengguna disamarkan memakai ID semu (HMAC) dan event disimpan maksimal 90 hari.
         Telemetri hanya aktif pada build produksi; nonaktifkan dengan mengatur
-        <code className="mono mx-1">localStorage['flowcbt.telemetry.optout']='1'</code>.
+        <code className="mono mx-1">localStorage['nilayku.telemetry.optout']='1'</code>.
       </Callout>
 
       {q.isLoading ? (

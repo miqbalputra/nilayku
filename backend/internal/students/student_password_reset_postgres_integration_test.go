@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/auth"
+	"nilayku/backend/internal/auth"
 )
 
 func TestPostgreSQLStudentLoginResetRaceRejectsOldPasswordWithoutSession(t *testing.T) {

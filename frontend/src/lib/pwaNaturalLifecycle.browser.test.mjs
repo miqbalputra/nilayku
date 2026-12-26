@@ -70,7 +70,7 @@ async function probeWorker(page, kind) {
 async function writeQueue(page, reconciled) {
   return await page.evaluate(async reconciled => {
     const db = await new Promise((resolve, reject) => {
-      const request = indexedDB.open('flowcbt-pwa-lifecycle-test', 1)
+      const request = indexedDB.open('nilayku-pwa-lifecycle-test', 1)
       request.onupgradeneeded = () => request.result.createObjectStore('queue')
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
@@ -89,7 +89,7 @@ async function writeQueue(page, reconciled) {
 async function readQueue(page) {
   return await page.evaluate(async () => {
     const db = await new Promise((resolve, reject) => {
-      const request = indexedDB.open('flowcbt-pwa-lifecycle-test', 1)
+      const request = indexedDB.open('nilayku-pwa-lifecycle-test', 1)
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -213,7 +213,7 @@ test('H4 worker produksi A→B aktif natural hanya setelah semua klien lama tutu
   await left.evaluate(async precacheName => {
     const old = await caches.open(precacheName)
     await old.put('/__old_precache_marker__', new Response('old-precache'))
-    const legacy = await caches.open('flowcbt-attempt-api-legacy')
+    const legacy = await caches.open('nilayku-attempt-api-legacy')
     await legacy.put('/__legacy_marker__', new Response('keep-legacy'))
   }, precacheName)
 
@@ -238,7 +238,7 @@ test('H4 worker produksi A→B aktif natural hanya setelah semua klien lama tutu
   assert.equal(await controllerVersion(right), 'A')
   assert.equal(await probeWorker(left, 'waiting'), 'B')
   assert.equal(await cacheText(left, precacheName, '/__old_precache_marker__'), 'old-precache')
-  assert.equal(await cacheText(left, 'flowcbt-attempt-api-legacy', '/__legacy_marker__'), 'keep-legacy')
+  assert.equal(await cacheText(left, 'nilayku-attempt-api-legacy', '/__legacy_marker__'), 'keep-legacy')
   for (const page of [left, right]) {
     const state = await page.evaluate(() => ({
       sentinel: window.__sentinel, controllerChanges: window.__controllerChanges,
@@ -279,7 +279,7 @@ test('H4 worker produksi A→B aktif natural hanya setelah semua klien lama tutu
   assert.equal(nextVersion, 'B')
   assert.equal(await probeWorker(next, 'active'), 'B')
   assert.equal(await probeWorker(next, 'waiting'), '')
-  assert.equal(await cacheText(next, 'flowcbt-attempt-api-legacy', '/__legacy_marker__'), 'keep-legacy')
+  assert.equal(await cacheText(next, 'nilayku-attempt-api-legacy', '/__legacy_marker__'), 'keep-legacy')
   assert.deepEqual(await readQueue(next), { id: 'after-consent', reconciled: true })
   await context.close()
 })

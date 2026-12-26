@@ -1,7 +1,7 @@
 -- 000014: FORCE ROW LEVEL SECURITY pada semua tabel tenant (termasuk partisi).
 -- RLS sudah aktif (000009) dan policy sudah tercascade ke partisi (PG16), tetapi
 -- tanpa FORCE, pemilik tabel (owner) masih bisa melewati RLS. FORCE menutup itu
--- (role BYPASSRLS seperti flowcbt_system tidak terpengaruh).
+-- (role BYPASSRLS seperti nilayku_system tidak terpengaruh).
 DO $$
 DECLARE
     c record;

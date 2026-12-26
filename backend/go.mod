@@ -1,4 +1,4 @@
-module flowcbt/backend
+module nilayku/backend
 
 go 1.27.5
 

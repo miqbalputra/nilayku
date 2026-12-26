@@ -15,7 +15,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-pdf/fpdf"
 	qrcode "github.com/skip2/go-qrcode"
@@ -116,12 +116,12 @@ func cardImageName(prefix, value string) string {
 }
 
 func cardQRPayload(meta *examMeta, c cardRow) string {
-	return fmt.Sprintf("FLOWCBT|%s|%s|%s", meta.ExamCode, c.Number, c.StudentCode)
+	return fmt.Sprintf("NILAYKU|%s|%s|%s", meta.ExamCode, c.Number, c.StudentCode)
 }
 
 // serveCardsPDF merupakan jalur produksi streaming berbasis temporary file.
 func (m *Module) serveCardsPDF(w http.ResponseWriter, filename string, meta *examMeta, profile *schoolProfile, rows []cardRow, baseURL, tenantID string) {
-	tmp, err := os.CreateTemp("", "flowcbt-cards-*.pdf")
+	tmp, err := os.CreateTemp("", "nilayku-cards-*.pdf")
 	if err != nil {
 		httpx.Error(w, err)
 		return

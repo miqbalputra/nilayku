@@ -1,4 +1,4 @@
-# FlowCBT — environment dev sesuai PRD §18.7 (pakai ini di mesin dengan Docker).
+# Nilayku — environment dev sesuai PRD §18.7 (pakai ini di mesin dengan Docker).
 # Di sandbox tanpa Docker, gunakan alternatif: `make dev-pg` (embedded-postgres 16),
 # storage lokal (STORAGE_DRIVER=local), mailer log, dan worker in-process (lihat docs/ADR-001).
 services:
@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: flowcbt
+      POSTGRES_DB: nilayku
     ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:

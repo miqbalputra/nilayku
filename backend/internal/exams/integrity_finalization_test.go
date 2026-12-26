@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -348,7 +348,7 @@ func TestIntegrityRemediationSnapshotBodyAndPhotoLimits(t *testing.T) {
 }
 
 func TestIntegrityRemediationSnapshotUsesConfiguredDirectory(t *testing.T) {
-	root := filepath.Join(string(filepath.Separator), "srv", "flowcbt-uploads")
+	root := filepath.Join(string(filepath.Separator), "srv", "nilayku-uploads")
 	got := snapshotObjectKey(root, "tenant", "exam", "attempt", "snapshot", ".jpg")
 	want := filepath.Join(root, "tenant", "exam-snapshots", "exam", "attempt", "snapshot.jpg")
 	if got != want {

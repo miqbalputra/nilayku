@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 func TestProbeMigrateWithAppURLUsesExplicitConfigDSN(t *testing.T) {
 	original := migrateProbeWithAppURL
 	t.Cleanup(func() { migrateProbeWithAppURL = original })
-	const adminDSN = "postgres://admin_user:admin-secret@db:5432/flowcbt"
-	const appDSN = "postgres://flowcbt_app:app-secret@db:5432/flowcbt"
+	const adminDSN = "postgres://admin_user:admin-secret@db:5432/nilayku"
+	const appDSN = "postgres://nilayku_app:app-secret@db:5432/nilayku"
 	type call struct {
 		admin, app string
 		files      map[string]string

@@ -25,16 +25,16 @@ function isStudentRequestBinding(value: RequestSessionBinding | null | undefined
   return Boolean(value && 'scope' in value && value.scope === 'student')
 }
 
-const STAFF_ACCESS_KEY = 'flowcbt.staff.access'
-const STAFF_REFRESH_KEY = 'flowcbt.staff.refresh'
-const STAFF_REFRESH_ACCOUNT_KEY = 'flowcbt.staff.refresh.account'
-const LEGACY_STAFF_REFRESH_ACCOUNT_KEY = 'flowcbt.legacy.staff.refresh.account'
-const STUDENT_ACCESS_KEY = 'flowcbt.student.access'
-const STUDENT_REFRESH_KEY = 'flowcbt.student.refresh'
-const STUDENT_ACCOUNT_KEY = 'flowcbt.student.account'
-const LEGACY_ACCESS_KEY = 'flowcbt.access'
-const LEGACY_REFRESH_KEY = 'flowcbt.refresh'
-const AUTH_SCOPE_KEY = 'flowcbt.auth.scope'
+const STAFF_ACCESS_KEY = 'nilayku.staff.access'
+const STAFF_REFRESH_KEY = 'nilayku.staff.refresh'
+const STAFF_REFRESH_ACCOUNT_KEY = 'nilayku.staff.refresh.account'
+const LEGACY_STAFF_REFRESH_ACCOUNT_KEY = 'nilayku.legacy.staff.refresh.account'
+const STUDENT_ACCESS_KEY = 'nilayku.student.access'
+const STUDENT_REFRESH_KEY = 'nilayku.student.refresh'
+const STUDENT_ACCOUNT_KEY = 'nilayku.student.account'
+const LEGACY_ACCESS_KEY = 'nilayku.access'
+const LEGACY_REFRESH_KEY = 'nilayku.refresh'
+const AUTH_SCOPE_KEY = 'nilayku.auth.scope'
 
 function storage(): Storage | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage } catch { return null }
@@ -366,7 +366,7 @@ export function clearStudentCredentialsStrict(captured: StudentSessionBinding): 
     LEGACY_STAFF_REFRESH_ACCOUNT_KEY, AUTH_SCOPE_KEY,
   ])]
   const previous = new Map(watched.map(key => [key, store.getItem(key)]))
-  const generationKey = 'flowcbt.student.generation'
+  const generationKey = 'nilayku.student.generation'
   const expectedCleanupGeneration = String(captured.generation + 1)
 
   try {

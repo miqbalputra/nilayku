@@ -1,16 +1,16 @@
 [Unit]
-Description=FlowCBT worker (retensi, email queue, pembersih snapshot proktor)
-After=network-online.target flowcbt-api.service
+Description=Nilayku worker (retensi, email queue, pembersih snapshot proktor)
+After=network-online.target nilayku-api.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=flowcbt
-Group=flowcbt
-EnvironmentFile=/opt/flowcbt/flowcbt.env
-Environment=UPLOAD_DIR=/opt/flowcbt/data/uploads
-WorkingDirectory=/opt/flowcbt
-ExecStart=/opt/flowcbt/bin/flowcbt-worker
+User=nilayku
+Group=nilayku
+EnvironmentFile=/opt/nilayku/nilayku.env
+Environment=UPLOAD_DIR=/opt/nilayku/data/uploads
+WorkingDirectory=/opt/nilayku
+ExecStart=/opt/nilayku/bin/nilayku-worker
 Restart=on-failure
 RestartSec=5
 TimeoutStartSec=120
@@ -37,7 +37,7 @@ RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 CapabilityBoundingSet=
 AmbientCapabilities=
 LockPersonality=true
-ReadWritePaths=/opt/flowcbt/data
+ReadWritePaths=/opt/nilayku/data
 
 [Install]
 WantedBy=multi-user.target

@@ -8,8 +8,8 @@ import (
 	"encoding/hex"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/platform"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/platform"
 
 	"github.com/golang-jwt/jwt/v5"
 )

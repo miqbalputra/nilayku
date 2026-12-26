@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 )
 
 func (env *studentLockPGEnv) waitForStatusBlocked(t *testing.T, done <-chan error, pattern string) (bool, error) {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/auth"
+	"nilayku/backend/internal/auth"
 
 	"github.com/xuri/excelize/v2"
 )

@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
@@ -274,7 +274,7 @@ func readTemplateFileWithLimits(w http.ResponseWriter, r *http.Request, maxBytes
 			_ = file.Close()
 		}
 	}()
-	tmp, err := httpx.SpoolUpload(file, maxBytes, "flowcbt-questions-*.xlsx")
+	tmp, err := httpx.SpoolUpload(file, maxBytes, "nilayku-questions-*.xlsx")
 	if err != nil {
 		return nil, err
 	}
@@ -689,7 +689,7 @@ func writeXLSX(w http.ResponseWriter, f *excelize.File, filename string) {
 			_ = f.Close()
 		}
 	}()
-	tmp, err := os.CreateTemp("", "flowcbt-questions-export-*.xlsx")
+	tmp, err := os.CreateTemp("", "nilayku-questions-export-*.xlsx")
 	if err != nil {
 		httpx.Error(w, err)
 		return

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { api, useApiQuery, apiDownload } from '@flowcbt/api-client';
-import { Button, Card, Input, Textarea, Modal, useToast, Badge, Icon } from '@flowcbt/ui';
-import { QUESTION_TYPE_LABEL, sanitizeHtml, statusLabel, statusTone, type Question, type QuestionType } from '@flowcbt/shared';
+import { api, useApiQuery, apiDownload } from '@nilayku/api-client';
+import { Button, Card, Input, Textarea, Modal, useToast, Badge, Icon } from '@nilayku/ui';
+import { QUESTION_TYPE_LABEL, sanitizeHtml, statusLabel, statusTone, type Question, type QuestionType } from '@nilayku/shared';
 
 // Editor soal (FR-4.4): 5 tipe AKM, autosave draft, tambah/ubah/hapus soal, publish (FR-4.7).
 export default function QuestionSetEditorPage() {
@@ -116,7 +116,7 @@ function ImportForm({ setId, onDone }: { setId: string; onDone: () => void }) {
         if (!f) return;
         const fd = new FormData();
         fd.append('file', f);
-        const { getAccessToken, API_BASE } = await import('@flowcbt/api-client');
+        const { getAccessToken, API_BASE } = await import('@nilayku/api-client');
         const res = await fetch(API_BASE + '/question-sets/import?subject=Import', { method: 'POST', headers: { Authorization: 'Bearer ' + getAccessToken() }, body: fd });
         const j = await res.json();
         toast(`Import: ${j.data?.imported ?? j.error?.message}`, j.error ? 'danger' : 'ok');

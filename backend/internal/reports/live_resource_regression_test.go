@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 func TestLiveResourceSingleflightAndSharedCache(t *testing.T) {

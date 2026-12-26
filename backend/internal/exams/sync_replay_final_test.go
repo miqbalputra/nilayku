@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/db"
+	"nilayku/backend/internal/db"
 
 	"github.com/jackc/pgx/v5"
 )

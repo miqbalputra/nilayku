@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/mailq"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/mailq"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -350,19 +350,19 @@ func (m *Module) rtCookie(name, value string, maxAge int) *http.Cookie {
 
 // setRTCookie kirim cookie refresh baru.
 func (m *Module) setRTCookie(w http.ResponseWriter, value string, ttl time.Duration) {
-	http.SetCookie(w, m.rtCookie("flowcbt_rt", value, int(ttl.Seconds())))
+	http.SetCookie(w, m.rtCookie("nilayku_rt", value, int(ttl.Seconds())))
 }
 
 // clearRTCookie hapus cookie refresh (logout).
 func (m *Module) clearRTCookie(w http.ResponseWriter) {
-	http.SetCookie(w, m.rtCookie("flowcbt_rt", "", -1))
+	http.SetCookie(w, m.rtCookie("nilayku_rt", "", -1))
 }
 
 func (m *Module) refresh(w http.ResponseWriter, r *http.Request) {
 	var req refreshReq
 	_ = httpx.Decode(r, &req) // body opsional (FE lama); FE baru rely cookie
 	if req.RefreshToken == "" {
-		if c, err := r.Cookie("flowcbt_rt"); err == nil && c.Value != "" {
+		if c, err := r.Cookie("nilayku_rt"); err == nil && c.Value != "" {
 			req.RefreshToken = c.Value
 		}
 	}
@@ -466,7 +466,7 @@ func (m *Module) logout(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, httpx.ErrRateLimited)
 		return
 	}
-	refreshTokens, err := httpmw.RefreshTokensFromRequest(r, "flowcbt_rt")
+	refreshTokens, err := httpmw.RefreshTokensFromRequest(r, "nilayku_rt")
 	if err != nil {
 		// Body malformed/DB error tidak boleh membuang cookie sebelum retry aman.
 		httpx.Error(w, err)

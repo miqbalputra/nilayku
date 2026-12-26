@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -89,15 +89,15 @@ func membershipNodeStubRow(node roleMembershipNode) pgx.Row {
 }
 
 func TestValidateDistinctAppDSN(t *testing.T) {
-	admin := "postgres://flowcbt:admin-secret@db:5432/flowcbt?sslmode=require"
-	app := "postgres://flowcbt_app:app-secret@db:5432/flowcbt?sslmode=require"
+	admin := "postgres://nilayku:admin-secret@db:5432/nilayku?sslmode=require"
+	app := "postgres://nilayku_app:app-secret@db:5432/nilayku?sslmode=require"
 	if err := validateDistinctAppDSN(admin, app); err != nil {
 		t.Fatalf("DSN dengan role berbeda harus diterima: %v", err)
 	}
 	for _, candidate := range []string{
 		admin,
-		"postgres://flowcbt:admin-secret@db:5432/flowcbt?sslmode=disable&application_name=other",
-		"postgres://flowcbt:another-secret@other:5432/other?sslmode=require",
+		"postgres://nilayku:admin-secret@db:5432/nilayku?sslmode=disable&application_name=other",
+		"postgres://nilayku:another-secret@other:5432/other?sslmode=require",
 	} {
 		if err := validateDistinctAppDSN(admin, candidate); err == nil || !strings.Contains(err.Error(), "role berbeda") {
 			t.Errorf("role admin yang dipakai ulang harus ditolak untuk %q: %v", candidate, err)
@@ -114,7 +114,7 @@ func TestConnectWithPoolConfigRejectsSharedRoleBeforeDial(t *testing.T) {
 	limits.PingTimeout = 50 * time.Millisecond
 	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
 	defer cancel()
-	dsn := "postgres://same:secret@127.0.0.1:1/flowcbt?sslmode=disable"
+	dsn := "postgres://same:secret@127.0.0.1:1/nilayku?sslmode=disable"
 	connected, err := ConnectWithPoolConfig(ctx, dsn, dsn+"&application_name=other", limits)
 	if connected != nil {
 		connected.Close()
@@ -162,8 +162,8 @@ func TestVerifyCurrentAppRoleChecksActualIdentityAndCatalogFlags(t *testing.T) {
 		want    string
 	}{
 		{"safe", ApplicationRoleName, ApplicationRoleName, appRoleSafety{}, ""},
-		{"current user mismatch", "flowcbt", "flowcbt", appRoleSafety{}, "identitas app"},
-		{"session user mismatch", ApplicationRoleName, "flowcbt", appRoleSafety{}, "identitas app"},
+		{"current user mismatch", "nilayku", "nilayku", appRoleSafety{}, "identitas app"},
+		{"session user mismatch", ApplicationRoleName, "nilayku", appRoleSafety{}, "identitas app"},
 		{"actual superuser", ApplicationRoleName, ApplicationRoleName, appRoleSafety{superuser: true}, "SUPERUSER"},
 		{"actual bypass", ApplicationRoleName, ApplicationRoleName, appRoleSafety{bypassRLS: true}, "BYPASSRLS"},
 		{"actual table owner", ApplicationRoleName, ApplicationRoleName, appRoleSafety{ownsPublicTable: true}, "owner tabel"},

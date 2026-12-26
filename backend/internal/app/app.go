@@ -1,9 +1,9 @@
 package app
 
 import (
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/db"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/db"
 
 	"github.com/go-playground/validator/v10"
 )

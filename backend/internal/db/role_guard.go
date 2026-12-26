@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -313,7 +313,7 @@ func verifyAppRoleMemberships(ctx context.Context, q roleRowQuerier, root string
 		}
 	}
 	if len(rootNode.parents) > 0 {
-		// Role app FlowCBT bersifat dedicated. Bahkan parent yang tampak aman dapat
+		// Role app Nilayku bersifat dedicated. Bahkan parent yang tampak aman dapat
 		// memberi TRUNCATE/REFERENCES/TRIGGER atau DML luas; NOINHERIT tidak aman
 		// karena SET ROLE tetap dapat dipakai setelah startup. Karena itu seluruh
 		// edge parent ditolak, bukan hanya ancestor dengan atribut berbahaya.

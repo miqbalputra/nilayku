@@ -212,7 +212,7 @@ export const HELP_TOPICS: HelpTopic[] = [
       'Event tidak memuat nama, jawaban, token, atau isi soal; identitas memakai ID semu.',
     ],
     faqs: [
-      { q: 'Bagaimana menonaktifkan telemetri di perangkat?', a: 'Atur localStorage flowcbt.telemetry.optout menjadi 1 pada peramban tersebut.' },
+      { q: 'Bagaimana menonaktifkan telemetri di perangkat?', a: 'Atur localStorage nilayku.telemetry.optout menjadi 1 pada peramban tersebut.' },
       { q: 'Berapa lama data disimpan?', a: 'Event telemetri dihapus otomatis setelah 90 hari oleh worker.' },
     ],
     keywords: ['telemetri', 'metrik', 'web vitals', 'privasi', 'funnel', 'performa'],

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/httpmw"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/httpmw"
 )
 
 func TestExpiredAccessLogoutThenStudentRefreshCannotReviveSession(t *testing.T) {

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Backup FlowCBT melalui libpq langsung (bukan daemon/container).
+# Backup Nilayku melalui libpq langsung (bukan daemon/container).
 #
 # Pemakaian manual yang direkomendasikan (setelah unit dan polkit rule dipasang):
-#   systemctl start flowcbt-backup.service
+#   systemctl start nilayku-backup.service
 # Jangan menjalankan seluruh script dengan sudo. Untuk uji DB-only tanpa writer
 # media, BACKUP_INCLUDE_MEDIA=false BACKUP_QUIESCE=disabled deploy/backup-db.sh
 # dapat dipakai dengan credential dan SSL yang valid.
 #
 # Konfigurasi DB yang dipakai bersama backup/watchdog:
 #   DB_HOST (default 127.0.0.1), DB_PORT (default 5433),
-#   DB_NAME (default flowcbt), DB_USER/BACKUP_DB_USER
-#   (default flowcbt_backup), DB_SSLMODE=require|verify-ca|verify-full,
+#   DB_NAME (default nilayku), DB_USER/BACKUP_DB_USER
+#   (default nilayku_backup), DB_SSLMODE=require|verify-ca|verify-full,
 #   DB_SSLROOTCERT, DB_SSLCERT, DB_SSLKEY, DB_CONNECT_TIMEOUT.
 # Non-loopback selalu fail-closed: hanya verify-full dengan DB_SSLROOTCERT
 # eksplisit berupa regular file readable yang diterima. Hanya numeric loopback
@@ -19,12 +19,12 @@
 # nonkanonik tidak mendapat exception dan disable tetap ditolak. APP_ENV tidak
 # mengubah keputusan ini. Seluruh PG* ambient dibersihkan sebelum validasi;
 # PGPASSFILE/PGPASSWORD ditangkap non-exported lalu divalidasi/dipasang eksplisit.
-# BACKUP_LOCK_FILE default /opt/flowcbt/data/.backup.lock adalah lock bersama
+# BACKUP_LOCK_FILE default /opt/nilayku/data/.backup.lock adalah lock bersama
 # untuk semua BACKUP_DIR; jangan buat lock berbeda untuk backup yang berbagi writer.
 # KONTRAK ROLE BACKUP (sangat sensitif): BACKUP_DB_USER harus role dedicated
 # FULL-READ dengan LOGIN dan BYPASSRLS langsung. pg_read_all_data saja tetap
 # tunduk pada RLS dan tidak cukup untuk full backup lintas tenant. Jangan memakai
-# flowcbt_app (NOBYPASSRLS), superuser aplikasi, --enable-row-security, atau tenant
+# nilayku_app (NOBYPASSRLS), superuser aplikasi, --enable-row-security, atau tenant
 # kosong. Role wajib non-superuser/CREATEDB/CREATEROLE/replication, non-owner
 # DB/schema/tabel, dan tanpa persistent write langsung, inherited, PUBLIC, atau
 # SET ROLE (CREATE DB/schema serta hak tabel/kolom/sequence), serta tanpa reverse
@@ -45,11 +45,11 @@
 #
 # BACKUP_QUIESCE=auto (default) menghentikan writer bila media disertakan;
 # required selalu menghentikan writer; disabled hanya boleh untuk DB-only.
-# Writer yang dihentikan adalah flowcbt-worker.service lalu flowcbt-api.service.
+# Writer yang dihentikan adalah nilayku-worker.service lalu nilayku-api.service.
 # Helper root hanya menerima --quiesce-stop/--quiesce-start dan hanya boleh
 # mengelola dua service tersebut. Status active sebelum stop disimpan root-only;
 # service yang memang sudah berhenti tidak dinyalakan saat resume.
-# QUIESCE_STATE_DIR default /var/lib/flowcbt-backup-quiesce; unit memakai
+# QUIESCE_STATE_DIR default /var/lib/nilayku-backup-quiesce; unit memakai
 # StateDirectory root:root mode 0700 dengan path yang sama.
 #
 # RPO adalah backup dengan marker .complete terakhir yang seluruh offsite-nya
@@ -59,8 +59,8 @@
 # ada writer media lain di luar API/worker. Unit systemd mempunyai ExecStopPost
 # fixed sebagai pemulihan bila proses utama terputus.
 #
-# Offsite command dipanggil tanpa eval dengan env FLOWCBT_BACKUP_PHASE=artifacts,
-# complete, atau cleanup, FLOWCBT_BACKUP_BASE, dan FLOWCBT_BACKUP_MARKER_NAME.
+# Offsite command dipanggil tanpa eval dengan env NILAYKU_BACKUP_PHASE=artifacts,
+# complete, atau cleanup, NILAYKU_BACKUP_BASE, dan NILAYKU_BACKUP_MARKER_NAME.
 # Fase artifacts/complete menerima path file sebagai argumen. Command wajib
 # atomic dan pada fase cleanup menghapus marker remote bernama marker_name;
 # kegagalan command membuat backup gagal. Dir/rclone memakai temp+rename/delete.
@@ -75,12 +75,12 @@ umask 077
 # PGPASSFILE/PGPASSWORD adalah input secret legacy yang disengaja: simpan
 # non-exported, lalu validasi/pasang eksplisit di setup_db_env. Executable
 # override juga dikembalikan sebagai konfigurasi script, bukan parameter libpq.
-FLOWCBT_PGPASSFILE_INPUT=${PGPASSFILE-}
-FLOWCBT_PGPASSWORD_INPUT=${PGPASSWORD-}
-FLOWCBT_PG_DUMP_BIN_INPUT=${PG_DUMP_BIN-}
-FLOWCBT_PG_ISREADY_BIN_INPUT=${PG_ISREADY_BIN-}
-export -n FLOWCBT_PGPASSFILE_INPUT FLOWCBT_PGPASSWORD_INPUT \
-  FLOWCBT_PG_DUMP_BIN_INPUT FLOWCBT_PG_ISREADY_BIN_INPUT
+NILAYKU_PGPASSFILE_INPUT=${PGPASSFILE-}
+NILAYKU_PGPASSWORD_INPUT=${PGPASSWORD-}
+NILAYKU_PG_DUMP_BIN_INPUT=${PG_DUMP_BIN-}
+NILAYKU_PG_ISREADY_BIN_INPUT=${PG_ISREADY_BIN-}
+export -n NILAYKU_PGPASSFILE_INPUT NILAYKU_PGPASSWORD_INPUT \
+  NILAYKU_PG_DUMP_BIN_INPUT NILAYKU_PG_ISREADY_BIN_INPUT
 sanitize_libpq_ambient() {
   local name
   local -a pg_names=()
@@ -90,12 +90,12 @@ sanitize_libpq_ambient() {
   done
 }
 sanitize_libpq_ambient
-PG_DUMP_BIN=${FLOWCBT_PG_DUMP_BIN_INPUT:-pg_dump}
-PG_ISREADY_BIN=${FLOWCBT_PG_ISREADY_BIN_INPUT:-pg_isready}
-unset FLOWCBT_PG_DUMP_BIN_INPUT FLOWCBT_PG_ISREADY_BIN_INPUT
+PG_DUMP_BIN=${NILAYKU_PG_DUMP_BIN_INPUT:-pg_dump}
+PG_ISREADY_BIN=${NILAYKU_PG_ISREADY_BIN_INPUT:-pg_isready}
+unset NILAYKU_PG_DUMP_BIN_INPUT NILAYKU_PG_ISREADY_BIN_INPUT
 
-QUIESCE_STOP_SERVICES=(flowcbt-worker.service flowcbt-api.service)
-QUIESCE_START_SERVICES=(flowcbt-api.service flowcbt-worker.service)
+QUIESCE_STOP_SERVICES=(nilayku-worker.service nilayku-api.service)
+QUIESCE_START_SERVICES=(nilayku-api.service nilayku-worker.service)
 SYSTEMCTL_BIN=${SYSTEMCTL_BIN:-systemctl}
 SCRIPT_PATH=$(readlink -f -- "${BASH_SOURCE[0]}")
 
@@ -227,7 +227,7 @@ quiesce_helper() {
     echo "quiesce: systemctl tidak ditemukan" >&2
     return 1
   }
-  state_dir=${QUIESCE_STATE_DIR:-/var/lib/flowcbt-backup-quiesce}
+  state_dir=${QUIESCE_STATE_DIR:-/var/lib/nilayku-backup-quiesce}
   [[ ! -L "$state_dir" ]] || {
     echo "quiesce: state directory tidak boleh symlink" >&2
     return 1
@@ -320,7 +320,7 @@ fail_role_violations() {
   while IFS= read -r line; do
     [[ -n "$line" ]] || continue
     case "$line" in
-      reverse_membership\|flowcbt_app) rank=0 ;;
+      reverse_membership\|nilayku_app) rank=0 ;;
       reverse_membership\|*) rank=1 ;;
       db_owner\|*|schema_owner\|*|table_owner\|*) rank=0 ;;
       privileged_parent\|*|application_bypassrls\|*) rank=1 ;;
@@ -347,7 +347,7 @@ validate_backup_role() {
 /* backup_role_attributes */
 SELECT COALESCE((
   SELECT CASE
-    WHEN r.rolname = 'flowcbt_app' THEN 'application_role'
+    WHEN r.rolname = 'nilayku_app' THEN 'application_role'
     WHEN NOT r.rolcanlogin THEN 'login_required'
     WHEN NOT r.rolbypassrls THEN 'bypassrls_required'
     WHEN r.rolsuper OR r.rolcreatedb OR r.rolcreaterole OR r.rolreplication
@@ -369,7 +369,7 @@ SQL
       fail "bypassrls_required: BACKUP_DB_USER tanpa BYPASSRLS ditolak: full backup lintas tenant memerlukan dedicated FULL-READ role dengan BYPASSRLS; pg_read_all_data saja tidak cukup"
       ;;
     application_role)
-      fail "application_role: flowcbt_app adalah role aplikasi NOBYPASSRLS dan tidak boleh dipakai sebagai backup role"
+      fail "application_role: nilayku_app adalah role aplikasi NOBYPASSRLS dan tidak boleh dipakai sebagai backup role"
       ;;
     login_required)
       fail "login_required: BACKUP_DB_USER harus mempunyai LOGIN untuk dedicated FULL-READ backup"
@@ -418,11 +418,11 @@ violations(code, detail) AS (
   SELECT 'application_membership', r.rolname
   FROM pg_catalog.pg_roles AS r
   WHERE r.oid IN (SELECT oid FROM role_closure)
-    AND r.rolname = 'flowcbt_app'
+    AND r.rolname = 'nilayku_app'
   UNION ALL
   SELECT 'application_bypassrls', r.rolname
   FROM pg_catalog.pg_roles AS r
-  WHERE r.rolname = 'flowcbt_app' AND r.rolbypassrls
+  WHERE r.rolname = 'nilayku_app' AND r.rolbypassrls
 )
 SELECT code, detail FROM violations
 ORDER BY code, detail;
@@ -700,7 +700,7 @@ setup_db_env() {
   # PGHOSTADDR/PGOPTIONS dan service ambient tidak boleh mengalihkan preflight.
   unset PGHOSTADDR PGOPTIONS PGSERVICE PGSERVICEFILE PGREQUIRESSL PGTARGETSESSIONATTRS
   export PGHOST="$DB_HOST" PGPORT="$DB_PORT" PGDATABASE="$DB_NAME" \
-    PGUSER="$BACKUP_DB_USER" PGAPPNAME="flowcbt-backup"
+    PGUSER="$BACKUP_DB_USER" PGAPPNAME="nilayku-backup"
   export PGSSLMODE="$DB_SSLMODE"
   export PGCONNECT_TIMEOUT="$DB_CONNECT_TIMEOUT"
   if [[ -n "$DB_SSLROOTCERT" ]]; then
@@ -719,9 +719,9 @@ setup_db_env() {
     unset PGSSLKEY
   fi
 
-  if [[ -n "$FLOWCBT_PGPASSFILE_INPUT" ]]; then
+  if [[ -n "$NILAYKU_PGPASSFILE_INPUT" ]]; then
     # Input disengaja diverifikasi terlebih dahulu, baru dipasang eksplisit.
-    PGPASSFILE=$FLOWCBT_PGPASSFILE_INPUT
+    PGPASSFILE=$NILAYKU_PGPASSFILE_INPUT
     [[ -f "$PGPASSFILE" && -r "$PGPASSFILE" && ! -L "$PGPASSFILE" ]] || \
       fail "PGPASSFILE harus regular file readable dan bukan symlink"
     mode=$(stat -c '%a' "$PGPASSFILE")
@@ -733,7 +733,7 @@ setup_db_env() {
   fi
 
   password_file=${BACKUP_DB_PASSWORD_FILE:-${DB_PASSWORD_FILE:-}}
-  password=${BACKUP_DB_PASSWORD:-${DB_PASSWORD:-${FLOWCBT_PGPASSWORD_INPUT:-}}}
+  password=${BACKUP_DB_PASSWORD:-${DB_PASSWORD:-${NILAYKU_PGPASSWORD_INPUT:-}}}
   if [[ -n "$password_file" ]]; then
     [[ -f "$password_file" && -r "$password_file" && ! -L "$password_file" ]] || \
       fail "DB_PASSWORD_FILE harus regular file readable dan bukan symlink"
@@ -745,7 +745,7 @@ setup_db_env() {
       fail "DB_PASSWORD_FILE kosong; gunakan PGPASSFILE untuk format pgpass"
   fi
   if [[ -n "$password" ]]; then
-    PGPASS_TMP=$(mktemp "${TMPDIR:-/tmp}/flowcbt-backup-pgpass.XXXXXX")
+    PGPASS_TMP=$(mktemp "${TMPDIR:-/tmp}/nilayku-backup-pgpass.XXXXXX")
     chmod 600 "$PGPASS_TMP"
     printf '%s:%s:%s:%s:%s\n' \
       "$(pgpass_escape "$DB_HOST")" "$(pgpass_escape "$DB_PORT")" \
@@ -763,8 +763,8 @@ quiesce_stop() {
   elif [[ "$(id -u)" == "0" ]]; then
     "$SCRIPT_PATH" --quiesce-stop
   else
-    # Hanya dua unit fixed ini boleh diizinkan oleh polkit untuk user flowcbt.
-    "$SYSTEMCTL_BIN" start flowcbt-backup-quiesce-stop.service
+    # Hanya dua unit fixed ini boleh diizinkan oleh polkit untuk user nilayku.
+    "$SYSTEMCTL_BIN" start nilayku-backup-quiesce-stop.service
   fi
 }
 
@@ -774,18 +774,18 @@ quiesce_start() {
   elif [[ "$(id -u)" == "0" ]]; then
     "$SCRIPT_PATH" --quiesce-start
   else
-    "$SYSTEMCTL_BIN" start flowcbt-backup-quiesce-start.service
+    "$SYSTEMCTL_BIN" start nilayku-backup-quiesce-start.service
   fi
 }
 
 backup_main() {
   # State sengaja global: EXIT trap dapat berjalan setelah fungsi unwind.
-  backup_dir=${BACKUP_DIR:-/opt/flowcbt/data/backups}
-  backup_lock=${BACKUP_LOCK_FILE:-/opt/flowcbt/data/.backup.lock}
+  backup_dir=${BACKUP_DIR:-/opt/nilayku/data/backups}
+  backup_lock=${BACKUP_LOCK_FILE:-/opt/nilayku/data/.backup.lock}
   db_host=${DB_HOST:-127.0.0.1}
   db_port=${DB_PORT:-5433}
-  db_name=${DB_NAME:-${BACKUP_DB_NAME:-flowcbt}}
-  db_user=${DB_USER:-flowcbt_backup}
+  db_name=${DB_NAME:-${BACKUP_DB_NAME:-nilayku}}
+  db_user=${DB_USER:-nilayku_backup}
   retention=${BACKUP_RETENTION:-14}
   media_dir=${BACKUP_MEDIA_DIR:-${UPLOAD_DIR:-./data/uploads}}
   include_media=${BACKUP_INCLUDE_MEDIA:-auto}
@@ -894,7 +894,7 @@ backup_main() {
   fi
 
   stamp=$(date -u +%Y%m%d-%H%M%S)
-  base="flowcbt-$stamp"
+  base="nilayku-$stamp"
   if [[ -e "$backup_dir/$base.sql.gz" || -e "$backup_dir/$base.manifest.json" || \
         -e "$backup_dir/$base.media.tar.gz" || -e "$backup_dir/$base.complete" ]]; then
     base="$base-$$"
@@ -928,8 +928,8 @@ backup_main() {
         fi
       fi
       if (( ${#offsite_arguments[@]} > 0 )); then
-        if ! FLOWCBT_BACKUP_PHASE=cleanup FLOWCBT_BACKUP_BASE="$base" \
-          FLOWCBT_BACKUP_MARKER_NAME="$marker_name" \
+        if ! NILAYKU_BACKUP_PHASE=cleanup NILAYKU_BACKUP_BASE="$base" \
+          NILAYKU_BACKUP_MARKER_NAME="$marker_name" \
           "${offsite_arguments[@]}" "$complete_file" >/dev/null 2>&1; then
           echo "backup: cleanup marker command GAGAL; marker remote mungkin tertinggal" >&2
           rc=1
@@ -1097,8 +1097,8 @@ backup_main() {
     done
   fi
   if (( ${#offsite_arguments[@]} > 0 )); then
-    FLOWCBT_BACKUP_PHASE=artifacts FLOWCBT_BACKUP_BASE="$base" \
-      FLOWCBT_BACKUP_MARKER_NAME="${complete_file##*/}" \
+    NILAYKU_BACKUP_PHASE=artifacts NILAYKU_BACKUP_BASE="$base" \
+      NILAYKU_BACKUP_MARKER_NAME="${complete_file##*/}" \
       "${offsite_arguments[@]}" "${artifacts[@]}"
   fi
 
@@ -1169,8 +1169,8 @@ backup_main() {
     rclone copyto "$complete_tmp" "${offsite_remote%/}/${complete_file##*/}"
   fi
   if (( ${#offsite_arguments[@]} > 0 )); then
-    FLOWCBT_BACKUP_PHASE=complete FLOWCBT_BACKUP_BASE="$base" \
-      FLOWCBT_BACKUP_MARKER_NAME="${complete_file##*/}" \
+    NILAYKU_BACKUP_PHASE=complete NILAYKU_BACKUP_BASE="$base" \
+      NILAYKU_BACKUP_MARKER_NAME="${complete_file##*/}" \
       "${offsite_arguments[@]}" "$complete_tmp"
   fi
 
@@ -1183,7 +1183,7 @@ backup_main() {
   # lama. Hanya keluarga complete yang disentuh; artefak forensik tanpa marker
   # dibiarkan. Kegagalan retensi tidak membatalkan backup yang sudah valid.
   mapfile -d '' -t old_complete < <(find "$backup_dir" -maxdepth 1 -type f \
-    -name 'flowcbt-*.complete' -print0 | sort -z -r)
+    -name 'nilayku-*.complete' -print0 | sort -z -r)
   for ((rc=retention; rc<${#old_complete[@]}; rc++)); do
     old_base=${old_complete[$rc]%.complete}
     rm -f -- "$old_base.sql.gz" "$old_base.manifest.json" \

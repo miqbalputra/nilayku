@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -207,7 +207,7 @@ func (d *DB) WithAdminTx(ctx context.Context, fn func(pgx.Tx) error) error {
 
 const (
 	// Key tetap untuk seluruh file dan seluruh proses yang menjalankan migrasi
-	// pada database yang sama. Nilainya dipilih khusus untuk FlowCBT ("FlowCBT1").
+	// pada database yang sama. Nilainya dipilih khusus untuk Nilayku ("Nilayku1").
 	migrationAdvisoryLockID int64 = 0x466c6f7743425431
 	migrationCleanupTimeout       = 5 * time.Second
 	migrationLockSQL              = `SELECT pg_advisory_lock($1)`

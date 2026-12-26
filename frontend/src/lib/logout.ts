@@ -1,6 +1,6 @@
 import { COPY } from './messageCatalog'
 
-export const LOGOUT_CSRF_HEADER = 'X-FlowCBT-Logout'
+export const LOGOUT_CSRF_HEADER = 'X-Nilayku-Logout'
 export const LOGOUT_CSRF_VALUE = '1'
 
 export type LogoutFailure = { status: number; code: string; message: string }

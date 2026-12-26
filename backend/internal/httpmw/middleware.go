@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 )
 
 // isFullSession menolak token pra-2FA: token bertipe "pre2fa" hanya boleh

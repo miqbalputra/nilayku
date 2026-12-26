@@ -64,13 +64,13 @@ async function newContext(browser, base, withoutLocks) {
   ])
   await left.evaluate(() => {
     localStorage.clear()
-    localStorage.setItem('flowcbt.student.account', 'account-a')
-    localStorage.setItem('flowcbt.student.access', 'access-a1')
-    localStorage.setItem('flowcbt.student.refresh', 'refresh-a1')
-    localStorage.setItem('flowcbt.student.generation', '0')
-    localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-a')
-    localStorage.setItem('flowcbt.access', 'access-a1')
-    localStorage.setItem('flowcbt.auth.scope', 'student')
+    localStorage.setItem('nilayku.student.account', 'account-a')
+    localStorage.setItem('nilayku.student.access', 'access-a1')
+    localStorage.setItem('nilayku.student.refresh', 'refresh-a1')
+    localStorage.setItem('nilayku.student.generation', '0')
+    localStorage.setItem('nilayku.student.auth_nonce', 'nonce-a')
+    localStorage.setItem('nilayku.access', 'access-a1')
+    localStorage.setItem('nilayku.auth.scope', 'student')
   })
   // Seed dilakukan setelah modul termuat pada fixture lama; capture eksplisit
   // menyimulasikan boot/commit dan diterapkan independen pada SETIAP tab.
@@ -147,9 +147,9 @@ test('refresh/issuance siswa dua tab fail-closed tanpa Web Locks dan single-flig
       })
       const evidence = await left.evaluate(() => ({
         leftCalls: window.__refreshCalls,
-        access: localStorage.getItem('flowcbt.student.access'),
-        refresh: localStorage.getItem('flowcbt.student.refresh'),
-        generation: localStorage.getItem('flowcbt.student.generation'),
+        access: localStorage.getItem('nilayku.student.access'),
+        refresh: localStorage.getItem('nilayku.student.refresh'),
+        generation: localStorage.getItem('nilayku.student.generation'),
       }))
       const rightCalls = await right.evaluate(() => window.__refreshCalls)
       assert.equal(evidence.leftCalls, 0)
@@ -175,10 +175,10 @@ test('refresh/issuance siswa dua tab fail-closed tanpa Web Locks dan single-flig
       const rightCalls = await right.evaluate(() => window.__refreshCalls)
       assert.equal(leftCalls + rightCalls, 1)
       const stored = await left.evaluate(() => ({
-        access: localStorage.getItem('flowcbt.student.access'),
-        refresh: localStorage.getItem('flowcbt.student.refresh'),
-        account: localStorage.getItem('flowcbt.student.account'),
-        generation: localStorage.getItem('flowcbt.student.generation'),
+        access: localStorage.getItem('nilayku.student.access'),
+        refresh: localStorage.getItem('nilayku.student.refresh'),
+        account: localStorage.getItem('nilayku.student.account'),
+        generation: localStorage.getItem('nilayku.student.generation'),
       }))
       assert.deepEqual(stored, {
         access: 'access-a2', refresh: 'refresh-a2', account: 'account-a', generation: '0',

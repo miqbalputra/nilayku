@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )

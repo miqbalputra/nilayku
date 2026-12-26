@@ -2,13 +2,13 @@
 package admin
 
 import (
-	"flowcbt/backend/internal/audit"
+	"nilayku/backend/internal/audit"
 
 	"net/http"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/platform"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/platform"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"

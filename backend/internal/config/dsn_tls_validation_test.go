@@ -47,15 +47,15 @@ func writeFollowupTestCertificate(t *testing.T, name string, isCA bool, notBefor
 func writeFollowupValidRootCA(t *testing.T) string {
 	t.Helper()
 	now := time.Now()
-	return writeFollowupTestCertificate(t, "FlowCBT followup test root", true, now.Add(-time.Hour), now.Add(time.Hour))
+	return writeFollowupTestCertificate(t, "Nilayku followup test root", true, now.Add(-time.Hour), now.Add(time.Hour))
 }
 
 func followupTestDSN(host, rawQuery string) string {
 	u := &url.URL{
 		Scheme:   "postgresql",
-		User:     url.UserPassword("flowcbt_app", "app-secret-123!"),
+		User:     url.UserPassword("nilayku_app", "app-secret-123!"),
 		Host:     net.JoinHostPort(host, "5432"),
-		Path:     "/flowcbt",
+		Path:     "/nilayku",
 		RawQuery: rawQuery,
 	}
 	return u.String()
@@ -63,7 +63,7 @@ func followupTestDSN(host, rawQuery string) string {
 
 func followupQueryEscape(value string) string {
 	// url.QueryEscape memakai '+' untuk spasi, yang sengaja ditolak parser T8.
-	// '%20' dan '%2B' mempunyai decoding yang sama pada FlowCBT dan pgx.
+	// '%20' dan '%2B' mempunyai decoding yang sama pada Nilayku dan pgx.
 	return strings.ReplaceAll(url.QueryEscape(value), "+", "%20")
 }
 
@@ -230,8 +230,8 @@ func TestStagingEmptyDSNCompatibilityDoesNotBypassRemoteTLS(t *testing.T) {
 func TestStagingLoopbackDoesNotRequireProductionSecrets(t *testing.T) {
 	cfg := &Config{
 		Env:            " StAgIng ",
-		DatabaseURL:    "postgres://flowcbt:admin-secret-123@127.0.0.1:5432/flowcbt?sslmode=disable",
-		DatabaseAppURL: "postgres://flowcbt_app:app-secret-123@127.0.0.1:5432/flowcbt?sslmode=disable",
+		DatabaseURL:    "postgres://nilayku:admin-secret-123@127.0.0.1:5432/nilayku?sslmode=disable",
+		DatabaseAppURL: "postgres://nilayku_app:app-secret-123@127.0.0.1:5432/nilayku?sslmode=disable",
 	}
 	if err := cfg.FailFast(); err != nil {
 		t.Fatalf("staging loopback tidak boleh meminta secret production/TLS remote: %v", err)

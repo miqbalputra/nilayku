@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 )
 
 const (

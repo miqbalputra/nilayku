@@ -10,9 +10,9 @@ import (
 )
 
 const (
-	// ApplicationRoleName tetap flowcbt_app karena migrasi yang sudah ter-publish,
+	// ApplicationRoleName tetap nilayku_app karena migrasi yang sudah ter-publish,
 	// termasuk 0011, memakai nama tersebut secara eksplisit.
-	ApplicationRoleName           = "flowcbt_app"
+	ApplicationRoleName           = "nilayku_app"
 	minimumBootstrapPasswordBytes = 14
 )
 
@@ -37,7 +37,7 @@ func parseAppBootstrapConfig(adminURL, appURL string) (appBootstrapConfig, error
 		return out, fmt.Errorf("bootstrap admin-only: %w", err)
 	}
 	if app.user != ApplicationRoleName {
-		return out, fmt.Errorf("bootstrap migrasi FlowCBT memerlukan app role %q; DSN memakai %q", ApplicationRoleName, app.user)
+		return out, fmt.Errorf("bootstrap migrasi Nilayku memerlukan app role %q; DSN memakai %q", ApplicationRoleName, app.user)
 	}
 	if err := validateBootstrapPassword(app.password); err != nil {
 		return out, fmt.Errorf("secret app role harus berasal dari DATABASE_APP_URL environment/secret manager: %w", err)
@@ -54,7 +54,7 @@ func validateBootstrapPassword(password string) error {
 		return errors.New("password mengandung encoding/whitespace tepi/NUL yang tidak valid")
 	}
 	switch password {
-	case "app_user_dev", "flowcbt_dev", "Admin#12345", "dev-secret-change-me-in-production":
+	case "app_user_dev", "nilayku_dev", "Admin#12345", "dev-secret-change-me-in-production":
 		return errors.New("password default publik tidak boleh dipakai")
 	}
 	if len([]byte(password)) < minimumBootstrapPasswordBytes {

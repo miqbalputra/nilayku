@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/httpmw"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/httpmw"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 )

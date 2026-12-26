@@ -74,8 +74,8 @@ test('authenticated blob siswa memakai coordinator terpisah dan binding refresh'
       globalThis.localStorage.clear()
       api.setTokens(access, refresh, 'student')
       api.setStudentAccount(account)
-      globalThis.localStorage.setItem('flowcbt.student.generation', String(generation))
-      globalThis.localStorage.setItem('flowcbt.student.auth_nonce', `nonce-${account}`)
+      globalThis.localStorage.setItem('nilayku.student.generation', String(generation))
+      globalThis.localStorage.setItem('nilayku.student.auth_nonce', `nonce-${account}`)
       // Helper memakai snapshot tab yang diambil saat boot/commit sesi, bukan
       // membaca localStorage ulang pada setiap request.
       session.captureStudentTabBinding()
@@ -121,7 +121,7 @@ test('authenticated blob siswa memakai coordinator terpisah dan binding refresh'
       assert.equal(api.getAccessToken('student'), newToken)
       assert.equal(api.getRefreshToken('student'), 'refresh-new')
       assert.equal(api.getStudentAccountId(), 'student-a')
-      assert.equal(globalThis.localStorage.getItem('flowcbt.student.generation'), '4')
+      assert.equal(globalThis.localStorage.getItem('nilayku.student.generation'), '4')
     })
 
     await t.test('refresh 401 cleanup snapshot siswa yang benar tanpa replay kedua', async () => {
@@ -147,7 +147,7 @@ test('authenticated blob siswa memakai coordinator terpisah dan binding refresh'
         assert.equal(cleanups[0].binding.generation, 4)
         assert.equal(cleanups[0].reason, 'session-expired')
         assert.equal(api.getAccessToken('student'), '')
-        assert.equal(globalThis.localStorage.getItem('flowcbt.student.generation'), '5')
+        assert.equal(globalThis.localStorage.getItem('nilayku.student.generation'), '5')
       } finally {
         unregister()
       }
@@ -167,7 +167,7 @@ test('authenticated blob siswa memakai coordinator terpisah dan binding refresh'
       assert.deepEqual(calls, ['/api/v1/media/student.png', '/api/v1/student/auth/refresh'])
       assert.equal(api.getAccessToken('student'), oldToken)
       assert.equal(api.getRefreshToken('student'), 'refresh-old')
-      assert.equal(globalThis.localStorage.getItem('flowcbt.student.generation'), '4')
+      assert.equal(globalThis.localStorage.getItem('nilayku.student.generation'), '4')
     })
 
     await t.test('retry 401 cleanup memakai binding hasil refresh bukan token lama', async () => {
@@ -209,14 +209,14 @@ test('authenticated blob siswa memakai coordinator terpisah dan binding refresh'
       await fetchStarted
       api.setTokens(otherToken, 'refresh-b', 'student')
       api.setStudentAccount('student-b')
-      globalThis.localStorage.setItem('flowcbt.student.generation', '8')
-      globalThis.localStorage.setItem('flowcbt.student.auth_nonce', 'nonce-student-b')
+      globalThis.localStorage.setItem('nilayku.student.generation', '8')
+      globalThis.localStorage.setItem('nilayku.student.auth_nonce', 'nonce-student-b')
       resolveFetch(image(9))
       await assert.rejects(pending, error => error?.code === 'SESSION_SUPERSEDED')
       assert.equal(api.getAccessToken('student'), otherToken)
       assert.equal(api.getRefreshToken('student'), 'refresh-b')
       assert.equal(api.getStudentAccountId(), 'student-b')
-      assert.equal(globalThis.localStorage.getItem('flowcbt.student.generation'), '8')
+      assert.equal(globalThis.localStorage.getItem('nilayku.student.generation'), '8')
     })
   } finally {
     globalThis.fetch = original.fetch

@@ -19,9 +19,9 @@ Migrasi `0021` memiliki pasangan `.down.sql` untuk rollback indeks.
 
 ## 2. Metrik laporan live (ditambahkan ke `GET /metrics`)
 
-- `flowcbt_live_cache_hits_total`, `flowcbt_live_cache_misses_total`
-- `flowcbt_live_cache_entries`, `flowcbt_live_cache_bytes`
-- `flowcbt_sse_clients` (koneksi aktif), `flowcbt_sse_rejected_total`
+- `nilayku_live_cache_hits_total`, `nilayku_live_cache_misses_total`
+- `nilayku_live_cache_entries`, `nilayku_live_cache_bytes`
+- `nilayku_sse_clients` (koneksi aktif), `nilayku_sse_rejected_total`
 
 Cache snapshot TTL, singleflight, batas koneksi SSE (`SSE_MAX_CONNECTIONS`),
 heartbeat 15–30 detik, dan batas sesi 30 menit yang sudah ada dipertahankan.
@@ -83,7 +83,7 @@ Pengukuran pada perangkat staging, data acuan penuh, dan beban konkuren
   SSE).
 - Batas koneksi SSE default 32 per proses (dapat diatur `SSE_MAX_CONNECTIONS`
   hingga 1024). Melebihi batas menghasilkan 503 `SSE_BUSY` dan terhitung di
-  `flowcbt_sse_rejected_total`.
+  `nilayku_sse_rejected_total`.
 - Kapasitas maksimum yang aman **belum dapat ditetapkan** sampai uji beban
   skenario nyata (siswa mulai → jawab berkala → offline → sync → submit +
   guru memantau) dijalankan di staging. Lihat `deploy/loadtest/` untuk skrip

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
+	"nilayku/backend/internal/config"
 )
 
 func TestAPIProxyOverwritesClientForwardingHeaders(t *testing.T) {

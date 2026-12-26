@@ -1,8 +1,8 @@
 # Nilayku
 
-**Nilayku — Ujian tenang, nilai jelas.** Platform CBT & penilaian online multi-sekolah (SaaS) — sesuai `PRD_FlowCBT.md` v1.2.
+**Nilayku — Ujian tenang, nilai jelas.** Platform CBT & penilaian online multi-sekolah (SaaS) — sesuai `PRD_Nilayku.md` v1.2.
 
-> Nama produk resmi: **Nilayku**. Identifier teknis internal (`flowcbt.*`, package Android `id.flowcbt.exam`, bridge native `FlowCBTNative`, header internal) dipertahankan agar sesi, data offline, dan update aplikasi yang sudah terpasang tidak rusak. Domain target: `nilayku.com`.
+> Nama produk resmi: **Nilayku**. Seluruh identifier internal juga sudah memakai nama **nilayku** (`nilayku.*`, package Android `id.nilayku.exam`, bridge native `NilaykuNative`, database/role/service `nilayku`). Domain target: `nilayku.com`; sementara deployment memakai `https://nilayku.129.226.92.76.sslip.io`.
 
 Platform ujian berbasis komputer untuk sekolah/lembaga dari jenjang apa pun: guru membuat soal format AKM, menjadwalkan ujian, dan memantau real-time; siswa mengerjakan lewat browser (HP/komputer) dengan **mode offline penuh** — jawaban tersimpan lokal dan tersinkron otomatis saat online kembali.
 
@@ -39,7 +39,7 @@ Platform ujian berbasis komputer untuk sekolah/lembaga dari jenjang apa pun: gur
 ├── legacy/             # arsip kode arsitektur lama sebelum restructure
 │                       #   (tidak ikut build; referensi porting fix ke arsitektur baru)
 ├── CONVENTIONS.md      # Konvensi wajib kode (RLS, modul, grading)
-└── PRD_FlowCBT.md      # Product Requirements Document v1.2
+└── PRD_Nilayku.md      # Product Requirements Document v1.2
 ```
 
 > **Catatan:** `web/` (PWA teacher/student) dan `legacy/` adalah warisan arsitektur
@@ -53,16 +53,16 @@ Platform ujian berbasis komputer untuk sekolah/lembaga dari jenjang apa pun: gur
 
 ```bash
 # PostgreSQL 16 di Docker (host port 5433)
-docker run -d --name flowcbt-pg -p 5433:5432 \
-  -e POSTGRES_USER=flowcbt -e POSTGRES_PASSWORD=flowcbt_dev \
-  -e POSTGRES_DB=flowcbt postgres:16
+docker run -d --name nilayku-pg -p 5433:5432 \
+  -e POSTGRES_USER=nilayku -e POSTGRES_PASSWORD=nilayku_dev \
+  -e POSTGRES_DB=nilayku postgres:16
 
 # Role aplikasi RLS (sekali saja)
-docker exec -i flowcbt-pg psql -U flowcbt -d flowcbt <<'SQL'
-CREATE ROLE flowcbt_app LOGIN PASSWORD 'app_user_dev';
-GRANT USAGE ON SCHEMA public TO flowcbt_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO flowcbt_app;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO flowcbt_app;
+docker exec -i nilayku-pg psql -U nilayku -d nilayku <<'SQL'
+CREATE ROLE nilayku_app LOGIN PASSWORD 'app_user_dev';
+GRANT USAGE ON SCHEMA public TO nilayku_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO nilayku_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO nilayku_app;
 SQL
 ```
 
@@ -79,13 +79,13 @@ go run ./cmd/seed
 
 ```bash
 cd backend
-go build -o /tmp/flowcbt-api ./cmd/api
-DATABASE_URL='postgres://flowcbt:flowcbt_dev@localhost:5433/flowcbt?sslmode=disable' \
-HTTP_ADDR=127.0.0.1:8080 HTTP_PORT=8080 /tmp/flowcbt-api
+go build -o /tmp/nilayku-api ./cmd/api
+DATABASE_URL='postgres://nilayku:nilayku_dev@localhost:5433/nilayku?sslmode=disable' \
+HTTP_ADDR=127.0.0.1:8080 HTTP_PORT=8080 /tmp/nilayku-api
 
 # Worker (retensi 7 hari + email jobs, interval 60 dtk)
-go build -o /tmp/flowcbt-worker ./cmd/worker
-DATABASE_URL='postgres://flowcbt:flowcbt_dev@localhost:5433/flowcbt?sslmode=disable' /tmp/flowcbt-worker
+go build -o /tmp/nilayku-worker ./cmd/worker
+DATABASE_URL='postgres://nilayku:nilayku_dev@localhost:5433/nilayku?sslmode=disable' /tmp/nilayku-worker
 
 # Atau build ketiga binary sekaligus dari root: make build-backend
 # Migrasi tanpa menjalankan server: make migrate
@@ -150,42 +150,42 @@ topologi nginx Anda):
 
 ```bash
 # Sekali saja; sesuaikan bila akun/direktori sudah ada.
-sudo groupadd --system flowcbt
-sudo useradd --system --gid flowcbt --home-dir /opt/flowcbt \
-  --shell /usr/sbin/nologin flowcbt
+sudo groupadd --system nilayku
+sudo useradd --system --gid nilayku --home-dir /opt/nilayku \
+  --shell /usr/sbin/nologin nilayku
 # Dibutuhkan oleh unit backup/watchdog yang memakai docker CLI. Grup docker
 # setara root; untuk isolasi ketat gunakan rootless Docker/socket proxy dan
 # hapus SupplementaryGroups=docker dari unit tersebut.
-sudo usermod -a -G docker flowcbt
-sudo install -d -m 0755 -o flowcbt -g flowcbt /opt/flowcbt /opt/flowcbt/bin
-sudo install -d -m 0700 -o flowcbt -g flowcbt \
-  /opt/flowcbt/data /opt/flowcbt/data/uploads /opt/flowcbt/data/backups
-sudo install -d -m 0755 -o flowcbt -g flowcbt /opt/flowcbt/frontend/dist
-sudo install -m 0600 -o flowcbt -g flowcbt .env /opt/flowcbt/flowcbt.env
+sudo usermod -a -G docker nilayku
+sudo install -d -m 0755 -o nilayku -g nilayku /opt/nilayku /opt/nilayku/bin
+sudo install -d -m 0700 -o nilayku -g nilayku \
+  /opt/nilayku/data /opt/nilayku/data/uploads /opt/nilayku/data/backups
+sudo install -d -m 0755 -o nilayku -g nilayku /opt/nilayku/frontend/dist
+sudo install -m 0600 -o nilayku -g nilayku .env /opt/nilayku/nilayku.env
 
 # Dari root repo; menghasilkan api, worker, dan webserve.
 make build-backend build-frontend
-sudo install -m 0755 backend/bin/flowcbt-api backend/bin/flowcbt-worker \
-  backend/bin/flowcbt-webserve /opt/flowcbt/bin/
-sudo cp -a frontend/dist/. /opt/flowcbt/frontend/dist/
+sudo install -m 0755 backend/bin/nilayku-api backend/bin/nilayku-worker \
+  backend/bin/nilayku-webserve /opt/nilayku/bin/
+sudo cp -a frontend/dist/. /opt/nilayku/frontend/dist/
 sudo install -m 0755 deploy/backup-db.sh deploy/restore-db.sh deploy/watchdog.sh \
-  /opt/flowcbt/bin/
+  /opt/nilayku/bin/
 sudo install -m 0644 deploy/systemd/*.service deploy/systemd/*.timer \
   /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now flowcbt-api.service flowcbt-webserve.service \
-  flowcbt-worker.service flowcbt-backup.timer flowcbt-watchdog.timer
+sudo systemctl enable --now nilayku-api.service nilayku-webserve.service \
+  nilayku-worker.service nilayku-backup.timer nilayku-watchdog.timer
 ```
 
 Build image secara lokal (tidak menjalankan deploy) memakai context yang
 berbeda dan harus disesuaikan dengan orkestrator Anda:
 
 ```bash
-docker build -f deploy/backend.Dockerfile -t flowcbt-backend:local backend
-docker build -f deploy/frontend.Dockerfile -t flowcbt-frontend:local .
+docker build -f deploy/backend.Dockerfile -t nilayku-backend:local backend
+docker build -f deploy/frontend.Dockerfile -t nilayku-frontend:local .
 ```
 
-Image backend berisi tiga binary. Untuk menjalankan `flowcbt-webserve` dari
+Image backend berisi tiga binary. Untuk menjalankan `nilayku-webserve` dari
 image tersebut, mount hasil `frontend/dist` dan override `CMD` serta `-dist`
 nya. `HTTP_ADDR=0.0.0.0:8080` di image hanya untuk jaringan internal container;
 jangan mempublish port API langsung ke internet.
@@ -199,7 +199,7 @@ nginx yang sesuai; jangan memakai allowlist `0.0.0.0/0`. Webserve juga hanya
 meneruskan chain XFF dari peer yang tercantum; peer lain selalu ditimpa dari
 `RemoteAddr`.
 
-Backup berjalan harian pukul 02:30 ke `/opt/flowcbt/data/backups` (retensi 14),
+Backup berjalan harian pukul 02:30 ke `/opt/nilayku/data/backups` (retensi 14),
 dengan manifest SHA-256 dan media bila tersedia. File ditulis dengan umask
 `077`, diuji dengan `gzip -t`, lalu dipublish melalui rename atomic. Offsite
 opsional diatur dengan `BACKUP_OFFSITE_DIR`, `BACKUP_OFFSITE_REMOTE` (rclone
@@ -210,11 +210,11 @@ diizinkan atau unit harus ditinjau secara eksplisit—jangan menonaktifkan sandb
 secara sembarangan.
 
 ```bash
-systemctl status flowcbt-api flowcbt-webserve flowcbt-worker
-journalctl -u flowcbt-api -f
-sudo systemctl start flowcbt-backup.service       # backup manual
-sudo -u flowcbt /opt/flowcbt/bin/restore-db.sh \
-  /opt/flowcbt/data/backups/<file>.sql.gz --target-db flowcbt_restore_test
+systemctl status nilayku-api nilayku-webserve nilayku-worker
+journalctl -u nilayku-api -f
+sudo systemctl start nilayku-backup.service       # backup manual
+sudo -u nilayku /opt/nilayku/bin/restore-db.sh \
+  /opt/nilayku/data/backups/<file>.sql.gz --target-db nilayku_restore_test
 ```
 
 Restore normal mensyaratkan database tujuan tanpa tabel user dan konfirmasi
@@ -225,9 +225,9 @@ memerlukan konfirmasi; target produksi juga membuat backup pra-restore.
 Jangan memakainya sebagai pengganti runbook recovery. Arsip media tidak
 ditimpa otomatis oleh restore DB.
 
-**Kunci rahasia** hidup di `/opt/flowcbt/flowcbt.env` (mode 600). API & worker
+**Kunci rahasia** hidup di `/opt/nilayku/nilayku.env` (mode 600). API & worker
 **menolak menyala** bila `APP_ENV=production` masih memakai secret/password
-default (JWT dev, seed `Admin#12345`, DB `flowcbt_dev`), tanpa
+default (JWT dev, seed `Admin#12345`, DB `nilayku_dev`), tanpa
 `SNAPSHOT_ENCRYPTION_KEY` (64 karakter hex), atau tanpa `PUBLIC_BASE_URL` HTTPS
 yang valid. Worker production juga memerlukan `SMTP_HOST`.
 
@@ -249,7 +249,7 @@ dan `deploy/loadtest/k6-smoke.js` (`k6 run deploy/loadtest/k6-smoke.js`).
 |---|---|---|
 | Guru/Admin sekolah | `guru@demo.cbt` | `Guru#12345` |
 | Siswa (30 akun) | `siswa2001` … `siswa2030` | `Siswa#123` |
-| Super Admin platform | `superadmin@flowcbt.id` | `Admin#12345` |
+| Super Admin platform | `superadmin@nilayku.id` | `Admin#12345` |
 
 Ujian demo: **kode `DEMO01`, token `AA3141`** (terbuka 4 jam sejak seed).
 Siswa juga bisa login **tanpa akun** (guest): isi nama + kelas + kode + token.

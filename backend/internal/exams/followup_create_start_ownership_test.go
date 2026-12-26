@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/app"
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/app"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"

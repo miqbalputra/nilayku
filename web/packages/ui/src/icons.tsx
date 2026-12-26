@@ -90,7 +90,7 @@ export function Logo({ size = 26 }: { size?: number }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontWeight: 700, letterSpacing: '-0.02em' }}>
       <LogoMark size={size} />
-      FlowCBT
+      Nilayku
     </span>
   );
 }

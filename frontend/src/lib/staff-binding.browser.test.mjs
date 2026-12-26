@@ -47,14 +47,14 @@ async function newContext(browser, holdOnBoot = '') {
     if (!localStorage.getItem('__binding_fixture_seeded')) {
       localStorage.clear()
       localStorage.setItem('__binding_fixture_seeded', '1')
-      localStorage.setItem('flowcbt.staff.access', accessA)
-      localStorage.setItem('flowcbt.staff.refresh', 'refresh-a')
-      localStorage.setItem('flowcbt.staff.refresh.account', 'user-a')
-      localStorage.setItem('flowcbt.access', accessA)
-      localStorage.setItem('flowcbt.refresh', 'refresh-a')
-      localStorage.setItem('flowcbt.legacy.staff.refresh.account', 'user-a')
-      localStorage.setItem('flowcbt.auth.scope', 'staff')
-      localStorage.setItem('flowcbt.staff.session.v1', JSON.stringify({
+      localStorage.setItem('nilayku.staff.access', accessA)
+      localStorage.setItem('nilayku.staff.refresh', 'refresh-a')
+      localStorage.setItem('nilayku.staff.refresh.account', 'user-a')
+      localStorage.setItem('nilayku.access', accessA)
+      localStorage.setItem('nilayku.refresh', 'refresh-a')
+      localStorage.setItem('nilayku.legacy.staff.refresh.account', 'user-a')
+      localStorage.setItem('nilayku.auth.scope', 'staff')
+      localStorage.setItem('nilayku.staff.session.v1', JSON.stringify({
         version: 1, generation: 0, accountId: 'user-a',
       }))
     }
@@ -315,11 +315,11 @@ test('H1/H2 binding staf immutable dan issuance cookie terserialisasi pada Chrom
   await t.test('M1 cleanup staf gagal menahan navigasi; retry eksplisit hanya navigate setelah readback bersih', async () => {
     const context = await newContext(browser)
     await context.addInitScript(() => {
-      sessionStorage.setItem('flowcbt.student-import.v1.tenant%3Auser', '{"draft":true}')
+      sessionStorage.setItem('nilayku.student-import.v1.tenant%3Auser', '{"draft":true}')
       window.__denyDraftRemoval = true
       const original = Storage.prototype.removeItem
       Storage.prototype.removeItem = function (key) {
-        if (window.__denyDraftRemoval && key === 'flowcbt.student-import.v1.tenant%3Auser') {
+        if (window.__denyDraftRemoval && key === 'nilayku.student-import.v1.tenant%3Auser') {
           throw new Error('draft removal denied')
         }
         return original.call(this, key)
@@ -332,24 +332,24 @@ test('H1/H2 binding staf immutable dan issuance cookie terserialisasi pada Chrom
       await page.goto(`${base}/dashboard`, { waitUntil: 'domcontentloaded' })
       await page.getByText('User A Shell', { exact: true }).first().waitFor({ timeout: 10000 })
       await page.evaluate(() => {
-        localStorage.setItem('flowcbt.student.access', 'student-keep')
-        localStorage.setItem('flowcbt.student.refresh', 'student-refresh-keep')
+        localStorage.setItem('nilayku.student.access', 'student-keep')
+        localStorage.setItem('nilayku.student.refresh', 'student-refresh-keep')
       })
       await page.getByRole('button', { name: 'Keluar', exact: true }).first().click()
       await page.getByRole('alert', { name: 'Pembersihan data di perangkat belum selesai' }).waitFor({ timeout: 10000 })
       assert.equal(new URL(page.url()).pathname, '/dashboard')
-      assert.equal(await page.evaluate(() => localStorage.getItem('flowcbt.staff.access')), staffA)
-      assert.equal(await page.evaluate(() => sessionStorage.getItem('flowcbt.student-import.v1.tenant%3Auser')), '{"draft":true}')
+      assert.equal(await page.evaluate(() => localStorage.getItem('nilayku.staff.access')), staffA)
+      assert.equal(await page.evaluate(() => sessionStorage.getItem('nilayku.student-import.v1.tenant%3Auser')), '{"draft":true}')
       assert.equal(await page.evaluate(() => window.__requests.filter(request => request.url.includes('/auth/logout')).length), 1)
 
       await page.evaluate(() => { window.__denyDraftRemoval = false })
       await page.getByRole('button', { name: 'Ulangi pembersihan' }).click()
       await page.waitForURL('**/login', { timeout: 10000 })
       const evidence = await page.evaluate(() => ({
-        staff: localStorage.getItem('flowcbt.staff.access'),
-        student: localStorage.getItem('flowcbt.student.access'),
-        studentRefresh: localStorage.getItem('flowcbt.student.refresh'),
-        draft: sessionStorage.getItem('flowcbt.student-import.v1.tenant%3Auser'),
+        staff: localStorage.getItem('nilayku.staff.access'),
+        student: localStorage.getItem('nilayku.student.access'),
+        studentRefresh: localStorage.getItem('nilayku.student.refresh'),
+        draft: sessionStorage.getItem('nilayku.student-import.v1.tenant%3Auser'),
         logoutCalls: window.__requests.filter(request => request.url.includes('/auth/logout')).length,
       }))
       assert.equal(evidence.staff, null)
@@ -376,8 +376,8 @@ test('H1/H2 binding staf immutable dan issuance cookie terserialisasi pada Chrom
       const evidence = await left.evaluate(() => ({
         asides: document.querySelectorAll('aside').length,
         body: document.body.innerText,
-        access: localStorage.getItem('flowcbt.staff.access'),
-        refresh: localStorage.getItem('flowcbt.staff.refresh'),
+        access: localStorage.getItem('nilayku.staff.access'),
+        refresh: localStorage.getItem('nilayku.staff.refresh'),
       }))
       assert.equal(evidence.asides, 0)
       assert.equal(evidence.body.includes('User A Shell'), false)

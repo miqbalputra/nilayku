@@ -17,7 +17,7 @@ pemeriksaan perangkat native sebelum ujian dimulai.
   - Mode Senyap/Getar (peringatan)
   - Status Root Device
 - Syarat wajib default: Usage Access, DND, izin Lokasi, GPS aktif, dan tidak root.
-- Jembatan JavaScript `window.FlowCBTNative`:
+- Jembatan JavaScript `window.NilaykuNative`:
   - `getDeviceStatus()` → JSON status boolean perangkat
   - `openDeviceCheck()` → buka layar Persiapan Ujian
   - `getAppVersion()`
@@ -49,7 +49,7 @@ cd android
 URL Nilayku dapat dioverride saat build (mis. setelah domain `nilayku.com` aktif):
 
 ```bash
-./gradlew assembleDebug -PflowcbtBaseUrl=https://nilayku.com
+./gradlew assembleDebug -PnilaykuBaseUrl=https://nilayku.com
 ```
 
 ## Build release bertanda tangan
@@ -58,10 +58,10 @@ Siapkan keystore release (jangan pernah commit ke repository), lalu:
 
 ```bash
 ./gradlew assembleRelease \
-  -PflowcbtReleaseStoreFile=/path/keystore.jks \
-  -PflowcbtReleaseStorePassword=... \
-  -PflowcbtReleaseKeyAlias=... \
-  -PflowcbtReleaseKeyPassword=...
+  -PnilaykuReleaseStoreFile=/path/keystore.jks \
+  -PnilaykuReleaseStorePassword=... \
+  -PnilaykuReleaseKeyAlias=... \
+  -PnilaykuReleaseKeyPassword=...
 ```
 
 Atau gunakan secrets GitHub Actions:
@@ -84,14 +84,14 @@ Atau gunakan secrets GitHub Actions:
 
 - APK membungkus halaman web yang sama; keputusan mulai ujian, penilaian, dan
   validasi tetap di server.
-- Pembatasan header/User-Agent (`FlowCBTAndroid/...` (identifier teknis dipertahankan)) dapat dipalsukan klien
+- Pembatasan header/User-Agent (`NilaykuAndroid/...`) dapat dipalsukan klien
   lain; untuk keamanan tinggi gunakan Play Integrity / atestasi perangkat.
 - Mode kiosk penuh (blokir home/notifikasi) memerlukan Device Owner/MDM.
 
-## Catatan rebranding
+## Identitas teknis
 
-Nama tampilan produk sudah **Nilayku** (tagline **“Ujian tenang, nilai jelas.”**).
-Identifier teknis internal (`id.flowcbt.exam`, `FlowCBTNative`, `FlowCBTAndroid/`,
-key penyimpanan `flowcbt.*`) dipertahankan agar update APK dan sesi pengguna lama
-tidak rusak. Saat domain `nilayku.com` aktif, build ulang APK dengan
-`-PflowcbtBaseUrl=https://nilayku.com` memakai keystore yang sama.
+Nama tampilan, package Android (`id.nilayku.exam`), bridge `NilaykuNative`,
+User-Agent `NilaykuAndroid/<versi>`, serta modul/DB/role memakai nama **nilayku**.
+Versi 1.2.0 adalah aplikasi baru (package berubah) sehingga perlu install ulang.
+Saat domain `nilayku.com` aktif, build ulang APK dengan
+`-PnilaykuBaseUrl=https://nilayku.com` memakai keystore yang sama.

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# C-06: backup harian PostgreSQL FlowCBT ke direktori lokal, lalu (opsional) ke object storage.
-# Usage: BACKUP_DIR=/var/backups/flowcbt DATABASE_URL='postgres://...' bash scripts/backup.sh
+# C-06: backup harian PostgreSQL Nilayku ke direktori lokal, lalu (opsional) ke object storage.
+# Usage: BACKUP_DIR=/var/backups/nilayku DATABASE_URL='postgres://...' bash scripts/backup.sh
 set -euo pipefail
 
-BACKUP_DIR="${BACKUP_DIR:-/var/backups/flowcbt}"
+BACKUP_DIR="${BACKUP_DIR:-/var/backups/nilayku}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-FILE="flowcbt-${STAMP}.dump"
+FILE="nilayku-${STAMP}.dump"
 
 : "${DATABASE_URL:?DATABASE_URL wajib di-set}"
 mkdir -p "$BACKUP_DIR"
@@ -22,7 +22,7 @@ print(f"export PGUSER={u.quote(p.username or 'postgres')}")
 if p.password: print(f"export PGPASSWORD={u.quote(u.unquote(p.password))}")
 print(f"export PGHOST={u.quote(p.hostname or '127.0.0.1')}")
 print(f"export PGPORT={u.quote(str(p.port or 5432))}")
-print(f"export PGDATABASE={u.quote(p.path.lstrip('/') or 'flowcbt')}")
+print(f"export PGDATABASE={u.quote(p.path.lstrip('/') or 'nilayku')}")
 ssl = (q.get('sslmode', ['disable'])[0])
 if ssl != 'disable': print(f"export PGSSLMODE={u.quote(ssl)}")
 PY
@@ -33,8 +33,8 @@ echo "==> checksum"
 sha256sum "${BACKUP_DIR}/${FILE}" > "${BACKUP_DIR}/${FILE}.sha256"
 
 echo "==> retensi ${RETENTION_DAYS} hari"
-find "$BACKUP_DIR" -name 'flowcbt-*.dump' -mtime "+${RETENTION_DAYS}" -delete
-find "$BACKUP_DIR" -name 'flowcbt-*.dump.sha256' -mtime "+${RETENTION_DAYS}" -delete
+find "$BACKUP_DIR" -name 'nilayku-*.dump' -mtime "+${RETENTION_DAYS}" -delete
+find "$BACKUP_DIR" -name 'nilayku-*.dump.sha256' -mtime "+${RETENTION_DAYS}" -delete
 
 # Opsional: unggah ke object storage di LUAR VPS (RPO ≤ 5 menit butuh WAL archiving / managed backup).
 if [[ -n "${BACKUP_S3_URI:-}" ]]; then

@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"flowcbt/backend/internal/grading"
-	"flowcbt/backend/internal/authz"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/grading"
+	"nilayku/backend/internal/authz"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"

@@ -43,5 +43,5 @@ CREATE POLICY tenant_isolation_exam_create_idempotency ON exam_create_idempotenc
 -- DELETE dicabut dari role aplikasi. Cleanup retensi harus berjalan sebagai admin
 -- terjadwal setelah batas retry klien ditetapkan; response_json tetap memuat
 -- metadata ujian/exam_code sehingga retensi dan kontrol akses backup wajib direview.
-REVOKE DELETE ON exam_create_idempotency FROM flowcbt_app;
-GRANT SELECT, INSERT, UPDATE ON exam_create_idempotency TO flowcbt_app;
+REVOKE DELETE ON exam_create_idempotency FROM nilayku_app;
+GRANT SELECT, INSERT, UPDATE ON exam_create_idempotency TO nilayku_app;

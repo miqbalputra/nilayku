@@ -1,5 +1,5 @@
 // Klien telemetri browser (EF-07): event allowlist, tanpa PII, hanya build
-// produksi kecuali dipaksa lewat localStorage flowcbt.telemetry.force=1.
+// produksi kecuali dipaksa lewat localStorage nilayku.telemetry.force=1.
 import { api } from './api'
 import {
   classifyDevice, createTelemetryClient, type TelemetryEvent,
@@ -15,8 +15,8 @@ let vitalsStarted = false
 function telemetryDisabled(): boolean {
   if (typeof window === 'undefined') return true
   try {
-    if (localStorage.getItem('flowcbt.telemetry.optout') === '1') return true
-    if (localStorage.getItem('flowcbt.telemetry.force') === '1') return false
+    if (localStorage.getItem('nilayku.telemetry.optout') === '1') return true
+    if (localStorage.getItem('nilayku.telemetry.force') === '1') return false
   } catch { /* storage diblokir */ }
   if (!import.meta.env.PROD) return true
   return typeof navigator !== 'undefined' && navigator.doNotTrack === '1'

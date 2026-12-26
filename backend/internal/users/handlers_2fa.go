@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"flowcbt/backend/internal/auth"
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/auth"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/skip2/go-qrcode"
@@ -191,9 +191,9 @@ func makeTOTPConfirmMetadata(secret, userID, key, code, totpSecret string) (totp
 	if len([]byte(secret)) < 32 {
 		return metadata, httpx.NewErr(http.StatusServiceUnavailable, "IDEMPOTENCY_SECRET_INVALID", "Server secret untuk replay 2FA tidak cukup kuat")
 	}
-	metadata.keyHash = totpConfirmHMAC(secret, "flowcbt/totp-confirm-key/v1", userID, key)
-	metadata.requestHash = totpConfirmHMAC(secret, "flowcbt/totp-confirm-request/v1", userID, key, totpSecret, code)
-	metadata.secretHash = totpConfirmHMAC(secret, "flowcbt/totp-confirm-secret/v1", userID, totpSecret)
+	metadata.keyHash = totpConfirmHMAC(secret, "nilayku/totp-confirm-key/v1", userID, key)
+	metadata.requestHash = totpConfirmHMAC(secret, "nilayku/totp-confirm-request/v1", userID, key, totpSecret, code)
+	metadata.secretHash = totpConfirmHMAC(secret, "nilayku/totp-confirm-secret/v1", userID, totpSecret)
 	return metadata, nil
 }
 

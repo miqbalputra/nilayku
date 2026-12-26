@@ -10,16 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
 
 func TestPostgresF1F7Integration(t *testing.T) {
-	adminURL := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_ADMIN_URL"))
+	adminURL := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_ADMIN_URL"))
 	if adminURL == "" {
-		t.Fatal("FLOWCBT_TEST_POSTGRES_ADMIN_URL wajib untuk scenario F1-F7; SKIP tidak diizinkan")
+		t.Fatal("NILAYKU_TEST_POSTGRES_ADMIN_URL wajib untuk scenario F1-F7; SKIP tidak diizinkan")
 	}
 	if err := testutil.RequireDisposablePostgres(adminURL); err != nil {
 		t.Fatal(err)
@@ -359,7 +359,7 @@ func TestPostgresF1F7Integration(t *testing.T) {
 	t.Run("F7_noinherit_set_parent_is_rejected_by_connect", func(t *testing.T) {
 		s := newFollowupPostgresScenario(t, adminURL)
 		s.provisionApp(ctx, t)
-		parent := "flowcbt_f1f7_parent_" + followupRandomSuffix(t)
+		parent := "nilayku_f1f7_parent_" + followupRandomSuffix(t)
 		s.addRole(ctx, t, parent, `NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS`)
 		conn := s.superConnect(ctx, t)
 		defer conn.Close(context.Background())

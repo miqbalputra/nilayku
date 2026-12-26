@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { api, useApiQuery } from '@flowcbt/api-client';
-import { Card, ThemeToggle, SkeletonList, PageHeader, Icon, Button, Input, Modal, useToast, Badge } from '@flowcbt/ui';
+import { api, useApiQuery } from '@nilayku/api-client';
+import { Card, ThemeToggle, SkeletonList, PageHeader, Icon, Button, Input, Modal, useToast, Badge } from '@nilayku/ui';
 
 // Pengaturan: profil, tema (FR-11.1), info tenant + kelola guru (khusus owner).
 export default function SettingsPage() {

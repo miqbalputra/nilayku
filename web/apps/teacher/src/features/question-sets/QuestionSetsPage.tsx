@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
-import { api, useApiQuery, QueryError } from '@flowcbt/api-client';
-import { Button, Card, Input, Modal, useToast, Badge, SkeletonTableRows, PageHeader, EmptyState, Icon, DataTableToolbar, SortTh, type SortState } from '@flowcbt/ui';
-import { statusLabel, statusTone } from '@flowcbt/shared';
+import { api, useApiQuery, QueryError } from '@nilayku/api-client';
+import { Button, Card, Input, Modal, useToast, Badge, SkeletonTableRows, PageHeader, EmptyState, Icon, DataTableToolbar, SortTh, type SortState } from '@nilayku/ui';
+import { statusLabel, statusTone } from '@nilayku/shared';
 
 // Daftar paket soal (FR-4.1): cari, buat, duplikasi, arsip, publish/unpublish.
 export default function QuestionSetsPage() {

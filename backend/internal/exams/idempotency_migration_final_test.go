@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"flowcbt/backend/internal/db"
+	"nilayku/backend/internal/db"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -203,7 +203,7 @@ func TestFinalMigration0011RLSUserScopeAndRetention(t *testing.T) {
 		"EXAM_CREATE_IDEMPOTENCY_RESPONSE_NO_TOKEN",
 		"NOT (RESPONSE_JSON ? 'TOKEN')",
 		"NOT ((RESPONSE_JSON->'DATA') ? 'TOKEN')",
-		"REVOKE DELETE ON EXAM_CREATE_IDEMPOTENCY FROM FLOWCBT_APP",
+		"REVOKE DELETE ON EXAM_CREATE_IDEMPOTENCY FROM NILAYKU_APP",
 		"IDX_EXAM_CREATE_IDEMPOTENCY_CREATED_AT",
 	} {
 		if !strings.Contains(upper, wanted) {

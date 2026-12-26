@@ -8,7 +8,7 @@ REPO_ROOT=$(CDPATH='' cd -- "$TEST_DIR/../.." && pwd)
 BACKUP_SCRIPT="$REPO_ROOT/deploy/backup-db.sh"
 RESTORE_SCRIPT="$REPO_ROOT/deploy/restore-db.sh"
 WATCHDOG_SCRIPT="$REPO_ROOT/deploy/watchdog.sh"
-TMP_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/flowcbt-ops-test.XXXXXX")
+TMP_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/nilayku-ops-test.XXXXXX")
 REAL_CP=$(command -v cp)
 REAL_MV=$(command -v mv)
 REAL_TAR=$(command -v tar)
@@ -106,8 +106,8 @@ EOF
 
   cat > "$CASE_DIR/bin/offsite" <<'EOF'
 #!/usr/bin/env bash
-phase=${FLOWCBT_BACKUP_PHASE:-}
-marker=${FLOWCBT_BACKUP_MARKER_NAME:-}
+phase=${NILAYKU_BACKUP_PHASE:-}
+marker=${NILAYKU_BACKUP_MARKER_NAME:-}
 local_marker="$BACKUP_DIR/$marker"
 if [[ -e "$local_marker" ]]; then local_state=yes; else local_state=no; fi
 printf 'OFFSITE %s marker=%s local=%s\n' "$phase" "$marker" "$local_state" >> "$MOCK_LOG"
@@ -266,8 +266,8 @@ run_backup() {
     BACKUP_DIR="$CASE_DIR/backups" BACKUP_MEDIA_DIR="$CASE_DIR/media" \
     BACKUP_LOCK_FILE="$CASE_DIR/backup.lock" \
     BACKUP_INCLUDE_MEDIA=true BACKUP_QUIESCE_COMMAND="$CASE_DIR/bin/quiesce" \
-    DB_HOST=db.example DB_PORT=5433 DB_NAME=flowcbt \
-    BACKUP_DB_USER=flowcbt_backup DB_SSLMODE=verify-full \
+    DB_HOST=db.example DB_PORT=5433 DB_NAME=nilayku \
+    BACKUP_DB_USER=nilayku_backup DB_SSLMODE=verify-full \
     DB_SSLROOTCERT="$CASE_DIR/ca.crt" \
     "$@" bash "$BACKUP_SCRIPT"
 }
@@ -283,8 +283,8 @@ run_restore_env() {
   env PATH="$CASE_DIR/bin:$PATH" MOCK_LOG="$CASE_DIR/log" \
     REMOTE_DIR="$CASE_DIR/remote" CASE_DIR="$CASE_DIR" \
     REAL_CP="$REAL_CP" REAL_MV="$REAL_MV" REAL_TAR="$REAL_TAR" \
-    DB_HOST=db.example DB_PORT=5433 DB_NAME=flowcbt DB_SSLMODE=verify-full \
-    DB_SSLROOTCERT="$CASE_DIR/ca.crt" RESTORE_DB_USER=flowcbt_admin \
+    DB_HOST=db.example DB_PORT=5433 DB_NAME=nilayku DB_SSLMODE=verify-full \
+    DB_SSLROOTCERT="$CASE_DIR/ca.crt" RESTORE_DB_USER=nilayku_admin \
     RESTORE_ACTIVE_MEDIA_DIR="$CASE_DIR/active-media" UPLOAD_DIR= BACKUP_MEDIA_DIR= \
     RESTORE_ALLOW_NO_ACTIVE_MEDIA= \
     TAMPER_MEDIA_DURING_RESTORE="${TAMPER_MEDIA_DURING_RESTORE:-0}" \
@@ -389,8 +389,8 @@ assert_role_rejected() {
 # Semua implementasi yang disentuh harus bebas dari ketergantungan daemon lama.
 if grep -nEi 'docker|SupplementaryGroups|BACKUP_CONTAINER|RESTORE_CONTAINER' \
   "$BACKUP_SCRIPT" "$RESTORE_SCRIPT" "$WATCHDOG_SCRIPT" \
-  "$REPO_ROOT"/deploy/systemd/flowcbt-backup*.service \
-  "$REPO_ROOT"/deploy/systemd/flowcbt-watchdog*.service; then
+  "$REPO_ROOT"/deploy/systemd/nilayku-backup*.service \
+  "$REPO_ROOT"/deploy/systemd/nilayku-watchdog*.service; then
   fail "ketergantungan daemon/group lama masih ada"
 fi
 pass "static privilege scan"
@@ -493,7 +493,7 @@ pass "marker terakhir dan seluruh offsite sukses"
 assert_role_rejected "role-no-bypassrls" \
   "dedicated FULL-READ role dengan BYPASSRLS" MOCK_ROLE_ATTRIBUTES=bypassrls_required
 assert_role_rejected "role-application" \
-  "flowcbt_app" MOCK_ROLE_ATTRIBUTES=application_role
+  "nilayku_app" MOCK_ROLE_ATTRIBUTES=application_role
 assert_role_rejected "role-login-required" \
   "LOGIN" MOCK_ROLE_ATTRIBUTES=login_required
 assert_role_rejected "role-missing" \
@@ -508,47 +508,47 @@ assert_role_rejected "role-privileged-parent" \
   MOCK_ROLE_MEMBERSHIP='privileged_parent|pg_write_all_data'
 assert_role_rejected "role-recursive-cycle-parent" \
   "privileged_parent|cycle_admin" \
-  MOCK_ROLE_MEMBERSHIP=$'application_membership|flowcbt_app\nprivileged_parent|cycle_admin'
+  MOCK_ROLE_MEMBERSHIP=$'application_membership|nilayku_app\nprivileged_parent|cycle_admin'
 assert_role_rejected "role-application-membership" \
-  "application_membership|flowcbt_app" \
-  MOCK_ROLE_MEMBERSHIP='application_membership|flowcbt_app'
+  "application_membership|nilayku_app" \
+  MOCK_ROLE_MEMBERSHIP='application_membership|nilayku_app'
 assert_role_rejected "role-application-bypassrls" \
-  "application_bypassrls|flowcbt_app" \
-  MOCK_ROLE_MEMBERSHIP='application_bypassrls|flowcbt_app'
+  "application_bypassrls|nilayku_app" \
+  MOCK_ROLE_MEMBERSHIP='application_bypassrls|nilayku_app'
 assert_role_rejected "role-reverse-direct" \
-  "reverse_membership|flowcbt_app" \
-  MOCK_REVERSE_MEMBERSHIP='reverse_membership|flowcbt_app'
+  "reverse_membership|nilayku_app" \
+  MOCK_REVERSE_MEMBERSHIP='reverse_membership|nilayku_app'
 assert_role_rejected "role-reverse-indirect" \
-  "reverse_membership|flowcbt_app" \
-  MOCK_REVERSE_MEMBERSHIP=$'reverse_membership|middle_nologin\nreverse_membership|flowcbt_app'
+  "reverse_membership|nilayku_app" \
+  MOCK_REVERSE_MEMBERSHIP=$'reverse_membership|middle_nologin\nreverse_membership|nilayku_app'
 assert_role_rejected "role-reverse-noinherit-set" \
-  "reverse_membership|flowcbt_app" \
-  MOCK_REVERSE_MEMBERSHIP='reverse_membership|flowcbt_app'
+  "reverse_membership|nilayku_app" \
+  MOCK_REVERSE_MEMBERSHIP='reverse_membership|nilayku_app'
 
 assert_role_rejected "role-db-owner" \
-  "db_owner|flowcbt" MOCK_OBJECT_ACL='db_owner|flowcbt'
+  "db_owner|nilayku" MOCK_OBJECT_ACL='db_owner|nilayku'
 assert_role_rejected "role-db-create" \
-  "db_write|CREATE|flowcbt/flowcbt_backup" \
-  MOCK_OBJECT_ACL='db_write|CREATE|flowcbt/flowcbt_backup'
+  "db_write|CREATE|nilayku/nilayku_backup" \
+  MOCK_OBJECT_ACL='db_write|CREATE|nilayku/nilayku_backup'
 assert_role_rejected "role-public-db-create" \
-  "public_db_write|CREATE|flowcbt" \
-  MOCK_OBJECT_ACL='public_db_write|CREATE|flowcbt'
+  "public_db_write|CREATE|nilayku" \
+  MOCK_OBJECT_ACL='public_db_write|CREATE|nilayku'
 assert_role_rejected "role-schema-owner" \
   "schema_owner|public" MOCK_OBJECT_ACL='schema_owner|public'
 assert_role_rejected "role-schema-create" \
-  "schema_write|CREATE|public/flowcbt_backup" \
-  MOCK_OBJECT_ACL='schema_write|CREATE|public/flowcbt_backup'
+  "schema_write|CREATE|public/nilayku_backup" \
+  MOCK_OBJECT_ACL='schema_write|CREATE|public/nilayku_backup'
 assert_role_rejected "role-public-schema-create" \
   "public_schema_write|CREATE|public" \
   MOCK_OBJECT_ACL='public_schema_write|CREATE|public'
 assert_role_rejected "role-table-owner" \
   "table_owner|public.attempt_answers" \
-  MOCK_OBJECT_ACL=$'column_write|UPDATE|public.attempt_answers/flowcbt_backup\ntable_owner|public.attempt_answers\ntable_write|UPDATE|public.attempt_answers/flowcbt_backup'
+  MOCK_OBJECT_ACL=$'column_write|UPDATE|public.attempt_answers/nilayku_backup\ntable_owner|public.attempt_answers\ntable_write|UPDATE|public.attempt_answers/nilayku_backup'
 
 for privilege in INSERT UPDATE DELETE TRUNCATE REFERENCES TRIGGER; do
   assert_role_rejected "role-table-write-$privilege" \
-    "table_write|$privilege|public.attempt_answers/flowcbt_backup" \
-    MOCK_OBJECT_ACL="table_write|$privilege|public.attempt_answers/flowcbt_backup"
+    "table_write|$privilege|public.attempt_answers/nilayku_backup" \
+    MOCK_OBJECT_ACL="table_write|$privilege|public.attempt_answers/nilayku_backup"
 done
 assert_role_rejected "role-inherited-table-write" \
   "table_write|INSERT|public.attempt_answers/parent_write" \
@@ -558,24 +558,24 @@ assert_role_rejected "role-set-role-table-write" \
   MOCK_OBJECT_ACL='table_write|DELETE|public.attempt_answers/set_role_write'
 assert_role_rejected "role-public-table-write" \
   "public_table_write|INSERT|public.attempt_answers" \
-  MOCK_OBJECT_ACL=$'column_write|INSERT|public.attempt_answers/flowcbt_backup\npublic_table_write|INSERT|public.attempt_answers\ntable_write|INSERT|public.attempt_answers/flowcbt_backup'
+  MOCK_OBJECT_ACL=$'column_write|INSERT|public.attempt_answers/nilayku_backup\npublic_table_write|INSERT|public.attempt_answers\ntable_write|INSERT|public.attempt_answers/nilayku_backup'
 assert_role_rejected "role-column-write" \
-  "column_write|UPDATE|public.attempt_answers/flowcbt_backup" \
-  MOCK_OBJECT_ACL='column_write|UPDATE|public.attempt_answers/flowcbt_backup'
+  "column_write|UPDATE|public.attempt_answers/nilayku_backup" \
+  MOCK_OBJECT_ACL='column_write|UPDATE|public.attempt_answers/nilayku_backup'
 assert_role_rejected "role-public-column-write" \
   "public_column_write|REFERENCES|public.attempt_answers" \
   MOCK_OBJECT_ACL='public_column_write|REFERENCES|public.attempt_answers'
 assert_role_rejected "role-sequence-write" \
-  "sequence_write|UPDATE|USAGE|public.attempt_seq/flowcbt_backup" \
-  MOCK_OBJECT_ACL='sequence_write|UPDATE|USAGE|public.attempt_seq/flowcbt_backup'
+  "sequence_write|UPDATE|USAGE|public.attempt_seq/nilayku_backup" \
+  MOCK_OBJECT_ACL='sequence_write|UPDATE|USAGE|public.attempt_seq/nilayku_backup'
 assert_role_rejected "role-public-sequence-write" \
   "public_sequence_write|USAGE|public.attempt_seq" \
   MOCK_OBJECT_ACL='public_sequence_write|USAGE|public.attempt_seq'
 
 # Schema non-public harus tetap diperiksa untuk direct, parent, dan PUBLIC grant.
 assert_role_rejected "role-nonpublic-table-write" \
-  "table_write|UPDATE|tenant_a.attempt_answers/flowcbt_backup" \
-  MOCK_OBJECT_ACL='table_write|UPDATE|tenant_a.attempt_answers/flowcbt_backup'
+  "table_write|UPDATE|tenant_a.attempt_answers/nilayku_backup" \
+  MOCK_OBJECT_ACL='table_write|UPDATE|tenant_a.attempt_answers/nilayku_backup'
 assert_role_rejected "role-nonpublic-parent-table-write" \
   "table_write|INSERT|tenant_a.attempt_answers/parent_write" \
   MOCK_OBJECT_ACL='table_write|INSERT|tenant_a.attempt_answers/parent_write'
@@ -583,8 +583,8 @@ assert_role_rejected "role-nonpublic-public-table-write" \
   "public_table_write|INSERT|tenant_a.attempt_answers" \
   MOCK_OBJECT_ACL='public_table_write|INSERT|tenant_a.attempt_answers'
 assert_role_rejected "role-nonpublic-column-write" \
-  "column_write|UPDATE|tenant_a.attempt_answers/flowcbt_backup" \
-  MOCK_OBJECT_ACL='column_write|UPDATE|tenant_a.attempt_answers/flowcbt_backup'
+  "column_write|UPDATE|tenant_a.attempt_answers/nilayku_backup" \
+  MOCK_OBJECT_ACL='column_write|UPDATE|tenant_a.attempt_answers/nilayku_backup'
 assert_role_rejected "role-nonpublic-parent-column-write" \
   "column_write|REFERENCES|tenant_a.attempt_answers/parent_write" \
   MOCK_OBJECT_ACL='column_write|REFERENCES|tenant_a.attempt_answers/parent_write'
@@ -592,8 +592,8 @@ assert_role_rejected "role-nonpublic-public-column-write" \
   "public_column_write|UPDATE|tenant_a.attempt_answers" \
   MOCK_OBJECT_ACL='public_column_write|UPDATE|tenant_a.attempt_answers'
 assert_role_rejected "role-nonpublic-sequence-write" \
-  "sequence_write|UPDATE|USAGE|tenant_a.attempt_seq/flowcbt_backup" \
-  MOCK_OBJECT_ACL='sequence_write|UPDATE|USAGE|tenant_a.attempt_seq/flowcbt_backup'
+  "sequence_write|UPDATE|USAGE|tenant_a.attempt_seq/nilayku_backup" \
+  MOCK_OBJECT_ACL='sequence_write|UPDATE|USAGE|tenant_a.attempt_seq/nilayku_backup'
 assert_role_rejected "role-nonpublic-parent-sequence-write" \
   "sequence_write|UPDATE|USAGE|tenant_a.attempt_seq/parent_write" \
   MOCK_OBJECT_ACL='sequence_write|UPDATE|USAGE|tenant_a.attempt_seq/parent_write'
@@ -602,7 +602,7 @@ assert_role_rejected "role-nonpublic-public-sequence-write" \
   MOCK_OBJECT_ACL='public_sequence_write|USAGE|tenant_a.attempt_seq'
 
 assert_role_rejected "role-db-connect-missing" \
-  "db_connect|flowcbt" MOCK_READ_COVERAGE='db_connect|flowcbt'
+  "db_connect|nilayku" MOCK_READ_COVERAGE='db_connect|nilayku'
 assert_role_rejected "role-schema-read-missing" \
   "schema_read|public" MOCK_READ_COVERAGE='schema_read|public'
 assert_role_rejected "role-table-read-missing" \
@@ -729,7 +729,7 @@ case "$cmd" in
 esac
 EOF
 chmod +x "$CASE_DIR/bin/id" "$CASE_DIR/bin/systemctl"
-touch "$CASE_DIR/services/flowcbt-api.service.active"
+touch "$CASE_DIR/services/nilayku-api.service.active"
 run_root_helper() {
   env PATH="$CASE_DIR/bin:$PATH" SYSTEMCTL_BIN="$CASE_DIR/bin/systemctl" \
     SERVICE_DIR="$CASE_DIR/services" MOCK_LOG="$CASE_DIR/log" \
@@ -737,21 +737,21 @@ run_root_helper() {
     bash "$BACKUP_SCRIPT" --quiesce-stop
 }
 run_root_helper > "$CASE_DIR/out" 2> "$CASE_DIR/err"
-[[ ! -e "$CASE_DIR/services/flowcbt-api.service.active" && ! -e "$CASE_DIR/services/flowcbt-worker.service.active" ]] || \
+[[ ! -e "$CASE_DIR/services/nilayku-api.service.active" && ! -e "$CASE_DIR/services/nilayku-worker.service.active" ]] || \
   fail "stop helper tidak menghentikan writer"
-grep -F 'flowcbt-api.service' "$CASE_DIR/quiesce/services.state" >/dev/null || fail "state active hilang"
-if grep -F 'flowcbt-worker.service' "$CASE_DIR/quiesce/services.state" >/dev/null; then
+grep -F 'nilayku-api.service' "$CASE_DIR/quiesce/services.state" >/dev/null || fail "state active hilang"
+if grep -F 'nilayku-worker.service' "$CASE_DIR/quiesce/services.state" >/dev/null; then
   fail "service initially inactive tercatat sebagai active"
 fi
 env PATH="$CASE_DIR/bin:$PATH" SYSTEMCTL_BIN="$CASE_DIR/bin/systemctl" \
   SERVICE_DIR="$CASE_DIR/services" MOCK_LOG="$CASE_DIR/log" \
   QUIESCE_STATE_DIR="$CASE_DIR/quiesce" REAL_MV="$REAL_MV" \
   bash "$BACKUP_SCRIPT" --quiesce-start >> "$CASE_DIR/out" 2>> "$CASE_DIR/err"
-[[ -e "$CASE_DIR/services/flowcbt-api.service.active" && ! -e "$CASE_DIR/services/flowcbt-worker.service.active" ]] || \
+[[ -e "$CASE_DIR/services/nilayku-api.service.active" && ! -e "$CASE_DIR/services/nilayku-worker.service.active" ]] || \
   fail "resume mengubah status awal service"
 [[ ! -e "$CASE_DIR/quiesce/services.state" ]] || fail "state quiesce tidak dibersihkan"
-assert_no_log 'stop flowcbt-worker.service'
-assert_no_log 'start flowcbt-worker.service'
+assert_no_log 'stop nilayku-worker.service'
+assert_no_log 'start nilayku-worker.service'
 pass "quiesce memulihkan hanya service yang semula active"
 
 # Rollback bila stop gagal; state tidak boleh tertinggal setelah writer pulih.
@@ -759,14 +759,14 @@ make_case root-stop-rollback
 cp "$TMP_ROOT/root-initial-state/bin/id" "$CASE_DIR/bin/id"
 cp "$TMP_ROOT/root-initial-state/bin/systemctl" "$CASE_DIR/bin/systemctl"
 chmod +x "$CASE_DIR/bin/id" "$CASE_DIR/bin/systemctl"
-touch "$CASE_DIR/services/flowcbt-api.service.active" "$CASE_DIR/services/flowcbt-worker.service.active"
+touch "$CASE_DIR/services/nilayku-api.service.active" "$CASE_DIR/services/nilayku-worker.service.active"
 if env PATH="$CASE_DIR/bin:$PATH" SYSTEMCTL_BIN="$CASE_DIR/bin/systemctl" \
   SERVICE_DIR="$CASE_DIR/services" MOCK_LOG="$CASE_DIR/log" \
-  QUIESCE_STATE_DIR="$CASE_DIR/quiesce" REAL_MV="$REAL_MV" FAIL_STOP=flowcbt-worker.service \
+  QUIESCE_STATE_DIR="$CASE_DIR/quiesce" REAL_MV="$REAL_MV" FAIL_STOP=nilayku-worker.service \
   bash "$BACKUP_SCRIPT" --quiesce-stop > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "stop failure mock tidak gagal"
 fi
-[[ -e "$CASE_DIR/services/flowcbt-api.service.active" && -e "$CASE_DIR/services/flowcbt-worker.service.active" ]] || \
+[[ -e "$CASE_DIR/services/nilayku-api.service.active" && -e "$CASE_DIR/services/nilayku-worker.service.active" ]] || \
   fail "rollback tidak memulihkan writer"
 [[ ! -e "$CASE_DIR/quiesce/services.state" ]] || fail "state rollback tertinggal"
 pass "quiesce stop failure rollback"
@@ -776,7 +776,7 @@ make_case restore-success
 make_valid_backup
 dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -quit)
 : > "$CASE_DIR/log"
-run_restore "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
+run_restore "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err" || { cat "$CASE_DIR/err" >&2; fail "restore stage gagal"; }
 assert_log 'CREATE DATABASE'
 assert_log '--single-transaction'
@@ -794,7 +794,7 @@ media=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.media.tar.gz' -pri
 original_media_sha=$(sha256sum "$media")
 original_media_sha=${original_media_sha%% *}
 : > "$CASE_DIR/log"
-TAMPER_MEDIA_DURING_RESTORE=1 run_restore "$dump" --target-db flowcbt_stage \
+TAMPER_MEDIA_DURING_RESTORE=1 run_restore "$dump" --target-db nilayku_stage \
   --media-target-dir "$CASE_DIR/stage-media" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err" || {
     cat "$CASE_DIR/err" >&2
     fail "restore dari snapshot media gagal"
@@ -812,7 +812,7 @@ dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -qui
 media=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.media.tar.gz' -print -quit)
 rm -f -- "$media"
 : > "$CASE_DIR/log"
-if run_restore "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
+if run_restore "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "restore media hilang tidak gagal"
 fi
@@ -826,7 +826,7 @@ dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -qui
 media=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.media.tar.gz' -print -quit)
 printf 'tamper\n' >> "$media"
 : > "$CASE_DIR/log"
-if run_restore "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
+if run_restore "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "restore hash media salah tidak gagal"
 fi
@@ -844,7 +844,7 @@ new_manifest_sha=$(sha256sum "$manifest")
 new_manifest_sha=${new_manifest_sha%% *}
 sed -i -E "s/\"manifest_sha256\": \"[0-9a-fA-F]{64}\"/\"manifest_sha256\": \"$new_manifest_sha\"/" "$complete"
 : > "$CASE_DIR/log"
-if run_restore "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
+if run_restore "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "restore tanpa media_sha256 tidak gagal"
 fi
@@ -858,11 +858,11 @@ make_case restore-reject-active
 make_valid_backup
 dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -quit)
 : > "$CASE_DIR/log"
-if run_restore "$dump" --target-db flowcbt --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
+if run_restore "$dump" --target-db nilayku --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "restore ke DB aktif tidak ditolak"
 fi
 assert_no_log 'PSQL'
-if run_restore "$dump" --target-db flowcbt_stage --force --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
+if run_restore "$dump" --target-db nilayku_stage --force --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "opsi in-place lama tidak ditolak"
 fi
 assert_no_log 'PSQL'
@@ -874,7 +874,7 @@ make_valid_backup
 dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -quit)
 for mode in disable require verify-ca; do
   : > "$CASE_DIR/log"
-  if run_restore_env DB_SSLMODE="$mode" -- "$dump" --target-db flowcbt_stage \
+  if run_restore_env DB_SSLMODE="$mode" -- "$dump" --target-db nilayku_stage \
     --media-target-dir "$CASE_DIR/stage-$mode" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
     fail "restore remote DB_SSLMODE=$mode tidak ditolak"
   fi
@@ -891,7 +891,7 @@ for ca_case in empty missing; do
   else
     ca_value="$CASE_DIR/missing-ca.crt"
   fi
-  if run_restore_env DB_SSLROOTCERT="$ca_value" -- "$dump" --target-db flowcbt_stage \
+  if run_restore_env DB_SSLROOTCERT="$ca_value" -- "$dump" --target-db nilayku_stage \
     --media-target-dir "$CASE_DIR/stage-ca-$ca_case" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
     fail "restore remote dengan root CA $ca_case tidak ditolak"
   fi
@@ -905,7 +905,7 @@ make_valid_backup
 dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -quit)
 : > "$CASE_DIR/log"
 run_restore_env DB_HOST=127.0.0.1 DB_SSLMODE=require DB_SSLROOTCERT= APP_ENV=development -- \
-  "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
+  "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err" || { cat "$CASE_DIR/err" >&2; fail "restore loopback development require ditolak"; }
 assert_log 'PSQL'
 pass "restore loopback development eksplisit mempertahankan require"
@@ -918,7 +918,7 @@ assert_media_overlap_rejected() {
   mkdir -p -- "$CASE_DIR/$active_rel"
   : > "$CASE_DIR/log"
   if run_restore_env RESTORE_ACTIVE_MEDIA_DIR="$CASE_DIR/$active_rel" -- \
-    "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/$target_rel" --yes \
+    "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/$target_rel" --yes \
     > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
     fail "overlap media $name tidak ditolak"
   fi
@@ -942,7 +942,7 @@ mkdir -p -- "$CASE_DIR/real-active"
 ln -s -- "$CASE_DIR/real-active" "$CASE_DIR/active-link"
 : > "$CASE_DIR/log"
 if run_restore_env RESTORE_ACTIVE_MEDIA_DIR="$CASE_DIR/real-active" -- \
-  "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/active-link/child" --yes \
+  "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/active-link/child" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "overlap media melalui symlink tidak ditolak"
 fi
@@ -957,7 +957,7 @@ mkdir -p -- "$CASE_DIR/active-media"
 printf 'aktif\n' > "$CASE_DIR/active-media/keep.txt"
 : > "$CASE_DIR/log"
 run_restore_env RESTORE_ACTIVE_MEDIA_DIR="$CASE_DIR/active-media" -- \
-  "$dump" --target-db flowcbt_stage --media-target-dir "$CASE_DIR/active-media-stage" --yes \
+  "$dump" --target-db nilayku_stage --media-target-dir "$CASE_DIR/active-media-stage" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err" || { cat "$CASE_DIR/err" >&2; fail "sibling stage media ditolak"; }
 assert_log 'PSQL'
 [[ -f "$CASE_DIR/active-media-stage/a.txt" ]] || fail "sibling stage media tidak diekstrak"
@@ -1023,7 +1023,7 @@ dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -qui
 printf '*:*:*:*:secret\n' > "$CASE_DIR/pgpass"
 chmod 0640 "$CASE_DIR/pgpass"
 : > "$CASE_DIR/log"
-if run_restore_env PGPASSFILE="$CASE_DIR/pgpass" -- "$dump" --target-db flowcbt_stage \
+if run_restore_env PGPASSFILE="$CASE_DIR/pgpass" -- "$dump" --target-db nilayku_stage \
   --media-target-dir "$CASE_DIR/stage-media" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "restore PGPASSFILE mode 0640 tidak ditolak"
 fi
@@ -1049,7 +1049,7 @@ chmod 0600 "$CASE_DIR/pgpass"
 make_valid_backup PGPASSFILE="$CASE_DIR/pgpass"
 dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -quit)
 : > "$CASE_DIR/log"
-run_restore_env PGPASSFILE="$CASE_DIR/pgpass" -- "$dump" --target-db flowcbt_stage \
+run_restore_env PGPASSFILE="$CASE_DIR/pgpass" -- "$dump" --target-db nilayku_stage \
   --media-target-dir "$CASE_DIR/stage-media" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err" || \
   { cat "$CASE_DIR/err" >&2; fail "restore PGPASSFILE 0600 gagal"; }
 assert_log 'PSQL'
@@ -1078,7 +1078,7 @@ chmod 0600 "$CASE_DIR/pgpass"
 run_backup "${ambient_overrides[@]}" PGPASSFILE="$CASE_DIR/pgpass" \
   EXPECT_PGPASSFILE="$CASE_DIR/pgpass" DB_PASSWORD=explicit-password \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err" || { cat "$CASE_DIR/err" >&2; fail "ambient backup gagal"; }
-assert_first_pg_env db.example 5433 flowcbt flowcbt_backup flowcbt-backup
+assert_first_pg_env db.example 5433 nilayku nilayku_backup nilayku-backup
 pass "backup membersihkan ambient libpq dan memasang PGPASSFILE intentional"
 
 make_case ambient-restore
@@ -1090,9 +1090,9 @@ chmod 0600 "$CASE_DIR/pgpass"
 : > "$CASE_DIR/log.pgenv"
 run_restore_env "${ambient_overrides[@]}" PGPASSFILE="$CASE_DIR/pgpass" \
   EXPECT_PGPASSFILE="$CASE_DIR/pgpass" RESTORE_DB_PASSWORD=explicit-password -- \
-  "$dump" --target-db flowcbt_ambient_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
+  "$dump" --target-db nilayku_ambient_stage --media-target-dir "$CASE_DIR/stage-media" --yes \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err" || { cat "$CASE_DIR/err" >&2; fail "ambient restore gagal"; }
-assert_first_pg_env db.example 5433 postgres flowcbt_admin flowcbt-restore
+assert_first_pg_env db.example 5433 postgres nilayku_admin nilayku-restore
 pass "restore membersihkan ambient libpq dan memasang PGPASSFILE intentional"
 
 make_case ambient-watchdog
@@ -1101,7 +1101,7 @@ chmod 0600 "$CASE_DIR/pgpass"
 run_watchdog "${ambient_overrides[@]}" PGPASSFILE="$CASE_DIR/pgpass" \
   EXPECT_PGPASSFILE="$CASE_DIR/pgpass" WATCHDOG_DB_PASSWORD=explicit-password \
   > "$CASE_DIR/out" 2> "$CASE_DIR/err" || { cat "$CASE_DIR/err" >&2; fail "ambient watchdog gagal"; }
-assert_first_pg_env db.example 5544 tenant backup_role flowcbt-watchdog
+assert_first_pg_env db.example 5544 tenant backup_role nilayku-watchdog
 pass "watchdog membersihkan ambient libpq dan memasang PGPASSFILE intentional"
 
 # Manifest media tidak boleh fallback ke overlap-check yang dilewati.
@@ -1111,7 +1111,7 @@ dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -qui
 : > "$CASE_DIR/log"
 : > "$CASE_DIR/log.pgenv"
 if run_restore_env RESTORE_ACTIVE_MEDIA_DIR= UPLOAD_DIR= BACKUP_MEDIA_DIR= \
-  RESTORE_ALLOW_NO_ACTIVE_MEDIA= -- "$dump" --target-db flowcbt_no_active_stage \
+  RESTORE_ALLOW_NO_ACTIVE_MEDIA= -- "$dump" --target-db nilayku_no_active_stage \
   --media-target-dir "$CASE_DIR/stage-media" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err"; then
   fail "restore media tanpa path aktif tidak ditolak"
 fi
@@ -1128,7 +1128,7 @@ dump=$(find "$CASE_DIR/backups" -maxdepth 1 -type f -name '*.sql.gz' -print -qui
 : > "$CASE_DIR/log"
 : > "$CASE_DIR/log.pgenv"
 run_restore_env RESTORE_ACTIVE_MEDIA_DIR= UPLOAD_DIR= BACKUP_MEDIA_DIR= \
-  RESTORE_ALLOW_NO_ACTIVE_MEDIA=1 -- "$dump" --target-db flowcbt_optin_stage \
+  RESTORE_ALLOW_NO_ACTIVE_MEDIA=1 -- "$dump" --target-db nilayku_optin_stage \
   --media-target-dir "$CASE_DIR/stage-media" --yes > "$CASE_DIR/out" 2> "$CASE_DIR/err" || \
   { cat "$CASE_DIR/err" >&2; fail "opt-in tanpa media aktif yang eksplisit gagal"; }
 assert_log 'PSQL'
@@ -1285,7 +1285,7 @@ run_restore_loopback_matrix() {
     for env in development production; do
       MATRIX_ID=$((MATRIX_ID + 1))
       make_case "matrix-restore-$MATRIX_ID"
-      target="flowcbt_matrix_$MATRIX_ID"
+      target="nilayku_matrix_$MATRIX_ID"
       if (( expected == 1 )); then
         if ! run_restore_env DB_HOST="$host" DB_SSLMODE=require DB_SSLROOTCERT= APP_ENV="$env" -- \
           "$matrix_dump" --target-db "$target" --media-target-dir "$CASE_DIR/stage-media" --yes \

@@ -102,20 +102,20 @@ func TestFailFastParsesDSNAndRejectsDefaultCredentials(t *testing.T) {
 		want   string
 	}{
 		{"admin default with query", func(c *Config) {
-			c.DatabaseURL = "postgres://flowcbt:flowcbt_dev@127.0.0.1:5433/flowcbt?sslmode=require&application_name=other"
+			c.DatabaseURL = "postgres://nilayku:nilayku_dev@127.0.0.1:5433/nilayku?sslmode=require&application_name=other"
 		}, "DATABASE_URL"},
 		{"app default different host", func(c *Config) {
-			c.DatabaseAppURL = "postgres://flowcbt_app:app_user_dev@production.example:5432/other?sslmode=require"
+			c.DatabaseAppURL = "postgres://nilayku_app:app_user_dev@production.example:5432/other?sslmode=require"
 		}, "DATABASE_APP_URL"},
-		{"default password different user", func(c *Config) { c.DatabaseURL = "postgres://other:flowcbt_dev@db/flowcbt" }, "DATABASE_URL"},
+		{"default password different user", func(c *Config) { c.DatabaseURL = "postgres://other:nilayku_dev@db/nilayku" }, "DATABASE_URL"},
 		{"malformed", func(c *Config) { c.DatabaseURL = "://bad" }, "DATABASE_URL"},
-		{"keyword DSN", func(c *Config) { c.DatabaseURL = "host=db user=flowcbt password=secret dbname=flowcbt" }, "DATABASE_URL"},
-		{"missing database", func(c *Config) { c.DatabaseURL = "postgres://flowcbt:secret@db" }, "DATABASE_URL"},
-		{"empty username", func(c *Config) { c.DatabaseURL = "postgres://:secret@db/flowcbt" }, "DATABASE_URL"},
-		{"empty password", func(c *Config) { c.DatabaseAppURL = "postgres://flowcbt_app@db/flowcbt" }, "DATABASE_APP_URL"},
-		{"blank password", func(c *Config) { c.DatabaseAppURL = "postgres://flowcbt_app:%20@db/flowcbt" }, "DATABASE_APP_URL"},
-		{"bad port", func(c *Config) { c.DatabaseURL = "postgres://flowcbt:secret@db:bad/flowcbt" }, "DATABASE_URL"},
-		{"fragment", func(c *Config) { c.DatabaseURL = "postgres://flowcbt:secret@db/flowcbt#fragment" }, "DATABASE_URL"},
+		{"keyword DSN", func(c *Config) { c.DatabaseURL = "host=db user=nilayku password=secret dbname=nilayku" }, "DATABASE_URL"},
+		{"missing database", func(c *Config) { c.DatabaseURL = "postgres://nilayku:secret@db" }, "DATABASE_URL"},
+		{"empty username", func(c *Config) { c.DatabaseURL = "postgres://:secret@db/nilayku" }, "DATABASE_URL"},
+		{"empty password", func(c *Config) { c.DatabaseAppURL = "postgres://nilayku_app@db/nilayku" }, "DATABASE_APP_URL"},
+		{"blank password", func(c *Config) { c.DatabaseAppURL = "postgres://nilayku_app:%20@db/nilayku" }, "DATABASE_APP_URL"},
+		{"bad port", func(c *Config) { c.DatabaseURL = "postgres://nilayku:secret@db:bad/nilayku" }, "DATABASE_URL"},
+		{"fragment", func(c *Config) { c.DatabaseURL = "postgres://nilayku:secret@db/nilayku#fragment" }, "DATABASE_URL"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cfg := hardenedValidProductionConfig()

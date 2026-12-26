@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"flowcbt/backend/internal/ctxinfo"
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/ctxinfo"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -259,7 +259,7 @@ func (m *Module) importDocx(w http.ResponseWriter, r *http.Request) {
 			Message: "subject_name & title wajib diisi", Details: validationDetails(err)})
 		return
 	}
-	tmp, err := httpx.SpoolUpload(file, maxBytes, "flowcbt-docx-*.zip")
+	tmp, err := httpx.SpoolUpload(file, maxBytes, "nilayku-docx-*.zip")
 	if err != nil {
 		httpx.Error(w, err)
 		return

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/config"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/config"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -71,9 +71,9 @@ func t8AssertForbiddenDDLAbsent(t *testing.T, ctx context.Context, conn *pgx.Con
 }
 
 func TestPostgresT8Integration(t *testing.T) {
-	adminURL := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_ADMIN_URL"))
+	adminURL := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_ADMIN_URL"))
 	if adminURL == "" {
-		t.Fatal("FLOWCBT_TEST_POSTGRES_ADMIN_URL wajib untuk seluruh scenario T8; SKIP tidak diizinkan")
+		t.Fatal("NILAYKU_TEST_POSTGRES_ADMIN_URL wajib untuk seluruh scenario T8; SKIP tidak diizinkan")
 	}
 	if err := testutil.RequireDisposablePostgres(adminURL); err != nil {
 		t.Fatal(err)

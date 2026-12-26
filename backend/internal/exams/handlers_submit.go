@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
+	"nilayku/backend/internal/httpx"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -214,7 +214,7 @@ func directSubmitSyncEvent(req submitReq) syncEventReq {
 	}
 }
 
-const directSubmitHashDomain = "flowcbt/direct-submit/v1"
+const directSubmitHashDomain = "nilayku/direct-submit/v1"
 
 // directSubmitClientHash memakai domain terpisah dari envelope sync. Hash direct
 // baru tidak pernah diterima sebagai hash queue, dan sebaliknya.

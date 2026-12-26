@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/httpx"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/httpx"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -22,9 +22,9 @@ import (
 )
 
 func TestPostgreSQLStaffIssueShareBlocksSuspend(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("FLOWCBT_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("NILAYKU_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		t.Skip("set FLOWCBT_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
+		t.Skip("set NILAYKU_TEST_POSTGRES_DSN ke PostgreSQL disposable loopback")
 	}
 	if err := testutil.RequireDisposablePostgres(dsn); err != nil {
 		t.Fatal(err)

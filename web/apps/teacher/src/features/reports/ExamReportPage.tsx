@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useApiQuery, apiDownload, QueryError } from '@flowcbt/api-client';
+import { useApiQuery, apiDownload, QueryError } from '@nilayku/api-client';
 import {
   Badge, Button, SkeletonCards, SkeletonTableRows, useToast, PageHeader, Icon,
   StatCard, Input, EmptyState, DataTableToolbar, SortTh, type SortState,
-} from '@flowcbt/ui';
-import { QUESTION_TYPE_LABEL, statusLabel, statusTone } from '@flowcbt/shared';
+} from '@nilayku/ui';
+import { QUESTION_TYPE_LABEL, statusLabel, statusTone } from '@nilayku/shared';
 
 const fmt = (v: any) => (v == null ? '—' : Number(v).toFixed(2));
 

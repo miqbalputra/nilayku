@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"flowcbt/backend/internal/db"
-	"flowcbt/backend/internal/testutil"
+	"nilayku/backend/internal/db"
+	"nilayku/backend/internal/testutil"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -100,9 +100,9 @@ func postgresqlMigrationCreateAttempts(t *testing.T, conn *pgx.Conn) {
 }
 
 func TestPostgreSQLMigration0012DuplicateFailsAtomically(t *testing.T) {
-	dsn := os.Getenv("FLOWCBT_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("NILAYKU_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("FLOWCBT_TEST_POSTGRES_DSN tidak diset")
+		t.Skip("NILAYKU_TEST_POSTGRES_DSN tidak diset")
 	}
 	conn := postgresqlMigrationConnect(t, dsn)
 	defer conn.Close(context.Background())
@@ -146,9 +146,9 @@ func TestPostgreSQLMigration0012DuplicateFailsAtomically(t *testing.T) {
 }
 
 func TestPostgreSQLMigration0013ClientHashConstraint(t *testing.T) {
-	dsn := os.Getenv("FLOWCBT_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("NILAYKU_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("FLOWCBT_TEST_POSTGRES_DSN tidak diset")
+		t.Skip("NILAYKU_TEST_POSTGRES_DSN tidak diset")
 	}
 	conn := postgresqlMigrationConnect(t, dsn)
 	defer conn.Close(context.Background())
@@ -166,9 +166,9 @@ func TestPostgreSQLMigration0013ClientHashConstraint(t *testing.T) {
 }
 
 func TestPostgreSQLMigration0014NullDeadlineFailsAtomically(t *testing.T) {
-	dsn := os.Getenv("FLOWCBT_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("NILAYKU_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("FLOWCBT_TEST_POSTGRES_DSN tidak diset")
+		t.Skip("NILAYKU_TEST_POSTGRES_DSN tidak diset")
 	}
 	conn := postgresqlMigrationConnect(t, dsn)
 	defer conn.Close(context.Background())

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { api, setAccessToken, setRefreshToken } from '@flowcbt/api-client';
-import { Button, Input, useToast, Icon, AuthLayout } from '@flowcbt/ui';
+import { api, setAccessToken, setRefreshToken } from '@nilayku/api-client';
+import { Button, Input, useToast, Icon, AuthLayout } from '@nilayku/ui';
 
 // Login tanpa akun (FR-1.3): data diri + kode ujian + token.
 export default function GuestPage() {
@@ -17,7 +17,7 @@ export default function GuestPage() {
       const r = await api<any>('POST', '/student/auth/guest', form, { token: false });
       setAccessToken(r.tokens.access_token);
       setRefreshToken(r.tokens.refresh_token);
-      try { localStorage.setItem('flowcbt-student-name', r.student?.name || form.name); } catch { /* localStorage tidak tersedia */ }
+      try { localStorage.setItem('nilayku-student-name', r.student?.name || form.name); } catch { /* localStorage tidak tersedia */ }
       toast(r.student?.is_guest ? 'Masuk sebagai peserta tamu' : 'Data Anda cocok dengan siswa terdaftar', 'ok');
       nav('/exams');
     } catch (err: any) {
@@ -37,7 +37,7 @@ export default function GuestPage() {
         'Data Anda dicocokkan dengan daftar peserta sekolah.',
         'Soal dan jawaban tetap aman bila koneksi terputus.',
       ]}
-      asideFoot="FlowCBT · Peserta tamu"
+      asideFoot="Nilayku · Peserta tamu"
       footer={<><Link to="/login">Masuk dengan akun</Link></>}
     >
         <form onSubmit={submit} style={{ display: 'grid', gap: 14 }}>

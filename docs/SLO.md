@@ -1,4 +1,4 @@
-# SLO dan Error Budget FlowCBT
+# SLO dan Error Budget Nilayku
 
 Dokumen ini menetapkan target keandalan yang diukur di staging/produksi. Angka di
 bawah adalah **target operasional**, bukan klaim hasil pengukuran. Isi kolom
@@ -8,8 +8,8 @@ bawah adalah **target operasional**, bukan klaim hasil pengukuran. Isi kolom
 
 | Indikator | Definisi | Sumber | Target |
 |---|---|---|---|
-| Ketersediaan API & web | Permintaan non-5xx dibagi seluruh permintaan `/api/v1/*` dan halaman web, dihitung per bulan | `flowcbt_http_requests_total` di `GET /metrics` (token `METRICS_TOKEN`) | ≥ 99,5% / bulan |
-| Latensi baca | p95 endpoint baca (daftar ujian, laporan, dashboard) | histogram `flowcbt_http_request_duration_seconds` per route | < 300 ms |
+| Ketersediaan API & web | Permintaan non-5xx dibagi seluruh permintaan `/api/v1/*` dan halaman web, dihitung per bulan | `nilayku_http_requests_total` di `GET /metrics` (token `METRICS_TOKEN`) | ≥ 99,5% / bulan |
+| Latensi baca | p95 endpoint baca (daftar ujian, laporan, dashboard) | histogram `nilayku_http_request_duration_seconds` per route | < 300 ms |
 | Latensi sinkronisasi jawaban | p95 `POST /student/attempts/{id}/answers:sync` | histogram route yang sama | < 500 ms |
 | Keberhasilan sinkronisasi | Event yang diterima (ACKed) dibagi event yang dikirim, di luar penolakan validasi yang memang definitif | Metrik klien anonim / log agregat | > 99,9% |
 | Kesegaran laporan live | Selisih waktu jawaban tersimpan sampai guru melihat perubahan | Uji dua browser + log SSE | p95 < 3 detik |
@@ -33,15 +33,15 @@ endpoint mengembalikan 404.
 
 Metrik yang sudah diekspos:
 
-- `flowcbt_http_requests_total{method,route,status}`
-- `flowcbt_http_request_duration_seconds_bucket|sum|count{method,route,status}`
-- `flowcbt_http_requests_in_flight`
-- `flowcbt_db_pool_max_conns{pool}`
-- `flowcbt_db_pool_acquired_conns{pool}`
-- `flowcbt_db_pool_empty_acquire_total{pool}`
-- `flowcbt_live_cache_hits_total`, `flowcbt_live_cache_misses_total`
-- `flowcbt_live_cache_entries`, `flowcbt_live_cache_bytes`
-- `flowcbt_sse_clients`, `flowcbt_sse_rejected_total`
+- `nilayku_http_requests_total{method,route,status}`
+- `nilayku_http_request_duration_seconds_bucket|sum|count{method,route,status}`
+- `nilayku_http_requests_in_flight`
+- `nilayku_db_pool_max_conns{pool}`
+- `nilayku_db_pool_acquired_conns{pool}`
+- `nilayku_db_pool_empty_acquire_total{pool}`
+- `nilayku_live_cache_hits_total`, `nilayku_live_cache_misses_total`
+- `nilayku_live_cache_entries`, `nilayku_live_cache_bytes`
+- `nilayku_sse_clients`, `nilayku_sse_rejected_total`
 
 Telemetri produk/performa (EF-07) tersedia di halaman admin `/telemetry`
 (ringkasan 30 hari: funnel tugas, tingkat error, p75 LCP/INP/CLS, kesehatan
