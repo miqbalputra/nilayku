@@ -10,6 +10,7 @@ import {
   IconShield, IconStudents, IconTrophy, LogoMark,
 } from '@/components/icons'
 import { QuestionView, StudentRichContent, type AnswerValue } from '../components/QuestionView'
+import { QuestionTypeGuideModal, QuestionTypeLabel } from '../components/QuestionTypeGuide'
 import {
   SIMULATION_ITEMS, SIM_DURATION_SECONDS, SIMULATION_RULES,
   answerDisplay, formatSimClock, isAnsweredValue, scoreSimulation,
@@ -61,6 +62,7 @@ export default function Simulation() {
   const [flags, setFlags] = useState<Record<string, boolean>>({})
   const [sheet, setSheet] = useState(false)
   const [confirm, setConfirm] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [remaining, setRemaining] = useState(SIM_DURATION_SECONDS)
   const [result, setResult] = useState<SimulationResult | null>(null)
   const finishedRef = useRef(false)
@@ -241,7 +243,7 @@ export default function Simulation() {
                       Soal {idx + 1}
                       <span className="text-[11px] font-medium text-muted">/ {total}</span>
                     </span>
-                    <span className="chip">{current.q.type === 'mcq_complex' ? 'PG Kompleks' : current.q.type === 'short_answer' ? 'Isian Singkat' : 'Pilihan Ganda'}</span>
+                    <QuestionTypeLabel type={current.q.type} onOpen={() => setGuideOpen(true)} />
                     {flags[current.q.id] && (
                       <span className="inline-flex items-center gap-1 rounded border border-warn-line bg-warn-soft px-1.5 py-0.5 text-[11px] font-semibold text-warn">
                         <IconFlag size={11} /> Ragu-ragu
@@ -302,37 +304,49 @@ export default function Simulation() {
             </aside>
           </div>
 
-          <div className="safe-bottom sticky bottom-0 z-30 flex items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-sm">
-            <button type="button" className="btn-ghost h-11 px-3" disabled={idx <= 0} onClick={goPrev} aria-label="Soal sebelumnya">
-              <IconLeft size={16} /> <span className="hidden sm:inline">Sebelumnya</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleFlag}
-              aria-pressed={Boolean(flags[current.q.id])}
-              className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-[13px] font-semibold ${
-                flags[current.q.id]
-                  ? 'border-warn-line bg-warn-soft text-warn'
-                  : 'border-border-strong bg-surface text-muted hover:bg-canvas'
-              }`}
-            >
-              <IconFlag size={15} /> <span className="hidden sm:inline">Ragu-ragu</span>
-            </button>
-            <div className="flex flex-1 items-center justify-center gap-1.5 text-xs text-muted">
-              <span className="mono rounded border border-border bg-canvas px-2 py-0.5 font-bold text-text">{idx + 1}/{total}</span>
-              <span className="hidden md:inline">· {answeredCount} terjawab</span>
+          <div className="safe-bottom sticky bottom-0 z-30 mx-auto w-full max-w-xl px-0 pb-5 pt-2 sm:pb-6">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-md sm:gap-3">
+              <button
+                type="button"
+                className="btn-ghost h-11 w-full justify-center !rounded-full px-2 sm:px-3"
+                disabled={idx <= 0}
+                onClick={goPrev}
+                aria-label="Soal sebelumnya"
+              >
+                <IconLeft size={16} aria-hidden /> <span className="hidden sm:inline">Sebelumnya</span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleFlag}
+                aria-pressed={Boolean(flags[current.q.id])}
+                aria-label={flags[current.q.id] ? 'Hapus tanda ragu-ragu' : 'Tandai ragu-ragu'}
+                className={`inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border px-2 text-[13px] font-semibold transition-colors active:scale-[0.99] sm:px-3 sm:text-sm ${
+                  flags[current.q.id]
+                    ? 'border-warn-line bg-warn-soft text-warn'
+                    : 'border-border-strong bg-surface text-muted hover:border-warn-line hover:bg-warn-soft/40 hover:text-warn'
+                }`}
+              >
+                <IconFlag size={15} aria-hidden /> <span className="hidden sm:inline">Ragu-ragu</span>
+              </button>
+              <div className="flex min-w-12 flex-col items-center justify-center gap-0.5" aria-label={`Soal ${idx + 1} dari ${total}, ${answeredCount} terjawab`}>
+                <span className="mono rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-bold">{idx + 1}/{total}</span>
+                <span className="hidden text-[10px] leading-none text-muted lg:block">{answeredCount} terjawab</span>
+              </div>
+              {isLast ? (
+                <button type="button" className="btn btn-primary h-11 w-full justify-center !rounded-full px-2 sm:px-3" onClick={() => setConfirm(true)}>
+                  <IconCheck size={16} aria-hidden /> <span className="hidden sm:inline">Selesaikan</span>
+                  <span className="sr-only sm:hidden">Selesaikan simulasi</span>
+                </button>
+              ) : (
+                <button type="button" className="btn btn-primary h-11 w-full justify-center !rounded-full px-2 sm:px-3" onClick={goNext} aria-label="Soal berikutnya">
+                  <span className="hidden sm:inline">Selanjutnya</span> <IconRight size={16} aria-hidden />
+                </button>
+              )}
             </div>
-            {isLast ? (
-              <button type="button" className="btn btn-primary h-11 px-3" onClick={() => setConfirm(true)}>
-                <IconCheck size={16} /> <span className="hidden sm:inline">Selesai</span>
-              </button>
-            ) : (
-              <button type="button" className="btn btn-primary h-11 px-3" onClick={goNext} aria-label="Soal berikutnya">
-                <span className="hidden sm:inline">Selanjutnya</span> <IconRight size={16} />
-              </button>
-            )}
           </div>
         </div>
+
+        <QuestionTypeGuideModal type={current.q.type} open={guideOpen} onClose={() => setGuideOpen(false)} />
 
         <Modal open={sheet} onClose={() => setSheet(false)} title="Riwayat Jawaban">
           <div className="grid grid-cols-2 gap-2">

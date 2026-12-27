@@ -25,6 +25,7 @@ import {
 } from '../components/QuestionView'
 import { preloadStudentMedia } from '../lib/student-media'
 import { ConnStatus } from '../components/ConnStatus'
+import { QuestionTypeGuideModal, QuestionTypeLabel } from '../components/QuestionTypeGuide'
 import { AlertDialog, Modal } from '@/components/modal'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import {
@@ -48,14 +49,6 @@ type Rules = {
 const FS_STEPS = [14, 16, 18] as const
 const FS_KEY = 'nilayku.fsz'
 
-const TYPE_LABEL: Record<string, string> = {
-  mcq: 'Pilihan Ganda',
-  mcq_complex: 'PG Kompleks',
-  matching: 'Menjodohkan',
-  short_answer: 'Isian Singkat',
-  essay: 'Uraian',
-}
-
 export default function Attempt() {
   const { id = '' } = useParams()
   const nav = useNavigate()
@@ -69,6 +62,7 @@ export default function Attempt() {
   const [sheet, setSheet] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [violate, setViolate] = useState<{ n: number; left: number } | null>(null)
   const violationAckRef = useRef<HTMLButtonElement>(null)
   const [locked, setLocked] = useState(false)
@@ -909,7 +903,7 @@ export default function Attempt() {
                     Soal {total ? idx + 1 : 0}
                     <span className="text-[11px] font-medium text-muted">/ {total || '—'}</span>
                   </span>
-                  <span className="chip">{TYPE_LABEL[q?.type ?? ''] ?? 'Soal'}</span>
+                  <QuestionTypeLabel type={q?.type} onOpen={() => setGuideOpen(true)} />
                   {q?.points !== undefined && <span className="chip">{q.points} poin</span>}
                   {q && flagged[q.id] && (
                     <span className="inline-flex items-center gap-1 rounded border border-warn-line bg-warn-soft px-1.5 py-0.5 text-[11px] font-semibold text-warn">
@@ -1069,17 +1063,16 @@ export default function Attempt() {
       </main>
 
       {/* ===================== BAR AKSI BAWAH ===================== */}
-      <div className="safe-bottom sticky bottom-0 z-40 shrink-0 border-t border-border bg-surface">
-        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-2 px-3 sm:px-4">
+      <div className="safe-bottom sticky bottom-0 z-40 shrink-0 px-3 pb-5 pt-2 sm:px-4 sm:pb-6">
+        <div className="mx-auto grid w-full max-w-xl grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-md sm:gap-3">
           <button
             type="button"
-            className="btn-ghost h-12 shrink-0 justify-center px-3 sm:w-auto"
+            className="btn-ghost h-11 w-full justify-center !rounded-full px-2 sm:px-3"
             disabled={idx <= 0}
             onClick={goPrev}
             aria-label="Soal sebelumnya"
           >
-            <IconLeft size={16} />
-            <span className="sm:hidden">Kembali</span>
+            <IconLeft size={16} aria-hidden />
             <span className="hidden sm:inline">Sebelumnya</span>
           </button>
 
@@ -1088,34 +1081,34 @@ export default function Attempt() {
             onClick={() => q && void toggleFlag(q.id)}
             disabled={locked}
             aria-pressed={Boolean(q && flagged[q.id])}
-            className={`inline-flex h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[13px] font-semibold transition-colors active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45 sm:px-3 sm:text-sm ${
+            aria-label={q && flagged[q.id] ? 'Hapus tanda ragu-ragu' : 'Tandai ragu-ragu'}
+            className={`inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border px-2 text-[13px] font-semibold transition-colors active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45 sm:px-3 sm:text-sm ${
               q && flagged[q.id]
                 ? 'border-warn-line bg-warn-soft text-warn'
-                : 'border-border-strong bg-surface text-muted hover:bg-canvas hover:text-text'
+                : 'border-border-strong bg-surface text-muted hover:border-warn-line hover:bg-warn-soft/40 hover:text-warn'
             }`}
           >
-            <IconFlag size={15} />
-            <span className="sm:hidden">Ragu</span>
+            <IconFlag size={15} aria-hidden />
             <span className="hidden sm:inline">Ragu-ragu</span>
           </button>
 
-          <div className="flex flex-1 items-center justify-center gap-2">
-            <span className="mono hidden text-xs text-muted sm:block">Soal</span>
-            <span className="mono rounded border border-border bg-canvas px-2 py-0.5 text-xs font-bold">{total ? idx + 1 : 0}/{total || '—'}</span>
-            <span className="hidden text-xs text-muted md:block">· {answeredCount} terjawab</span>
+          <div className="flex min-w-12 flex-col items-center justify-center gap-0.5" aria-label={`Soal ${total ? idx + 1 : 0} dari ${total || '—'}, ${answeredCount} terjawab`}>
+            <span className="mono rounded-full border border-border bg-canvas px-2.5 py-1 text-xs font-bold">
+              {total ? idx + 1 : 0}/{total || '—'}
+            </span>
+            <span className="hidden text-[10px] leading-none text-muted lg:block">{answeredCount} terjawab</span>
           </div>
 
           {isLast ? (
-            <button type="button" className="btn btn-primary h-12 shrink-0 px-3" onClick={() => setConfirmOpen(true)} disabled={locked || finishing}>
-              <IconCheck size={16} />
+            <button type="button" className="btn btn-primary h-11 w-full justify-center !rounded-full px-2 sm:px-3" onClick={() => setConfirmOpen(true)} disabled={locked || finishing}>
+              <IconCheck size={16} aria-hidden />
               <span className="hidden sm:inline">Selesaikan Ujian</span>
-              <span className="sm:hidden">Selesai</span>
+              <span className="sr-only sm:hidden">Selesaikan ujian</span>
             </button>
           ) : (
-            <button type="button" className="btn btn-primary h-12 shrink-0 px-3" disabled={locked} onClick={goNext} aria-label="Soal berikutnya">
-              <span className="sm:hidden">Lanjut</span>
+            <button type="button" className="btn btn-primary h-11 w-full justify-center !rounded-full px-2 sm:px-3" disabled={locked} onClick={goNext} aria-label="Soal berikutnya">
               <span className="hidden sm:inline">Selanjutnya</span>
-              <IconRight size={16} />
+              <IconRight size={16} aria-hidden />
             </button>
           )}
         </div>
@@ -1218,6 +1211,8 @@ export default function Attempt() {
           </button>
         </div>
       </Modal>
+
+      <QuestionTypeGuideModal type={q?.type} open={guideOpen} onClose={() => setGuideOpen(false)} />
 
       {/* aturan ujian selama pengerjaan */}
       <Modal open={rulesOpen} onClose={() => setRulesOpen(false)} title="Aturan Ujian">
