@@ -57,6 +57,7 @@ const TITLE_RULES: Array<[RegExp, string]> = [
   [/^\/forgot-password/, 'Lupa Password'],
   [/^\/reset-password/, 'Reset Password'],
   [/^\/s\/login/, 'Masuk Siswa'],
+  [/^\/s\/identity/, 'Konfirmasi Data Peserta'],
   [/^\/s\/guest/, 'Ujian Tamu'],
   [/^\/s\/exams\/[^/]+\/start/, 'Mulai Ujian'],
   [/^\/s\/exams/, 'Daftar Ujian Siswa'],

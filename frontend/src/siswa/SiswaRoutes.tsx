@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 const Login = lazy(() => import('./pages/Login'))
+const Identity = lazy(() => import('./pages/Identity'))
 const Guest = lazy(() => import('./pages/Guest'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Start = lazy(() => import('./pages/Start'))
@@ -23,6 +24,7 @@ export default function SiswaRoutes() {
     <Suspense fallback={pageFallback}>
       <Routes>
         <Route path="login" element={<Login />} />
+        <Route path="identity" element={<Identity />} />
         <Route path="guest" element={<Guest />} />
         <Route path="exams" element={<Dashboard />} />
         <Route path="exams/:id/start" element={<Start />} />

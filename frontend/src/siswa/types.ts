@@ -137,6 +137,12 @@ export interface StudentProfile {
   id?: string
   sid?: string
   name: string
+  username?: string
+  nis?: string
+  student_code?: string
+  gender?: string
+  class_id?: string
+  class_name?: string
   isGuest?: boolean
 }
 

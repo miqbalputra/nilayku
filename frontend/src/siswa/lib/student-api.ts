@@ -53,6 +53,8 @@ export interface LoginResponse {
     class_id?: string
     class_name?: string
     nis?: string
+    student_code?: string
+    gender?: string
     is_guest?: boolean
     tenant_id?: string
     exam_id?: string

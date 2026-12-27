@@ -33,14 +33,23 @@ function tokenKey(): string {
 export function saveLocalProfile(raw: unknown): void {
   try {
     const o = (raw ?? {}) as Record<string, unknown>
-    const name = typeof o.name === 'string' && o.name.trim() ? o.name.trim() : 'Siswa'
+    const text = (v: unknown) => typeof v === 'string' ? v.trim() : ''
+    const name = text(o.name) || 'Siswa'
+    const username = text(o.username)
+    const nis = text(o.nis)
+    const studentCode = text(o.student_code) || text(o.studentCode)
     const sid = typeof o.sid === 'string' ? o.sid
-      : typeof o.nis === 'string' ? o.nis
-        : typeof o.username === 'string' ? o.username : ''
+      : nis || username
     const p: StudentProfile & { account_id?: string } = {
-      id: typeof o.id === 'string' ? o.id : undefined,
+      id: text(o.id) || undefined,
       name,
       sid,
+      username: username || undefined,
+      nis: nis || undefined,
+      student_code: studentCode || undefined,
+      gender: text(o.gender) || undefined,
+      class_id: text(o.class_id) || text(o.classId) || undefined,
+      class_name: text(o.class_name) || text(o.className) || undefined,
       isGuest: Boolean(o.isGuest ?? o.is_guest),
       account_id: getStudentAccountId() || undefined,
     }

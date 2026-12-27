@@ -41,9 +41,15 @@ function AkunForm() {
         id: r.student?.id,
         name: r.student?.name || id.trim(),
         sid: r.student?.nis || r.student?.username,
+        username: r.student?.username,
+        nis: r.student?.nis,
+        student_code: r.student?.student_code,
+        gender: r.student?.gender,
+        class_id: r.student?.class_id,
+        class_name: r.student?.class_name,
         isGuest: false,
       })
-      nav('/s/exams', { replace: true })
+      nav('/s/identity', { replace: true })
     } catch (er) {
       setErr(errMessage(er))
       setBusy(false)
