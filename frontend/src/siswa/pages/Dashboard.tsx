@@ -194,17 +194,20 @@ export default function Dashboard() {
 
 function SummaryTile({ label, value, tone, icon }: { label: string; value: number; tone: 'primary' | 'muted' | 'success'; icon: React.ReactNode }) {
   const map = {
-    primary: 'border-primary-line bg-primary-soft text-primary',
-    muted: 'border-border bg-surface text-muted',
-    success: 'border-success-line bg-success-soft text-success',
+    primary: { bar: 'bg-primary', icon: 'border-primary-line bg-primary-soft text-primary' },
+    muted: { bar: 'bg-border-strong', icon: 'border-border bg-canvas text-muted' },
+    success: { bar: 'bg-success', icon: 'border-success-line bg-success-soft text-success' },
   }[tone]
   return (
-    <div className={`rounded-md border p-2.5 sm:p-3 ${map}`}>
-      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.07em]">
-        {icon}
-        <span className="truncate">{label}</span>
+    <div className="card relative overflow-hidden !p-0">
+      <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${map.bar}`} />
+      <div className="flex items-center justify-between gap-2 px-3 pt-3">
+        <div className="section-label truncate leading-tight">{label}</div>
+        <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${map.icon}`}>
+          {icon}
+        </span>
       </div>
-      <div className="mono mt-1 text-xl font-bold leading-none text-text sm:text-2xl">{value}</div>
+      <div className="mono px-3 pb-3.5 pt-1.5 text-2xl font-bold leading-none tracking-[-0.03em]">{value}</div>
     </div>
   )
 }

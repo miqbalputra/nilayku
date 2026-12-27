@@ -50,7 +50,7 @@ export function StudentPhoto({
   }
 
   return (
-    <span className="flex h-[104px] w-20 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-primary-soft text-lg font-bold text-primary">
+    <span className="flex h-[104px] w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-primary-soft text-lg font-bold text-primary">
       {objectUrl ? (
         <img src={objectUrl} alt={`Foto ${profile.name}`} className="h-full w-full object-cover" />
       ) : (
@@ -113,7 +113,7 @@ export function ParticipantIdentityStrip({
   note?: string
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-xs">
+    <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-sm">
       <StudentPhoto profile={profile} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-bold leading-tight">{profile.name}</div>

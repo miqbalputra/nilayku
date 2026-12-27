@@ -88,7 +88,7 @@ function ChoiceMark({ active, multiple = false }: { active: boolean; multiple?: 
 /** Kelas kartu opsi (MCQ & kompleks): border-2 jelas, radius lg, 48px, tekan 0.99. */
 function cardCls(active: boolean, disabled?: boolean): string {
   return [
-    'flex w-full items-start gap-3 rounded-md border p-3 text-left min-h-12',
+    'flex w-full items-start gap-3 rounded-xl border p-3 text-left min-h-12',
     'transition-[background-color,border-color,box-shadow] active:scale-[0.99]',
     disabled ? 'cursor-not-allowed opacity-55' : 'cursor-pointer',
     active

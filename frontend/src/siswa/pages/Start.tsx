@@ -336,7 +336,7 @@ export default function Start() {
       </div>
 
       {!online && (
-        <div role="status" className="mb-4 flex items-start gap-2 rounded-md border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
+        <div role="status" className="mb-4 flex items-start gap-2 rounded-xl border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
           <IconWifiOff size={16} className="mt-0.5 shrink-0" aria-hidden />
           <span>
             <b>Tidak ada internet.</b> Sambungkan internet untuk memeriksa Kode Pengawas dan memulai ujian.
@@ -345,7 +345,7 @@ export default function Start() {
       )}
 
       {mobileNeedsApp && (
-        <div role="alert" className="mb-4 rounded-md border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
+        <div role="alert" className="mb-4 rounded-xl border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
           <b>Ujian ini wajib menggunakan aplikasi Android Nilayku di ponsel.</b> Browser mobile tidak dapat
           membuka ujian ini. Pasang aplikasi terlebih dahulu lalu masuk kembali dari aplikasi.
           <div className="mt-2">
@@ -354,7 +354,7 @@ export default function Start() {
         </div>
       )}
       {nativeNeedsAttention && !nativeChecking && (
-        <div role="alert" className="mb-4 rounded-md border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
+        <div role="alert" className="mb-4 rounded-xl border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
           <b>Status perangkat belum siap.</b> {nativeDeviceError || 'Lengkapi pemeriksaan perangkat di aplikasi Android Nilayku.'}
           <div className="mt-2">
             <button
@@ -368,7 +368,7 @@ export default function Start() {
         </div>
       )}
       {nativeChecking && (
-        <div role="status" className="mb-4 rounded-md border border-border bg-canvas p-3 text-[13px] text-muted">
+        <div role="status" className="mb-4 rounded-xl border border-border bg-canvas p-3 text-[13px] text-muted">
           Memeriksa status perangkat Android…
         </div>
       )}
@@ -376,7 +376,7 @@ export default function Start() {
       {step === 'code' || !v ? (
         <div className="mx-auto w-full max-w-xl">
           <Panel title="Kode Pengawas" icon={<IconKey size={15} />}>
-            <div className="rounded-md border border-border bg-canvas px-3 py-2.5">
+            <div className="rounded-xl border border-border bg-canvas px-3 py-2.5">
               <h2 className="text-base font-bold leading-snug">{String(detail?.name ?? 'Ujian')}</h2>
               <p className="mt-0.5 text-xs text-muted">
                 {String(detail?.subject_name ?? 'Mata pelajaran')}
@@ -568,7 +568,7 @@ export default function Start() {
                 ))}
               </ul>
 
-              <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-md border border-border bg-canvas p-2.5 text-[13px] leading-relaxed">
+              <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-2 rounded-xl border border-border bg-canvas p-2.5 text-[13px] leading-relaxed">
                 <input type="checkbox" className="mt-0.5" checked={agree} onChange={e => setAgree(e.target.checked)} />
                 <span>
                   Saya telah membaca dan menyetujui seluruh tata tertib ujian, serta mengerjakan ujian secara mandiri.
@@ -576,7 +576,7 @@ export default function Start() {
               </label>
 
               {cameraOn && (
-                <label className="mt-2 flex min-h-11 cursor-pointer items-start gap-2 rounded-md border border-border bg-canvas p-2.5 text-[13px] leading-relaxed">
+                <label className="mt-2 flex min-h-11 cursor-pointer items-start gap-2 rounded-xl border border-border bg-canvas p-2.5 text-[13px] leading-relaxed">
                   <input type="checkbox" className="mt-0.5" checked={camOk} onChange={e => setCamOk(e.target.checked)} />
                   <span>
                     Saya mengizinkan kamera dipakai untuk pengawasan selama ujian{!cameraRequired && ' (opsional)'}. Foto
@@ -626,7 +626,7 @@ export default function Start() {
               </div>
             </Panel>
 
-            <div className="rounded-md border border-primary-line bg-primary-soft p-3 text-[13px] leading-relaxed">
+            <div className="rounded-xl border border-primary-line bg-primary-soft p-3 text-[13px] leading-relaxed">
               <div className="mb-1 flex items-center gap-1.5 font-semibold text-primary">
                 <IconInfo size={15} /> Sebelum menekan {v.resume ? 'Lanjutkan Ujian' : 'Mulai Ujian'}
               </div>

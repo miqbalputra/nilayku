@@ -63,13 +63,15 @@ export default function History() {
         />
 
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
-          <div className="rounded-md border border-border bg-surface p-3">
-            <div className="section-label">Total ujian</div>
-            <div className="mono mt-1 text-2xl font-bold leading-none">{items.length}</div>
+          <div className="card relative overflow-hidden !p-0">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-border-strong" />
+            <div className="section-label px-4 pt-3.5">Total ujian</div>
+            <div className="mono px-4 pb-4 pt-2 text-[28px] font-bold leading-none tracking-[-0.03em]">{items.length}</div>
           </div>
-          <div className="rounded-md border border-border bg-surface p-3">
-            <div className="section-label">Rata-rata nilai</div>
-            <div className="mono mt-1 text-2xl font-bold leading-none text-primary">{avg ?? '—'}</div>
+          <div className="card relative overflow-hidden !p-0">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-primary" />
+            <div className="section-label px-4 pt-3.5">Rata-rata nilai</div>
+            <div className="mono px-4 pb-4 pt-2 text-[28px] font-bold leading-none tracking-[-0.03em] text-primary">{avg ?? '—'}</div>
           </div>
         </div>
 
@@ -97,7 +99,7 @@ export default function History() {
             </div>
           ) : error ? (
             <div className="p-3">
-              <div className="flex items-start gap-2 rounded-md border border-danger-line bg-danger-soft p-3 text-sm">
+              <div className="flex items-start gap-2 rounded-2xl border border-danger-line bg-danger-soft p-3.5 text-sm">
                 <IconAlertCircle size={17} className="mt-0.5 shrink-0 text-danger" />
                 <div>
                   <p className="font-semibold text-danger">Gagal memuat riwayat</p>

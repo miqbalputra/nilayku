@@ -327,9 +327,9 @@ export default function Done() {
   return (
     <SiswaLayout title="Ujian Selesai" titleIcon={<IconCheck size={17} />} width="md">
       <div className="space-y-4">
-        <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
           <div className="rule-accent flex items-start gap-3 border-b border-border p-4">
-            <span aria-hidden className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border ${done ? 'border-success-line bg-success-soft text-success' : attention ? 'border-warn-line bg-warn-soft text-warn' : 'border-warn-line bg-warn-soft text-warn'}`}>
+            <span aria-hidden className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${done ? 'border-success-line bg-success-soft text-success' : attention ? 'border-warn-line bg-warn-soft text-warn' : 'border-warn-line bg-warn-soft text-warn'}`}>
               {attention ? <IconAlertCircle size={22} /> : done ? <IconCheck size={22} /> : <IconWifiOff size={22} />}
             </span>
             <div className="min-w-0">
@@ -345,7 +345,7 @@ export default function Done() {
             </div>
 
             {hasScore ? (
-              <div className="mt-3 rounded-md border border-primary-line bg-primary-soft px-4 py-5 text-center">
+              <div className="mt-3 rounded-xl border border-primary-line bg-primary-soft px-4 py-5 text-center">
                 <div className="section-label text-primary">{pendingScore ? 'Nilai sementara' : 'Nilai akhir'}</div>
                 <div className="mono mt-1 text-5xl font-bold leading-none tracking-tight text-primary" aria-label={`Nilai akhir ${finalScore}`}>{finalScore}</div>
                 {typeof res?.score === 'number' && typeof res?.final_score === 'number' && (
@@ -370,7 +370,7 @@ export default function Done() {
                 {pendingScore && <p className="mt-1 text-[11.5px] text-primary/80">Ada soal uraian yang masih menunggu penilaian guru.</p>}
               </div>
             ) : (
-              <div className="mt-3 flex items-start gap-2 rounded-md border border-border bg-canvas p-3 text-[13px] text-muted">
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-border bg-canvas p-3 text-[13px] text-muted">
                 <IconTrophy size={16} className="mt-0.5 shrink-0" />
                 {settled ? 'Nilai ditampilkan hanya bila dirilis dan diizinkan gurumu.' : 'Nilai hanya ditampilkan setelah pengiriman dikonfirmasi server.'}
               </div>
@@ -402,7 +402,7 @@ export default function Done() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-1 rounded-md border border-border bg-surface px-4 py-3 text-center shadow-xs">
+        <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-surface px-4 py-3 text-center shadow-xs">
           <LogoMark size={22} />
           <p className="text-[12px] font-semibold text-text">Terima kasih telah mengerjakan ujian dengan jujur.</p>
           <p className="text-[10.5px] text-muted">Hasil dan catatan pelanggaran tersimpan pada akunmu.</p>

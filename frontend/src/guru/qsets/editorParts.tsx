@@ -24,7 +24,7 @@ export function QuestionTypeModal({
           <button
             key={t.value}
             type="button"
-            className="flex min-h-11 items-start gap-2.5 rounded-md border border-border bg-surface px-3 py-2 text-left text-sm transition-colors hover:border-primary hover:bg-primary-soft"
+            className="flex min-h-11 items-start gap-2.5 rounded-xl border border-border bg-surface px-3 py-2 text-left text-sm transition-colors hover:border-primary hover:bg-primary-soft"
             onClick={() => onPick(t.value)}
           >
             <span aria-hidden className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border bg-canvas text-primary">

@@ -39,7 +39,7 @@ function SimShell({ children, wide = false }: { children: React.ReactNode; wide?
           </div>
           <Link
             to="/"
-            className="hidden h-10 items-center rounded-md px-3 text-[12px] font-semibold text-ink-muted hover:bg-white/10 hover:text-white sm:inline-flex"
+            className="hidden h-10 items-center rounded-xl px-3 text-[12px] font-semibold text-ink-muted hover:bg-white/10 hover:text-white sm:inline-flex"
           >
             Portal
           </Link>
@@ -130,7 +130,7 @@ export default function Simulation() {
     return (
       <SimShell>
         <div className="mx-auto max-w-2xl space-y-4">
-          <section className="rounded-lg border border-primary-line bg-surface p-5 shadow-xs sm:p-6">
+          <section className="rounded-2xl border border-primary-line bg-surface p-5 shadow-sm sm:p-7">
             <span className="inline-flex items-center gap-1.5 rounded border border-primary-line bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
               <IconExam size={12} aria-hidden /> Simulasi Ujian
             </span>
@@ -148,7 +148,7 @@ export default function Simulation() {
                 ['Kode Pengawas', 'Tidak perlu'],
                 ['Pencatatan', 'Tidak dicatat'],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-md border border-border bg-canvas p-2.5">
+                <div key={label} className="rounded-xl border border-border bg-canvas p-2.5">
                   <div className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-muted">{label}</div>
                   <div className="mt-1 text-[12px] font-semibold text-text">{value}</div>
                 </div>
@@ -164,7 +164,7 @@ export default function Simulation() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-border bg-surface p-4 shadow-xs">
+          <section className="rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
             <h2 className="flex items-center gap-2 text-[13px] font-bold">
               <IconInfo size={15} className="text-primary" aria-hidden /> Ketentuan simulasi
             </h2>
@@ -199,7 +199,7 @@ export default function Simulation() {
     return (
       <SimShell wide>
         <div className="space-y-3">
-          <div className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-3 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-2.5">
               <span aria-hidden className="mono flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">
                 {initials('Peserta Simulasi')}
@@ -214,7 +214,7 @@ export default function Simulation() {
                 role="timer"
                 aria-live="off"
                 aria-label={`Sisa waktu ${formatSimClock(remaining)}`}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 ${
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 ${
                   urgent ? 'border-danger-line bg-danger-soft text-danger' : 'border-primary-line bg-primary-soft text-primary'
                 }`}
               >
@@ -232,7 +232,7 @@ export default function Simulation() {
             </div>
           </div>
 
-          <div className="exam-grid overflow-hidden rounded-lg border border-border bg-surface shadow-xs" style={{ minHeight: '60vh' }}>
+          <div className="exam-grid overflow-hidden rounded-2xl border border-border bg-surface shadow-sm" style={{ minHeight: '60vh' }}>
             <section className="min-w-0" aria-label={`Soal ${idx + 1} dari ${total}`}>
               <div className="exam-content">
                 <div className="mx-auto max-w-[780px]">
@@ -302,7 +302,7 @@ export default function Simulation() {
             </aside>
           </div>
 
-          <div className="safe-bottom sticky bottom-0 z-30 flex items-center gap-2 rounded-lg border border-border bg-surface p-2 shadow-xs">
+          <div className="safe-bottom sticky bottom-0 z-30 flex items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-sm">
             <button type="button" className="btn-ghost h-11 px-3" disabled={idx <= 0} onClick={goPrev} aria-label="Soal sebelumnya">
               <IconLeft size={16} /> <span className="hidden sm:inline">Sebelumnya</span>
             </button>
@@ -310,7 +310,7 @@ export default function Simulation() {
               type="button"
               onClick={toggleFlag}
               aria-pressed={Boolean(flags[current.q.id])}
-              className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-md border px-3 text-[13px] font-semibold ${
+              className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-[13px] font-semibold ${
                 flags[current.q.id]
                   ? 'border-warn-line bg-warn-soft text-warn'
                   : 'border-border-strong bg-surface text-muted hover:bg-canvas'
@@ -336,11 +336,11 @@ export default function Simulation() {
 
         <Modal open={sheet} onClose={() => setSheet(false)} title="Riwayat Jawaban">
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-md border border-success-line bg-success-soft p-2.5">
+            <div className="rounded-xl border border-success-line bg-success-soft p-2.5">
               <div className="text-[11px] font-semibold text-success">Sudah Dijawab</div>
               <div className="mono mt-1 text-2xl font-bold leading-none text-success">{answeredCount}</div>
             </div>
-            <div className="rounded-md border border-warn-line bg-warn-soft p-2.5">
+            <div className="rounded-xl border border-warn-line bg-warn-soft p-2.5">
               <div className="text-[11px] font-semibold text-warn">Belum Dijawab</div>
               <div className="mono mt-1 text-2xl font-bold leading-none text-warn">{Math.max(0, total - answeredCount)}</div>
             </div>
@@ -379,15 +379,15 @@ export default function Simulation() {
             Apakah Anda ingin menyatakan sudah selesai? Hasil simulasi akan langsung ditampilkan.
           </p>
           <div className="my-3 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-md border border-border bg-canvas p-2">
+            <div className="rounded-xl border border-border bg-canvas p-2">
               <div className="mono text-lg font-bold text-primary">{answeredCount}</div>
               <div className="text-[10.5px] text-muted">Sudah Dijawab</div>
             </div>
-            <div className="rounded-md border border-border bg-canvas p-2">
+            <div className="rounded-xl border border-border bg-canvas p-2">
               <div className="mono text-lg font-bold text-warn">{flagCount}</div>
               <div className="text-[10.5px] text-muted">Ragu-ragu</div>
             </div>
-            <div className="rounded-md border border-border bg-canvas p-2">
+            <div className="rounded-xl border border-border bg-canvas p-2">
               <div className="mono text-lg font-bold text-danger">{Math.max(0, total - answeredCount)}</div>
               <div className="text-[10.5px] text-muted">Belum Dijawab</div>
             </div>
@@ -409,7 +409,7 @@ export default function Simulation() {
   return (
     <SimShell>
       <div className="space-y-4">
-        <section className="rounded-lg border border-primary-line bg-surface p-5 text-center shadow-xs">
+        <section className="rounded-2xl border border-primary-line bg-surface p-5 text-center shadow-sm sm:p-7">
           <div className="section-label text-primary">Informasi Perolehan Jumlah Jawaban Benar</div>
           <div className="mono mt-2 text-4xl font-bold leading-none text-primary sm:text-5xl">
             {res.correct}{' '}
@@ -429,7 +429,7 @@ export default function Simulation() {
           {res.items.map((entry, i) => (
             <details
               key={entry.item.q.id}
-              className="rounded-lg border border-border bg-surface p-3 shadow-xs"
+              className="rounded-2xl border border-border bg-surface p-3.5 shadow-sm"
               open={!entry.correct}
             >
               <summary className="flex cursor-pointer list-none items-start gap-2 text-[13px] font-semibold">

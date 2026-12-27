@@ -44,9 +44,9 @@ export default function PortalHome() {
   return (
     <div className="flex min-h-dvh flex-col bg-bg text-text">
       <div className="hero-mesh">
-        <span aria-hidden className="ambient-blob left-[-10%] top-[-140px] h-[440px] w-[440px] bg-[#bcd5ff]" />
-        <span aria-hidden className="ambient-blob ambient-blob-2 right-[-8%] top-[10px] h-[400px] w-[440px] bg-[#ffd8c4]" />
-        <span aria-hidden className="ambient-blob left-[34%] top-[170px] h-[320px] w-[380px] bg-[#d8efe3]" style={{ animationDelay: '-7s' }} />
+        <span aria-hidden className="ambient-blob ambient-blob-1 left-[-10%] top-[-140px] h-[440px] w-[440px]" />
+        <span aria-hidden className="ambient-blob ambient-blob-2 right-[-8%] top-[10px] h-[400px] w-[440px]" />
+        <span aria-hidden className="ambient-blob ambient-blob-3 left-[34%] top-[170px] h-[320px] w-[380px]" style={{ animationDelay: '-7s' }} />
 
         <header className="relative z-10">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4">

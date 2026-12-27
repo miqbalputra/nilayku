@@ -316,7 +316,7 @@ export default function Review() {
         </Panel>
 
         {error && (
-          <div role="alert" className="rounded-md border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
+          <div role="alert" className="rounded-2xl border border-warn-line bg-warn-soft p-3.5 text-[13px] leading-relaxed text-warn">
             {error}
             {tech && (
               <details className="mt-2 text-xs">
@@ -356,7 +356,7 @@ function StatTile({ n, label, tone, icon }: { n: number; label: string; tone: 's
     muted: { borderColor: 'var(--c-border-strong)', background: 'var(--c-canvas)', color: 'var(--c-muted)' },
   }[tone]
   return (
-    <div className="rounded-md border p-2.5 text-center" style={map}>
+    <div className="rounded-xl border p-2.5 text-center shadow-xs" style={map}>
       <div className="mono flex items-center justify-center gap-1 text-2xl font-bold leading-none" aria-hidden>{icon}{n}</div>
       <div className="mt-1 text-[11px] font-semibold" style={{ color: 'var(--c-muted)' }}>{label}</div>
       <span className="sr-only">{label}: {n}</span>

@@ -55,7 +55,7 @@ export default function Identity() {
           }
         />
 
-        <div className="rounded-md border border-primary-line bg-primary-soft p-3 text-[13px] leading-relaxed">
+        <div className="rounded-2xl border border-primary-line bg-primary-soft p-3.5 text-[13px] leading-relaxed shadow-xs">
           <div className="mb-1 flex items-center gap-1.5 font-semibold text-primary">
             <IconInfo size={15} /> Pastikan data Anda benar
           </div>

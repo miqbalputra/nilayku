@@ -345,9 +345,9 @@ export default function ExamWizard() {
         bodyClassName="space-y-2.5"
         action={<button type="button" className="btn-quiet btn-sm" disabled={busy} onClick={() => setResetOpen(true)}>Mulai ulang</button>}
       >
-        <div className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-canvas p-2">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-canvas p-2">
           <span className="text-xs font-semibold">Kecepatan pengaturan</span>
-          <div className="inline-flex rounded-md border border-border bg-surface p-0.5" role="group" aria-label="Mode pengaturan ujian">
+          <div className="inline-flex rounded-xl border border-border bg-surface p-0.5" role="group" aria-label="Mode pengaturan ujian">
             <button
               type="button"
               aria-pressed={mode === 'cepat'}
@@ -382,7 +382,7 @@ export default function ExamWizard() {
                   aria-current={active ? 'step' : undefined}
                   onClick={() => goToStep(i)}
                   disabled={i > step || busy || locked}
-                  className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md border px-1.5 py-1.5 text-left transition-colors sm:justify-start sm:px-2 ${
+                  className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border px-1.5 py-1.5 text-left transition-colors sm:justify-start sm:px-2 ${
                     active
                       ? 'border-primary-bg bg-primary-bg text-primary-fg'
                       : doneStep
@@ -497,7 +497,7 @@ export default function ExamWizard() {
           {qsets.isError && <ErrorBox error={qsets.error} onRetry={() => void qsets.refetch()} />}
           {selectedQset.isError && <ErrorBox error={selectedQset.error} onRetry={() => void selectedQset.refetch()} />}
           {!locked && (
-            <div className="rounded-md border border-border bg-canvas p-2.5">
+            <div className="rounded-xl border border-border bg-canvas p-2.5">
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                 <span className="text-xs font-semibold">Mulai dari template</span>
                 <span className="hint">Preset mengisi pengaturan awal; nama, jadwal, dan peserta tetap bisa diubah.</span>
@@ -511,7 +511,7 @@ export default function ExamWizard() {
                       setForm(formValue => applyExamTemplate(formValue, template.id))
                       toast(`Template ${template.label} diterapkan`, 'success')
                     }}
-                    className="flex min-h-11 flex-col items-start rounded-md border border-border bg-surface px-2.5 py-1.5 text-left transition-colors hover:border-primary hover:bg-primary-soft/40"
+                    className="flex min-h-11 flex-col items-start rounded-xl border border-border bg-surface px-2.5 py-1.5 text-left transition-colors hover:border-primary hover:bg-primary-soft/40"
                   >
                     <span className="text-[12.5px] font-semibold leading-tight">{template.label}</span>
                     <span className="text-[11px] leading-snug text-muted">{template.desc}</span>
@@ -577,7 +577,7 @@ export default function ExamWizard() {
             </div>
           </div>
           {chosenSet && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-border bg-canvas px-2.5 py-2 text-xs text-muted">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-canvas px-2.5 py-2 text-xs text-muted">
               <span><span className="mono font-semibold text-text">{String(chosenSet.question_count ?? chosenSet.questions_count ?? 0)}</span> soal</span>
               <span aria-hidden>·</span>
               <span>kode <span className="mono font-semibold text-text">{String(chosenSet.exam_code ?? '—')}</span></span>
@@ -640,7 +640,7 @@ export default function ExamWizard() {
                 <ErrorBox error={selectedStudentDetails.error} onRetry={() => void selectedStudentDetails.refetch()} />
               )}
               {missingSelectedStudentIds.length > 0 && (
-                <div className="space-y-1.5 rounded-md border border-border bg-canvas p-2" aria-label="Siswa terpilih dari halaman atau filter lain">
+                <div className="space-y-1.5 rounded-xl border border-border bg-canvas p-2" aria-label="Siswa terpilih dari halaman atau filter lain">
                   <p className="text-xs font-semibold text-text">Pilihan dari halaman/filter lain</p>
                   {missingSelectedStudentIds.map(id => {
                     const selected = verifiedStudentRows.find(row => String(row.id ?? '') === id)
@@ -678,7 +678,7 @@ export default function ExamWizard() {
                     return (
                       <label
                         key={sid}
-                        className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-2.5 text-sm ${
+                        className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-2.5 text-sm ${
                           checked ? 'border-primary bg-primary-soft' : 'border-border bg-surface'
                         }`}
                       >
@@ -1054,11 +1054,11 @@ export default function ExamWizard() {
             Bagikan kode dan token berikut kepada peserta sebelum jadwal buka.
           </Callout>
           <div className="grid gap-2 sm:grid-cols-2">
-            <div className="rounded-md border border-border bg-canvas p-3">
+            <div className="rounded-xl border border-border bg-canvas p-3">
               <div className="section-label">Kode ujian</div>
               <div className="mono mt-1 break-all text-lg font-bold">{done.code}</div>
             </div>
-            <div className="rounded-md border border-border bg-canvas p-3">
+            <div className="rounded-xl border border-border bg-canvas p-3">
               <div className="section-label">Kode Pengawas</div>
               <div className="mono mt-1 break-all text-lg font-bold">{done.token}</div>
             </div>

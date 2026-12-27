@@ -32,7 +32,7 @@ export function QuestionPreview({
       title="Pratinjau tampilan siswa"
       footer={<button type="button" className="btn-primary" onClick={onClose}>Tutup</button>}
     >
-      <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-md border border-border bg-surface">
+      <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-surface">
         {/* kepala lembar ujian */}
         <div className="border-b border-border bg-canvas px-3 py-2.5">
           <div className="section-label">Lembar ujian siswa</div>
@@ -48,7 +48,7 @@ export function QuestionPreview({
           {stimulusHtml && (
             <RichContent
               scope="staff"
-              className="rich-text rounded-md border border-border bg-canvas p-2.5 text-[13px] leading-relaxed"
+              className="rich-text rounded-xl border border-border bg-canvas p-2.5 text-[13px] leading-relaxed"
               html={stimulusHtml}
             />
           )}
@@ -64,7 +64,7 @@ export function QuestionPreview({
                 return (
                   <div
                     key={i}
-                    className={`flex min-h-12 items-start gap-2.5 rounded-md border p-2.5 text-sm ${
+                    className={`flex min-h-12 items-start gap-2.5 rounded-xl border p-2.5 text-sm ${
                       isKey ? 'border-success-line bg-success-soft' : 'border-border-strong bg-surface'
                     }`}
                   >
@@ -100,7 +100,7 @@ export function QuestionPreview({
                     key={`l-${i}`}
                     inline
                     scope="staff"
-                    className="flex min-h-11 items-center gap-2 rounded-md border border-primary-line bg-primary-soft p-2.5 text-sm"
+                    className="flex min-h-11 items-center gap-2 rounded-xl border border-primary-line bg-primary-soft p-2.5 text-sm"
                     html={renderInline(String(p.left ?? ''))}
                   />
                 ))}
@@ -112,7 +112,7 @@ export function QuestionPreview({
                     key={`r-${i}`}
                     inline
                     scope="staff"
-                    className="flex min-h-11 items-center gap-2 rounded-md border border-border-strong bg-surface p-2.5 text-sm"
+                    className="flex min-h-11 items-center gap-2 rounded-xl border border-border-strong bg-surface p-2.5 text-sm"
                     html={renderInline(String(p.right ?? ''))}
                   />
                 ))}

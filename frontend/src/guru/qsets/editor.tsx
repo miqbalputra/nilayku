@@ -494,7 +494,7 @@ export default function QsetEditor() {
                         key={l}
                         type="button"
                         aria-pressed={active}
-                        className={`min-h-11 rounded-md border px-3 text-[13px] font-semibold transition-colors ${
+                        className={`min-h-11 rounded-xl border px-3 text-[13px] font-semibold transition-colors ${
                           active
                             ? 'border-primary-line bg-primary-soft text-primary'
                             : 'border-border bg-surface text-muted hover:border-border-strong hover:text-text'
@@ -540,7 +540,7 @@ export default function QsetEditor() {
                   <div key={s.id ?? i} className="flex items-start gap-2">
                     <button
                       type="button"
-                      className="min-w-0 flex-1 rounded-md border border-border bg-surface p-2.5 text-left transition-colors hover:border-primary-line hover:bg-primary-soft/40"
+                      className="min-w-0 flex-1 rounded-xl border border-border bg-surface p-2.5 text-left transition-colors hover:border-primary-line hover:bg-primary-soft/40"
                       onClick={() => setPreview({ q: { type: 'pg', body: String(s.content ?? ''), points: 0 }, stimulusHtml: '' })}
                     >
                       <div className="truncate text-[13px] font-semibold">{String(s.title ?? 'Wacana')}</div>
