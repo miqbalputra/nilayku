@@ -819,9 +819,15 @@ export default function Attempt() {
               <span
                 role="timer"
                 aria-live="off"
-                className={`timer text-[15px] md:hidden ${urgent ? 'text-danger' : ''}`}
+                aria-label={`Sisa waktu ${fmtClock(remainingMs)}`}
+                className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 md:hidden ${
+                  urgent
+                    ? 'border-danger-line bg-danger-soft text-danger'
+                    : 'border-primary-line bg-primary-soft text-primary'
+                }`}
               >
-                {fmtClock(remainingMs)}
+                <IconClock size={13} aria-hidden />
+                <span className="timer text-[14px] leading-none">{fmtClock(remainingMs)}</span>
               </span>
             )}
             <div className="hidden items-center rounded border border-border bg-surface sm:flex" role="group" aria-label="Ukuran teks soal">
@@ -850,7 +856,7 @@ export default function Attempt() {
               type="button"
               onClick={() => setSheet(true)}
               className="inline-flex h-8 items-center gap-1.5 rounded border border-border px-2 text-xs font-semibold text-text hover:bg-canvas lg:hidden"
-              aria-label="Buka peta soal"
+              aria-label="Buka riwayat jawaban"
             >
               <IconGrid size={14} />
               <span className="mono">{answeredCount}/{total || '—'}</span>
@@ -977,17 +983,21 @@ export default function Attempt() {
                   <div className="min-w-0">
                     <div className="truncate text-[13px] font-bold leading-tight">{profile.name}</div>
                     <div className="truncate text-[11px] text-muted">
-                      {profile.isGuest ? 'Peserta tamu' : profile.sid ? `NIS ${profile.sid}` : 'Peserta'}
+                      {profile.isGuest
+                        ? 'Peserta tamu'
+                        : profile.class_name
+                          ? profile.class_name
+                          : profile.sid ? `NIS ${profile.sid}` : 'Peserta'}
                     </div>
                   </div>
                 </div>
                 {hasDeadline && (
-                  <div className="mt-2.5 rounded-md border border-border bg-canvas px-3 py-2 text-center" role="timer" aria-live="off" aria-label={`Sisa waktu ${fmtClock(remainingMs)}`}>
-                    <div className="text-[9px] font-semibold uppercase tracking-[0.12em] text-muted">Sisa waktu</div>
+                  <div className={`mt-2.5 rounded-md border px-3 py-2 text-center ${urgent ? 'border-danger-line bg-danger-soft' : 'border-primary-line bg-primary-soft'}`} role="timer" aria-live="off" aria-label={`Sisa waktu ${fmtClock(remainingMs)}`}>
+                    <div className={`text-[9px] font-semibold uppercase tracking-[0.12em] ${urgent ? 'text-danger' : 'text-primary'}`}>Sisa waktu</div>
                     <div className={`timer text-[28px] font-bold leading-tight tabular-nums ${urgent ? 'text-danger' : 'text-primary'}`}>
                       {fmtClock(remainingMs)}
                     </div>
-                    <div className="text-[9.5px] text-muted">menit&nbsp;:&nbsp;detik</div>
+                    <div className={`text-[9.5px] ${urgent ? 'text-danger' : 'text-primary/75'}`}>menit&nbsp;:&nbsp;detik</div>
                   </div>
                 )}
               </div>
@@ -1111,16 +1121,34 @@ export default function Attempt() {
         </div>
       </div>
 
-      {/* ===================== PETA SOAL (sheet mobile) ===================== */}
-      <Modal open={sheet} onClose={() => setSheet(false)} title="Daftar Soal">
-        <div className="flex items-center justify-between text-xs text-muted">
-          <span>Terjawab <b className="mono text-text">{answeredCount}</b> dari <b className="mono text-text">{total}</b></span>
-          <span>Ragu <b className="mono text-warn">{flagCount}</b></span>
+      {/* ===================== RIWAYAT JAWABAN (sheet mobile, pola UOBM UT) ===================== */}
+      <Modal open={sheet} onClose={() => setSheet(false)} title="Riwayat Jawaban">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
+          <span className="min-w-0 truncate font-semibold text-text">{profile.name}</span>
+          <span className="mono shrink-0">{profile.isGuest ? 'Peserta tamu' : profile.nis || profile.username || profile.sid || '—'}</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-md border border-success-line bg-success-soft p-2.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-success">
+              <IconCheck size={13} aria-hidden /> Sudah Dijawab
+            </div>
+            <div className="mono mt-1 text-2xl font-bold leading-none text-success">{answeredCount}</div>
+          </div>
+          <div className="rounded-md border border-warn-line bg-warn-soft p-2.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-warn">
+              <IconAlertCircle size={13} aria-hidden /> Belum Dijawab
+            </div>
+            <div className="mono mt-1 text-2xl font-bold leading-none text-warn">{Math.max(0, total - answeredCount)}</div>
+          </div>
         </div>
         <div className="progress">
           <span style={{ width: `${total ? (answeredCount / total) * 100 : 0}%` }} />
         </div>
-        <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8" role="group" aria-label="Daftar nomor soal">
+        <div className="flex items-center justify-between text-[11px] text-muted">
+          <span>Total <b className="mono text-text">{total}</b> soal</span>
+          <span>Ragu-ragu <b className="mono text-warn">{flagCount}</b></span>
+        </div>
+        <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-8" role="group" aria-label="Daftar nomor soal">
           {qs.map((qq, i) => (
             <button
               key={qq.id}
@@ -1134,15 +1162,17 @@ export default function Attempt() {
           ))}
         </div>
         <div className="grid grid-cols-2 gap-2 text-[11px] text-muted">
-          <LegendBar tone="answered" label="Terjawab" count={answeredCount} />
+          <LegendBar tone="answered" label="Sudah dijawab" count={answeredCount} />
           <LegendBar tone="flag" label="Ragu-ragu" count={flagCount} />
-          <LegendBar tone="clear" label="Kosong" count={Math.max(0, total - answeredCount)} />
+          <LegendBar tone="clear" label="Belum dijawab" count={Math.max(0, total - answeredCount)} />
           <LegendBar tone="active" label="Sedang dibuka" />
         </div>
-        <button type="button" className="btn btn-dark btn-block" disabled={locked || finishing} onClick={() => { setSheet(false); setConfirmOpen(true) }}>
-          <IconCheck size={16} /> Selesai &amp; kirim jawaban
+        <button type="button" className="btn btn-ghost btn-block" onClick={() => setSheet(false)}>
+          <IconLeft size={16} /> Kembali ke Soal
         </button>
-        <button type="button" className="btn-ghost btn-block" onClick={() => setSheet(false)}>Kembali ke soal</button>
+        <button type="button" className="btn btn-dark btn-block" disabled={locked || finishing} onClick={() => { setSheet(false); setConfirmOpen(true) }}>
+          <IconCheck size={16} /> Selesai Ujian
+        </button>
       </Modal>
 
       {/* ===================== KONFIRMASI AKHIR UJIAN (ala ANBK/TKA) ===================== */}
