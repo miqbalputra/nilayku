@@ -399,7 +399,7 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
 
       {/* ================= BOTTOM NAV MOBILE ================= */}
       <nav
-        className="topbar-glass safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-border shadow-[0_-8px_24px_-16px_rgba(11,27,51,0.35)] lg:hidden"
+        className="topbar-glass safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-border shadow-[0_-8px_24px_-16px_rgba(17,22,21,0.28)] lg:hidden"
         aria-label="Menu utama"
       >
         {MOBILE_NAV.map(item => (

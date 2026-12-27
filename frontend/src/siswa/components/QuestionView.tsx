@@ -219,7 +219,7 @@ function toggleComplex(arr: string[], id: string, onChange: (v: AnswerValue) => 
 
 /* ------------------------- menjodohkan (matching) ------------------------ */
 
-const PAIR_COLORS = ['#2563eb', '#be185d', '#047857', '#b45309', '#6d28d9', '#0e7490', '#7c2d12', '#4d7c0f']
+const PAIR_COLORS = ['#2457d6', '#b4535b', '#047857', '#b45309', '#6b4eff', '#0f766e', '#8a4b2a', '#4d7c0f']
 const colorAt = (i: number) => PAIR_COLORS[i % PAIR_COLORS.length]
 
 function MatchingPairs({

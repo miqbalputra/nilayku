@@ -96,17 +96,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={t.id}
               role={urgent ? 'alert' : 'status'}
-              className="pointer-events-auto w-full max-w-sm rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm shadow-sm flex items-start gap-2.5"
+              className="cp-pop pointer-events-auto flex w-full max-w-sm items-start gap-2.5 rounded-2xl border border-border bg-surface px-3.5 py-3 text-sm shadow-md"
               style={{ borderLeft: `3px solid ${COLORS[t.kind]}` }}
             >
-              <span aria-hidden className={`mt-0.5 shrink-0 w-6 h-6 rounded-full flex items-center justify-center ${CHIP[t.kind]}`}>
+              <span aria-hidden className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${CHIP[t.kind]}`}>
                 <Ico size={13} />
               </span>
               <span className="min-w-0 flex-1 break-words leading-snug">{t.msg}</span>
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                className="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted hover:bg-canvas hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-canvas hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 aria-label="Tutup notifikasi"
               >
                 <IconX size={14} />

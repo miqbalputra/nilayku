@@ -126,7 +126,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 function IconBubble({ children, tone }: { children: ReactNode; tone: string }) {
-  return <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${groupTone(tone)}`}>{children}</span>
+  return <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${groupTone(tone)}`}>{children}</span>
 }
 
 export function useCommandPalette() {
@@ -239,7 +239,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         data-idx={index}
         role="option"
         aria-selected={index === active}
-        className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-2.5 text-left ${index === active ? 'bg-primary-soft' : 'hover:bg-canvas'}`}
+        className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-2.5 text-left transition-colors ${index === active ? 'bg-primary-soft' : 'hover:bg-canvas'}`}
         onMouseEnter={() => setActive(index)}
         onClick={() => go(hit)}
       >
@@ -255,7 +255,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
 
   return createPortal(
     <div
-      className="cp-fade fixed inset-0 z-50 flex items-start justify-center bg-ink/45 px-4 backdrop-blur-[3px]"
+      className="cp-fade fixed inset-0 z-50 flex items-start justify-center bg-ink/35 px-4 backdrop-blur-[4px]"
       onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}
     >
       <div
@@ -265,7 +265,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         aria-modal="true"
         aria-labelledby="cp-title"
         aria-describedby="cp-help"
-        className="cp-pop mt-[11vh] w-full max-w-xl overflow-hidden rounded-xl border border-border bg-surface shadow-lg outline-none"
+        className="cp-pop mt-[11vh] w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-lg outline-none"
       >
         <h2 id="cp-title" className="sr-only">Navigasi cepat Nilayku</h2>
         <div className="flex min-h-13 items-center gap-3 border-b border-border px-4">

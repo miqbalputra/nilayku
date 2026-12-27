@@ -35,7 +35,7 @@ export function AuthPortal({
   guestLink?: ReactNode
 }) {
   return (
-    <div className="min-h-dvh bg-bg text-text">
+    <div className="page-enter min-h-dvh bg-bg text-text">
       <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
         {/* ===== panel cerita (desktop) ===== */}
         <aside className="auth-visual text-ink-fg relative hidden overflow-hidden lg:flex lg:flex-col">
@@ -162,11 +162,11 @@ export function AuthPortal({
             </div>
 
             <div className="animate-rise rise-1">
-              <p className="mb-2 inline-flex items-center gap-1.5 rounded border border-primary-line bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
                 <IconExam size={12} aria-hidden /> Portal Ujian Siswa
               </p>
-              <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[28px]">{title}</h2>
-              {subtitle && <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{subtitle}</p>}
+              <h2 className="font-display text-[34px] font-normal leading-[1.1] tracking-[-0.02em] sm:text-[38px]">{title}</h2>
+              {subtitle && <p className="mt-2 text-[14px] leading-relaxed text-muted">{subtitle}</p>}
             </div>
 
             {isMobileBrowser() && (
@@ -184,21 +184,21 @@ export function AuthPortal({
             <div className="mt-5 grid grid-cols-2 gap-2 animate-rise rise-3">
               <Link
                 to="/simulasi"
-                className="col-span-2 rounded-md border border-primary-line bg-primary-soft px-3 py-2.5 transition-colors hover:bg-primary-soft/80"
+                className="card-interactive col-span-2 rounded-xl border border-primary-line bg-primary-soft px-3 py-2.5"
               >
                 <div className="text-[12px] font-semibold text-primary">Simulasi Ujian</div>
                 <div className="mt-0.5 text-[10.5px] leading-snug text-muted">Coba alur ujian tanpa dicatat</div>
               </Link>
               <Link
                 to="/help"
-                className="rounded-md border border-border bg-surface px-3 py-2.5 transition-colors hover:bg-canvas"
+                className="card-interactive rounded-xl border border-border bg-surface px-3 py-2.5"
               >
                 <div className="text-[12px] font-semibold text-text">Panduan Ujian</div>
                 <div className="mt-0.5 text-[10.5px] leading-snug text-muted">Tata tertib &amp; bantuan</div>
               </Link>
               <Link
                 to="/download/android"
-                className="rounded-md border border-border bg-surface px-3 py-2.5 transition-colors hover:bg-canvas"
+                className="card-interactive rounded-xl border border-border bg-surface px-3 py-2.5"
               >
                 <div className="text-[12px] font-semibold text-text">Aplikasi Android</div>
                 <div className="mt-0.5 text-[10.5px] leading-snug text-muted">Untuk ujian lewat ponsel</div>

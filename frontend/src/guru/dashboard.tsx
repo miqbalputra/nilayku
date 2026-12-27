@@ -137,10 +137,10 @@ export default function Dashboard() {
               <li key={step.key}>
                 <Link
                   to={step.to}
-                  className={`group flex h-full flex-col gap-1.5 rounded-md border p-3 transition-colors ${
+                  className={`card-interactive group flex h-full flex-col gap-1.5 rounded-xl border p-3.5 ${
                     step.done
-                      ? 'border-success-line bg-success-soft/40 hover:border-success-line'
-                      : 'border-border bg-surface hover:border-primary hover:bg-primary-soft/30'
+                      ? 'border-success-line bg-success-soft/40'
+                      : 'border-border bg-surface'
                   }`}
                 >
                   <span className="flex items-center justify-between gap-2">
@@ -167,7 +167,7 @@ export default function Dashboard() {
       {/* Setelah panduan selesai/ditutup, tampilkan satu tindakan yang paling relevan. */}
       {!showGuide && suggestion && (
         <section
-          className={`flex flex-col gap-3 rounded-lg border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
+          className={`flex flex-col gap-3 rounded-2xl border p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between ${
             suggestion.tone === 'warn'
               ? 'border-warn-line bg-warn-soft'
               : 'border-primary-line bg-primary-soft'
@@ -296,9 +296,9 @@ export default function Dashboard() {
                   key={sc.to}
                   type="button"
                   onClick={() => nav(sc.to)}
-                  className="group flex flex-col items-start gap-1.5 rounded-md border border-border bg-surface p-3 text-left transition-colors hover:border-primary hover:bg-primary-soft/40"
+                  className="card card-interactive group flex flex-col items-start gap-1.5 !rounded-2xl !p-3.5 text-left"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded border border-border bg-canvas text-primary group-hover:border-primary-line group-hover:bg-surface" aria-hidden>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-primary-line bg-primary-soft text-primary" aria-hidden>
                     <sc.Ico size={15} />
                   </span>
                   <span className="text-[13px] font-semibold leading-tight">{sc.label}</span>

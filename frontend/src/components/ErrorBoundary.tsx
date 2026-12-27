@@ -23,8 +23,8 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <main id="main-content" tabIndex={-1} className="min-h-full flex items-center justify-center p-6">
         <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
-        <div className="card max-w-sm w-full text-center space-y-3" role="alert">
-          <div className="w-10 h-10 mx-auto mb-2 rounded-lg bg-danger-soft text-danger flex items-center justify-center" aria-hidden><IconWarn size={18} /></div>
+        <div className="card max-w-sm w-full text-center space-y-3 !rounded-2xl" role="alert">
+          <div className="w-12 h-12 mx-auto mb-2 rounded-2xl bg-danger-soft text-danger flex items-center justify-center" aria-hidden><IconWarn size={20} /></div>
           <div>
             <h1 className="font-bold">Terjadi kesalahan tak terduga</h1>
             <div className="text-sm text-muted mt-1">

@@ -29,7 +29,7 @@ export function Modal({
   if (!open || typeof document === 'undefined') return null
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
+      className="cp-fade fixed inset-0 z-50 flex items-end justify-center bg-ink/40 px-0 backdrop-blur-[3px] sm:items-center sm:p-4"
       onMouseDown={event => {
         if (closeOnBackdrop && event.target === event.currentTarget) onClose()
       }}
@@ -41,27 +41,27 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-lg border border-border bg-surface shadow-sm outline-none sm:rounded-lg"
+        className="cp-pop max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-border bg-surface shadow-lg outline-none sm:rounded-2xl"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-3">
-          <h2 id={titleId} className="min-w-0 truncate text-base font-semibold">{title || 'Dialog'}</h2>
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-border bg-surface px-5 py-3.5">
+          <h2 id={titleId} className="min-w-0 truncate text-base font-semibold tracking-tight">{title || 'Dialog'}</h2>
           {showClose && (
             <button
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog"
-              className="btn-ghost touch-target h-11 w-11 shrink-0 !p-0"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-canvas hover:text-text"
             >
               <IconX size={16} />
             </button>
           )}
         </div>
-        <div className="space-y-3 px-4 py-4">
-          {description && <p id={descriptionId} className="text-sm text-muted">{description}</p>}
+        <div className="space-y-3 px-5 py-4">
+          {description && <p id={descriptionId} className="text-sm leading-relaxed text-muted">{description}</p>}
           {children}
         </div>
         {footer && (
-          <div className="sticky bottom-0 z-10 flex flex-wrap justify-end gap-2 border-t border-border bg-surface px-4 py-3">
+          <div className="sticky bottom-0 z-10 flex flex-wrap justify-end gap-2 border-t border-border bg-canvas/60 px-5 py-3.5 backdrop-blur-sm">
             {footer}
           </div>
         )}

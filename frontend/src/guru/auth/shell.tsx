@@ -34,7 +34,7 @@ const STORY = [
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   useEffect(() => { document.title = `${title} — Nilayku` }, [title])
   return (
-    <div className="min-h-dvh bg-bg text-text">
+    <div className="page-enter min-h-dvh bg-bg text-text">
       <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
         {/* ===== panel cerita (desktop) ===== */}
         <aside className="auth-visual text-ink-fg relative hidden overflow-hidden lg:flex lg:flex-col">
@@ -52,7 +52,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
                   CBT modern untuk sekolah unggulan
                 </p>
-                <p className="mt-3 max-w-[13ch] text-[42px] font-bold leading-[1.04] tracking-tight xl:text-[46px]">
+                <p className="font-display mt-3 max-w-[13ch] text-[46px] font-normal leading-[1.04] tracking-[-0.02em] xl:text-[52px]">
                   Ujian sekolah, rapi terkendali.
                 </p>
                 <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-ink-muted">
@@ -138,8 +138,8 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
             </div>
 
             <div className="animate-rise rise-1">
-              <h1 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[28px]">{title}</h1>
-              {subtitle && <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{subtitle}</p>}
+              <h1 className="font-display text-[34px] font-normal leading-[1.1] tracking-[-0.02em] sm:text-[38px]">{title}</h1>
+              {subtitle && <p className="mt-2 text-[14px] leading-relaxed text-muted">{subtitle}</p>}
             </div>
 
             <div className="mt-6 animate-rise rise-2">{children}</div>

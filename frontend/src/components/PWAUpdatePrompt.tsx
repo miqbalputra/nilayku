@@ -50,7 +50,7 @@ export function PWAUpdatePrompt() {
   if (!available) return null
   return (
     <section
-      className="fixed inset-x-4 bottom-20 z-[60] mx-auto max-w-md rounded-lg border border-primary-line bg-surface p-4 shadow-lg"
+      className="cp-pop fixed inset-x-4 bottom-20 z-[60] mx-auto max-w-md rounded-2xl border border-border bg-surface p-4 shadow-lg"
       aria-live="polite"
       aria-labelledby="pwa-update-title"
     >

@@ -10,8 +10,8 @@ import {
 function Steps({ topic }: { topic: HelpTopic }) {
   return (
     <>
-      <h2 className="text-xl font-bold tracking-tight">{topic.title}</h2>
-      <p className="mt-1 text-sm leading-relaxed text-muted">{topic.summary}</p>
+      <h2 className="font-display text-2xl font-normal tracking-[-0.015em] sm:text-3xl">{topic.title}</h2>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">{topic.summary}</p>
 
       <h3 className="section-label mt-5">Langkah singkat</h3>
       <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
@@ -23,7 +23,7 @@ function Steps({ topic }: { topic: HelpTopic }) {
           <h3 className="section-label mt-5">Pertanyaan umum</h3>
           <div className="mt-2 space-y-2">
             {topic.faqs.map(faq => (
-              <details key={faq.q} className="rounded-md border border-border bg-canvas px-3 py-2.5 text-sm">
+              <details key={faq.q} className="rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm">
                 <summary className="cursor-pointer select-none font-semibold">{faq.q}</summary>
                 <p className="mt-1.5 leading-relaxed text-muted">{faq.a}</p>
               </details>
@@ -60,11 +60,11 @@ export default function HelpCenter() {
 
   return (
     <div className="min-h-dvh bg-bg text-text">
-      <header className="no-print sticky top-0 z-30 border-b border-border bg-surface">
+      <header className="topbar-glass no-print sticky top-0 z-30 border-b border-border shadow-xs">
         <div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4">
-          <LogoMark size={22} />
+          <LogoMark size={24} />
           <div className="min-w-0">
-            <div className="text-[13px] font-bold leading-tight">Nilayku</div>
+            <div className="text-[13px] font-bold leading-tight tracking-tight">Nilayku</div>
             <div className="text-[10px] text-muted">Pusat Bantuan</div>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
@@ -77,23 +77,23 @@ export default function HelpCenter() {
         </div>
       </header>
 
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-4xl px-4 py-6 outline-none print:max-w-none print:p-0">
+      <main id="main-content" tabIndex={-1} className="page-enter mx-auto w-full max-w-4xl px-4 py-7 outline-none print:max-w-none print:p-0">
         {topicId && selectedTopic ? (
-          <section className="rounded-lg border border-border bg-surface p-5 print:border-0 print:p-0">
+          <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-7 print:border-0 print:p-0 print:shadow-none">
             <button type="button" className="no-print btn-quiet btn-sm mb-3" onClick={showHome}>
               ← Semua bantuan
             </button>
             <Steps topic={selectedTopic} />
           </section>
         ) : selectedGuide ? (
-          <section className="rounded-lg border border-border bg-surface p-5 print:border-0 print:p-0">
+          <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-7 print:border-0 print:p-0 print:shadow-none">
             <button type="button" className="no-print btn-quiet btn-sm mb-3" onClick={showHome}>
               ← Semua bantuan
             </button>
             <article>
               <div className="section-label">Panduan siap cetak</div>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight">{selectedGuide.title}</h1>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{selectedGuide.intro}</p>
+              <h1 className="font-display mt-1 text-3xl font-normal tracking-[-0.02em]">{selectedGuide.title}</h1>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{selectedGuide.intro}</p>
               <div className="mt-5 space-y-5">
                 {selectedGuide.sections.map(section => (
                   <section key={section.heading} className="break-inside-avoid">
@@ -117,9 +117,9 @@ export default function HelpCenter() {
         ) : (
           <div className="space-y-6">
             <div>
-              <div className="section-label">Bantuan & panduan</div>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight">Pusat Bantuan Nilayku</h1>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              <div className="section-label">Bantuan &amp; panduan</div>
+              <h1 className="font-display mt-1 text-4xl font-normal tracking-[-0.02em]">Pusat Bantuan Nilayku</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
                 Cari jawaban berdasarkan tugas atau topik. Panduan di bawah juga dapat dicetak dan dibagikan ke guru, operator, atau siswa.
               </p>
             </div>
@@ -135,7 +135,7 @@ export default function HelpCenter() {
                 placeholder="mis. kode ujian, offline, impor siswa, tipe soal…"
               />
               {query.trim().length >= 2 && (
-                <div className="mt-2 rounded-md border border-border bg-surface p-2">
+                <div className="mt-2 rounded-2xl border border-border bg-surface p-2 shadow-sm">
                   {searchResults.length === 0 ? (
                     <p className="px-1 py-2 text-sm text-muted">Belum ada bantuan yang cocok. Coba kata kunci lain atau hubungi admin/pengawas.</p>
                   ) : (
@@ -144,7 +144,7 @@ export default function HelpCenter() {
                         <li key={topic.id}>
                           <button
                             type="button"
-                            className="flex min-h-11 w-full flex-col items-start rounded-md px-2.5 py-1.5 text-left hover:bg-canvas"
+                            className="flex min-h-11 w-full flex-col items-start rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-canvas"
                             onClick={() => setParams({ topic: topic.id }, { replace: true })}
                           >
                             <span className="text-sm font-semibold">{topic.title}</span>
@@ -162,7 +162,7 @@ export default function HelpCenter() {
               <h2 className="text-base font-bold">Panduan siap cetak</h2>
               <div className="mt-2 grid gap-3 sm:grid-cols-2">
                 {PRINTABLE_GUIDES.map(guide => (
-                  <article key={guide.slug} className="rounded-lg border border-border bg-surface p-4">
+                  <article key={guide.slug} className="card card-interactive !rounded-2xl !p-4">
                     <h3 className="text-sm font-bold">{guide.title}</h3>
                     <p className="mt-1 text-xs leading-relaxed text-muted">{guide.intro}</p>
                     <div className="no-print mt-3 flex gap-2">
@@ -186,7 +186,7 @@ export default function HelpCenter() {
                   <button
                     key={topic.id}
                     type="button"
-                    className="no-print flex min-h-11 flex-col items-start rounded-md border border-border bg-surface p-3 text-left transition-colors hover:border-primary hover:bg-primary-soft/30"
+                    className="card card-interactive no-print flex min-h-11 flex-col items-start !rounded-2xl !p-3 text-left"
                     onClick={() => setParams({ topic: topic.id }, { replace: true })}
                   >
                     <span className="text-sm font-semibold">{topic.title}</span>

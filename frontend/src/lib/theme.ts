@@ -18,7 +18,7 @@ export function useTheme() {
     localStorage.setItem(KEY, theme)
     const meta = document.querySelector('meta[name="theme-color"]')
     // sinkron dengan token styles.css: bg light/dark (bukan warna aksen)
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#1a2029' : '#f9fafb')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1210' : '#f7f8f4')
   }, [theme])
   return {
     theme,
