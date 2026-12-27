@@ -10,7 +10,8 @@ import { recoverSubmit, type SubmitRecoveryResult } from '../lib/submit-recovery
 import { backoffDelay, isFinalAttemptStatus, isSuccessfulSubmitStatus } from '../lib/offline-utils'
 import { serverOnlyFinalView, shouldStopDonePolling } from '../lib/remediation-utils'
 import { SiswaLayout, Panel, MetaRow } from '../components/SiswaLayout'
-import { IconChart2, IconCheck, IconDashboard, IconWifi, IconWifiOff, IconTrophy, IconAlertCircle } from '@/components/icons'
+import { getProfile } from '../lib/util'
+import { IconChart2, IconCheck, IconDashboard, IconWifi, IconWifiOff, IconTrophy, IconAlertCircle, LogoMark } from '@/components/icons'
 import type { AttemptRecord } from '../types'
 import { fmtDateTime } from '../types'
 import {
@@ -27,6 +28,7 @@ interface ResultRow {
   status?: string
   show_score?: boolean
   submitted_at?: string
+  per_question?: Array<{ is_correct?: boolean | null; score?: number; max_points?: number }>
   [k: string]: unknown
 }
 
@@ -307,6 +309,11 @@ export default function Done() {
   const rejected = syncState === 'rejected'
   const settled = done || partial || terminal
   const hasScore = settled && finalScore !== null && res?.show_score !== false
+  const profile = getProfile()
+  const perQuestion = Array.isArray(res?.per_question) ? res.per_question : []
+  const gradedQuestions = perQuestion.length
+  const correctQuestions = perQuestion.filter(q => q.is_correct === true).length
+  const showCorrectCount = hasScore && gradedQuestions > 0
   const examName = rec?.exam_name || serverMeta?.name || 'Ujian'
   const examCode = rec?.exam_code || serverMeta?.code || '—'
   const questionCount = rec?.questions?.length ?? serverMeta?.count ?? 0
@@ -344,6 +351,22 @@ export default function Done() {
                 {typeof res?.score === 'number' && typeof res?.final_score === 'number' && (
                   <p className="mt-1.5 text-[11.5px] text-primary/80">Skor mentah <span className="mono font-bold">{res.score}</span> poin{penalty > 0 ? ` · penalti pelanggaran −${penalty} poin` : ''}</p>
                 )}
+                {showCorrectCount && (
+                  <div className="mt-3 border-t border-primary-line/70 pt-3">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-primary/80">
+                      Informasi perolehan jumlah jawaban benar
+                    </div>
+                    <div className="mono mt-1 text-2xl font-bold leading-none text-primary">
+                      {correctQuestions}{' '}
+                      <span className="text-sm font-semibold">DARI</span>{' '}
+                      {gradedQuestions}{' '}
+                      <span className="text-sm font-semibold">SOAL</span>
+                    </div>
+                    <div className="mt-1 text-[11px] text-primary/75">
+                      {gradedQuestions - correctQuestions} jawaban belum benar atau menunggu penilaian
+                    </div>
+                  </div>
+                )}
                 {pendingScore && <p className="mt-1 text-[11.5px] text-primary/80">Ada soal uraian yang masih menunggu penilaian guru.</p>}
               </div>
             ) : (
@@ -355,6 +378,8 @@ export default function Done() {
 
             <dl className="mt-3">
               <MetaRow label={COPY.student.statusTitle} value={studentAnswerLabel(answerState)} />
+              <MetaRow label="Peserta" value={profile.name} />
+              {profile.class_name && <MetaRow label="Kelas" value={profile.class_name} />}
               <MetaRow label="Nama ujian" value={examName} />
               <MetaRow label="Kode ujian" value={examCode} mono />
               {res?.submitted_at && <MetaRow label="Waktu dikirim" value={fmtDateTime(res.submitted_at)} />}
@@ -373,6 +398,12 @@ export default function Done() {
               </details>
             )}
           </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-1 rounded-md border border-border bg-surface px-4 py-3 text-center shadow-xs">
+          <LogoMark size={22} />
+          <p className="text-[12px] font-semibold text-text">Terima kasih telah mengerjakan ujian dengan jujur.</p>
+          <p className="text-[10.5px] text-muted">Hasil dan catatan pelanggaran tersimpan pada akunmu.</p>
         </div>
 
         <button type="button" className="btn-ghost btn-block" onClick={() => manualRefreshRef.current()} disabled={checking}>

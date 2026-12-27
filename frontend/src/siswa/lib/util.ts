@@ -57,6 +57,15 @@ export function saveLocalProfile(raw: unknown): void {
   } catch { /* penyimpanan tak tersedia — pill tampil generik */ }
 }
 
+/** Label jenis kelamin yang konsisten di data peserta, ujian, dan hasil. */
+export function genderLabel(value?: string): string {
+  const v = (value ?? '').trim()
+  const key = v.toUpperCase()
+  if (key === 'L' || key === 'LAKI-LAKI' || key === 'LAKI LAKI') return 'Laki-laki'
+  if (key === 'P' || key === 'PEREMPUAN') return 'Perempuan'
+  return v || '—'
+}
+
 export function getProfile(): StudentProfile {
   try {
     const store = storage()

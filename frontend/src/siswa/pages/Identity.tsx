@@ -2,17 +2,9 @@
 // ditampilkan otomatis dari respons login (username, NIS, kode siswa, kelas)
 // sebelum peserta masuk ke daftar ujian.
 import { Navigate, useNavigate } from 'react-router-dom'
-import { getProfile } from '../lib/util'
+import { genderLabel, getProfile } from '../lib/util'
 import { MetaRow, Panel, SiswaLayout } from '../components/SiswaLayout'
 import { IconCheck, IconInfo, IconShield, IconStudents, IconUser } from '@/components/icons'
-
-function genderLabel(value?: string): string {
-  const v = (value ?? '').trim()
-  const key = v.toUpperCase()
-  if (key === 'L' || key === 'LAKI-LAKI' || key === 'LAKI LAKI') return 'Laki-laki'
-  if (key === 'P' || key === 'PEREMPUAN') return 'Perempuan'
-  return v || '—'
-}
 
 export default function Identity() {
   const nav = useNavigate()

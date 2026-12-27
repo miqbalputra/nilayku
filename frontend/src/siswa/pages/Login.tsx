@@ -12,7 +12,7 @@ export default function Login() {
   return (
     <AuthPortal
       title="Masuk Ujian"
-      subtitle="Masukkan Kode Username dan Password yang tertera di kartu peserta ujian."
+      subtitle="Masukkan Kode Username dan Password dari kartu peserta. Data diri Anda akan tampil otomatis setelah login."
     >
       <AkunForm />
     </AuthPortal>

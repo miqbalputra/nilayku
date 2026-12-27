@@ -3,10 +3,10 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SiswaLayout, Panel, EmptyState } from '../components/SiswaLayout'
 import { fmtDateTime } from '../types'
-import { IconChart2, IconSearch, IconTrophy, IconAlertCircle } from '@/components/icons'
+import { IconChart2, IconSearch, IconTrophy, IconAlertCircle, IconStudents } from '@/components/icons'
 import { studentRequest } from '../lib/session'
 import { useStudentQuery } from '../lib/useStudentData'
-import { errMessage } from '../lib/util'
+import { errMessage, getProfile } from '../lib/util'
 
 interface HistoryItem {
   id: string
@@ -31,6 +31,8 @@ export default function History() {
   const items = useMemo(() => history.data ?? [], [history.data])
   const loading = history.isLoading
   const error = history.isError ? errMessage(history.error) : ''
+  const profile = getProfile()
+  const initials = profile.name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join('').toUpperCase() || 'S'
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
@@ -51,6 +53,33 @@ export default function History() {
   return (
     <SiswaLayout title="Riwayat Ujian" subtitle="Catatan seluruh ujian yang pernah kamu serahkan" width="lg" titleIcon={<IconChart2 size={17} />}>
       <div className="space-y-3">
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-xs">
+          <span
+            aria-hidden
+            className="mono flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary"
+          >
+            {initials}
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-bold leading-tight">{profile.name}</div>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted">
+              {profile.isGuest ? (
+                <span>Peserta tamu</span>
+              ) : (
+                <>
+                  {profile.username && <span>Username <b className="mono text-text">{profile.username}</b></span>}
+                  {profile.class_name && <span>Kelas <b className="text-text">{profile.class_name}</b></span>}
+                </>
+              )}
+            </div>
+          </div>
+          {!profile.isGuest && (
+            <Link to="/s/identity" className="btn-ghost btn-sm shrink-0 justify-center">
+              <IconStudents size={14} /> <span className="hidden sm:inline">Data Peserta</span>
+            </Link>
+          )}
+        </div>
+
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           <div className="rounded-md border border-border bg-surface p-3">
             <div className="section-label">Total ujian</div>

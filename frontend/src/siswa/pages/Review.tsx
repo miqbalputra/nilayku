@@ -252,6 +252,8 @@ export default function Review() {
 
   const total = rec.questions.length
   const pct = total ? Math.round((answered / total) * 100) : 0
+  const profile = getProfile()
+  const initials = profile.name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join('').toUpperCase() || 'S'
 
   return (
     <SiswaLayout
@@ -261,11 +263,35 @@ export default function Review() {
       width="md"
     >
       <div className="space-y-4">
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-xs">
+          <span
+            aria-hidden
+            className="mono flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary"
+          >
+            {initials}
+          </span>
+          <div className="min-w-0">
+            <div className="truncate text-sm font-bold leading-tight">{profile.name}</div>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted">
+              {profile.isGuest ? (
+                <span>Peserta tamu</span>
+              ) : (
+                <>
+                  {(profile.username || profile.sid) && (
+                    <span>Username <b className="mono text-text">{profile.username || profile.sid}</b></span>
+                  )}
+                  {profile.class_name && <span>Kelas <b className="text-text">{profile.class_name}</b></span>}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
         <Panel title="Status Pengerjaan" icon={<IconClipboard size={15} />}>
           <div className="grid grid-cols-3 gap-2">
-            <StatTile n={answered} label="Terjawab" tone="success" icon={<IconCheck size={14} />} />
+            <StatTile n={answered} label="Sudah Dijawab" tone="success" icon={<IconCheck size={14} />} />
             <StatTile n={ragu} label="Ragu-ragu" tone="warn" icon={<IconFlag size={14} />} />
-            <StatTile n={blank} label="Kosong" tone="muted" icon={<IconWarn size={14} />} />
+            <StatTile n={blank} label="Belum Dijawab" tone="muted" icon={<IconWarn size={14} />} />
           </div>
           <div className="mt-3">
             <div className="mb-1 flex justify-between text-[11px] text-muted">

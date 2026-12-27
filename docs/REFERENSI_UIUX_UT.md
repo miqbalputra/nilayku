@@ -56,12 +56,28 @@ bukan untuk menyalin aset/identitas visual UT.
 
 Nilayku mempertahankan brand Slate + Precision Blue dan alur yang sudah ada
 (login username/password → konfirmasi data peserta → daftar ujian → Kode Pengawas →
-identitas & tata tertib → ujian). Pola UT yang diadopsi:
+identitas & tata tertib → ujian). Pola UT yang diadopsi di seluruh layar siswa:
 
-- Kartu timer under soal yang menonjol di strip mobile dan panel desktop.
-- Header identitas peserta + kelas/NIS pada panel desktop.
-- Modal mobile **Riwayat Jawaban** dengan kartu ringkasan hijau/oranye, grid
-  5 kolom, serta tombol **Kembali ke Soal** dan **Selesai Ujian**.
+- **Login / AuthPortal**: badge "Portal Ujian Siswa", judul dan petunjuk login,
+  serta tile cepat **Panduan Ujian** dan **Aplikasi Android**.
+- **Konfirmasi Data Peserta (`/s/identity`)**: data diri otomatis dari respons login
+  (nama, username, NIS, kode siswa, jenis kelamin, kelas).
+- **Daftar Ujian (`/s/exams`)**: strip identitas peserta + kelas/username/NIS dan
+  tautan ke data peserta; ringkasan status dan daftar ujian tetap seperti semula.
+- **Mulai Ujian (`/s/exams/:id/start`)**: stepper dua langkah (Kode Pengawas →
+  Data Peserta & Tata Tertib), identitas peserta lengkap termasuk jenis kelamin,
+  serta kode ujian pada panel ringkasan.
+- **Layar Ujian (`/s/attempt/:id`)**: kartu timer menonjol di strip mobile dan panel
+  desktop; identitas peserta + kelas pada panel desktop; modal mobile
+  **Riwayat Jawaban** dengan kartu ringkasan hijau/oranye, grid 5 kolom, serta
+  tombol **Kembali ke Soal** dan **Selesai Ujian**.
+- **Ringkasan Jawaban (`/s/attempt/:id/review`)**: strip identitas peserta dan
+  istilah status **Sudah Dijawab / Belum Dijawab**.
+- **Hasil (`/s/attempt/:id/done`)**: kartu hasil menampilkan **Informasi Perolehan
+  Jumlah Jawaban Benar** (X DARI Y SOAL) saat nilai dirilis, identitas peserta,
+  dan pesan terima kasih institusional.
+- **Riwayat (`/s/history`)**: strip identitas peserta dan tautan data peserta;
+  ringkasan total/rata-rata serta tabel riwayat tetap dipertahankan.
 - Semantik warna tetap konsisten: hijau = sudah dijawab, oranye/kuning = ragu-ragu,
   netral = belum dijawab (warna oranye UT tidak dipakai untuk "belum dijawab"
   agar tidak bertabrakan dengan status ragu-ragu Nilayku).

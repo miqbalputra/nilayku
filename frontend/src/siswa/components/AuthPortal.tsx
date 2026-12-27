@@ -1,6 +1,7 @@
 // Kerangka halaman masuk Area Siswa — alur sederhana: Kode Username + Password
 // dari kartu peserta, lalu Kode Pengawas di lokasi ujian.
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { LogoMark, IconClock, IconExam, IconInfo, IconShield, IconStudents } from '@/components/icons'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { isMobileBrowser } from '@/siswa/lib/device-bridge'
@@ -161,6 +162,9 @@ export function AuthPortal({
             </div>
 
             <div className="animate-rise rise-1">
+              <p className="mb-2 inline-flex items-center gap-1.5 rounded border border-primary-line bg-primary-soft px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
+                <IconExam size={12} aria-hidden /> Portal Ujian Siswa
+              </p>
               <h2 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[28px]">{title}</h2>
               {subtitle && <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{subtitle}</p>}
             </div>
@@ -176,6 +180,23 @@ export function AuthPortal({
             )}
 
             <div className="mt-6 animate-rise rise-2">{children}</div>
+
+            <div className="mt-5 grid grid-cols-2 gap-2 animate-rise rise-3">
+              <Link
+                to="/help"
+                className="rounded-md border border-border bg-surface px-3 py-2.5 transition-colors hover:bg-canvas"
+              >
+                <div className="text-[12px] font-semibold text-text">Panduan Ujian</div>
+                <div className="mt-0.5 text-[10.5px] leading-snug text-muted">Tata tertib &amp; bantuan</div>
+              </Link>
+              <Link
+                to="/download/android"
+                className="rounded-md border border-border bg-surface px-3 py-2.5 transition-colors hover:bg-canvas"
+              >
+                <div className="text-[12px] font-semibold text-text">Aplikasi Android</div>
+                <div className="mt-0.5 text-[10.5px] leading-snug text-muted">Untuk ujian lewat ponsel</div>
+              </Link>
+            </div>
 
             {guestLink && (
               <p className="mt-5 text-center text-sm text-muted animate-rise rise-3">{guestLink}</p>

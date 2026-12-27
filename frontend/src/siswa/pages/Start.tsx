@@ -11,7 +11,7 @@ import {
   startExam, toEpochMs, verifySupervisorCode, type SupervisorVerification,
 } from '../lib/student-api'
 import { isMobileBrowser, isNativeAndroidApp, openNativeDeviceCheck, readNativeDeviceStatus } from '../lib/device-bridge'
-import { fmtDateTime, getProfile, lastExamToken } from '../lib/util'
+import { fmtDateTime, genderLabel, getProfile, lastExamToken } from '../lib/util'
 import { examErrorCode, examErrorMessage } from '../lib/exam-errors'
 import { studentExamRuleItems as ruleItems } from '../lib/examRules'
 import { preloadStudentMedia } from '../lib/student-media'
@@ -313,6 +313,13 @@ export default function Start() {
       titleIcon={<IconExam size={17} />}
       width="lg"
     >
+      {/* langkah verifikasi ala portal UO-UT */}
+      <div className="mb-4 flex items-center gap-2 text-[11px]" aria-label="Langkah mulai ujian">
+        <StepBadge n={1} label="Kode Pengawas" active={step === 'code'} done={step === 'identity'} />
+        <span aria-hidden className={`h-px flex-1 ${step === 'identity' ? 'bg-primary' : 'bg-border'}`} />
+        <StepBadge n={2} label="Data Peserta & Tata Tertib" active={step === 'identity'} done={false} />
+      </div>
+
       {!online && (
         <div role="status" className="mb-4 flex items-start gap-2 rounded-md border border-warn-line bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
           <IconWifiOff size={16} className="mt-0.5 shrink-0" aria-hidden />
@@ -442,6 +449,7 @@ export default function Start() {
                 <MetaRow label="Kode Username" value={v.student.username || '—'} mono />
                 <MetaRow label="NIS" value={v.student.nis || '—'} mono />
                 <MetaRow label="Kode Siswa" value={v.student.student_code || '—'} mono />
+                <MetaRow label="Jenis Kelamin" value={genderLabel(v.student.gender)} />
                 <MetaRow label="Kelas" value={v.student.class_name || '—'} />
               </dl>
             </Panel>
@@ -450,6 +458,7 @@ export default function Start() {
               <h2 className="text-base font-bold leading-snug">{v.exam.name}</h2>
               <p className="mt-0.5 text-xs text-muted">{v.exam.subject_name}</p>
               <dl className="mt-3">
+                <MetaRow label="Kode ujian" value={v.exam.exam_code || '—'} mono />
                 <MetaRow label="Jadwal buka" value={fmtDateTime(v.exam.open_at)} />
                 <MetaRow label="Jadwal tutup" value={fmtDateTime(v.exam.close_at)} />
                 <MetaRow label="Durasi pengerjaan" value={`${v.exam.duration_minutes} menit`} mono />
@@ -637,5 +646,21 @@ export default function Start() {
         <IconStudents size={13} /> Butuh bantuan? Hubungi pengawas atau guru mata pelajaran.
       </p>
     </SiswaLayout>
+  )
+}
+
+function StepBadge({ n, label, active, done }: { n: number; label: string; active: boolean; done: boolean }) {
+  const tone = done
+    ? 'border-success-line bg-success-soft text-success'
+    : active
+      ? 'border-primary-line bg-primary-soft text-primary'
+      : 'border-border bg-surface text-muted'
+  return (
+    <span className="inline-flex min-w-0 items-center gap-1.5">
+      <span className={`mono flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${tone}`}>
+        {done ? <IconCheck size={11} aria-hidden /> : n}
+      </span>
+      <span className={`truncate font-semibold ${active || done ? 'text-text' : 'text-muted'}`}>{label}</span>
+    </span>
   )
 }
