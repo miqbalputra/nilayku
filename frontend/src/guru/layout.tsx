@@ -300,34 +300,34 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
   return (
     <div className="min-h-dvh bg-bg lg:flex">
       {/* ================= SIDEBAR DESKTOP ================= */}
-      <aside className="sticky top-0 hidden h-dvh w-[244px] shrink-0 flex-col border-r border-border bg-surface lg:flex">
-        <div className="flex items-center gap-2.5 border-b border-border px-4 py-3.5">
-          <LogoMark size={30} />
-          <div className="min-w-0">
-            <div className="text-[15px] font-bold leading-tight tracking-tight">Nilayku</div>
-            <div className="text-[11px] text-muted">Ujian tenang, nilai jelas.</div>
+      <aside className="side-nav sticky top-0 hidden h-dvh w-[252px] shrink-0 flex-col lg:flex">
+        <div className="flex items-center gap-2.5 border-b border-ink-line px-4 py-4">
+          <LogoMark size={32} />
+          <div className="min-w-0 flex-1">
+            <div className="text-[15px] font-bold leading-tight tracking-tight text-ink-fg">Nilayku</div>
+            <div className="mt-0.5 truncate text-[10px] tracking-[0.02em] text-ink-muted">Ujian tenang, nilai jelas.</div>
           </div>
         </div>
 
-        <nav className="flex-1 space-y-4 overflow-y-auto px-2.5 py-3.5" aria-label="Navigasi utama">
+        <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-4" aria-label="Navigasi utama">
           {NAV_GROUPS.map(group => (
             <div key={group.label}>
-              <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-muted">{group.label}</div>
-              <div className="space-y-0.5">
+              <div className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">{group.label}</div>
+              <div className="space-y-1">
                 {group.items.map(item => (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     end={item.to === '/reports'}
                     className={({ isActive }) =>
-                      `flex min-h-11 items-center gap-2.5 rounded-md border px-2.5 text-sm transition-colors ${
+                      `flex min-h-11 items-center gap-2.5 rounded-lg border px-2.5 text-sm transition-all ${
                         isActive
-                          ? 'border-primary-line bg-primary-soft font-semibold text-primary'
-                          : 'border-transparent text-muted hover:bg-canvas hover:text-text'
+                          ? 'border-white/10 bg-white/10 font-semibold text-white'
+                          : 'border-transparent text-ink-muted hover:bg-white/10 hover:text-white'
                       }`
                     }
                   >
-                    <span aria-hidden className="flex w-5 justify-center"><item.Ico size={17} /></span>
+                    <span aria-hidden className="flex w-5 justify-center opacity-90"><item.Ico size={17} /></span>
                     <span className="truncate">{item.label}</span>
                   </NavLink>
                 ))}
@@ -336,16 +336,22 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
           ))}
         </nav>
 
-        <div className="border-t border-border p-2.5">
-          <div className="flex items-center gap-2.5 rounded-md px-1.5 py-2">
-            <span aria-hidden className="mono flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-ink text-[11px] font-bold text-ink-fg">
+        <div className="border-t border-ink-line p-3">
+          <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-2">
+            <span aria-hidden className="mono flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-primary text-[11px] font-bold text-white shadow-sm">
               {initials}
             </span>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[13px] font-semibold leading-tight">{name}</div>
-              <div className="truncate text-[11px] text-muted">{roleLabel}</div>
+              <div className="truncate text-[13px] font-semibold leading-tight text-ink-fg">{name}</div>
+              <div className="truncate text-[11px] text-ink-muted">{roleLabel}</div>
             </div>
-            <button type="button" onClick={onLogout} title="Keluar" aria-label="Keluar" className="btn-quiet h-11 w-11 !p-0">
+            <button
+              type="button"
+              onClick={onLogout}
+              title="Keluar"
+              aria-label="Keluar"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/10 hover:text-white"
+            >
               <IconLogout size={16} />
             </button>
           </div>
@@ -353,19 +359,19 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
       </aside>
 
       {/* ================= AREA KONTEN ================= */}
-      <div className="min-w-0 flex-1 pb-[68px] lg:pb-0">
-        <header className="sticky top-0 z-30 border-b border-border bg-surface">
+      <div className="min-w-0 flex-1 pb-[72px] lg:pb-0">
+        <header className="topbar-glass sticky top-0 z-30 border-b border-border shadow-xs">
           <div className="flex h-14 items-center gap-2 px-3 sm:px-5">
             <div className="flex min-w-0 flex-1 items-center gap-2">
-              <span className="hidden text-xs text-muted sm:inline">Nilayku</span>
-              <span aria-hidden className="hidden text-muted sm:inline">/</span>
-              <div className="truncate text-sm font-semibold sm:text-[15px]">{title}</div>
+              <span className="hidden text-[11px] font-semibold uppercase tracking-[0.12em] text-muted sm:inline">Nilayku</span>
+              <span aria-hidden className="hidden text-border-strong sm:inline">/</span>
+              <div className="truncate text-[15px] font-semibold tracking-tight">{title}</div>
             </div>
-            <span className="hidden max-w-40 truncate text-xs text-muted md:inline">{name}</span>
+            <span className="hidden max-w-40 truncate rounded-full border border-border bg-canvas px-2.5 py-1 text-[11px] font-medium text-muted md:inline">{name}</span>
             <button
               type="button"
               onClick={() => palette.setOpen(true)}
-              className="btn-quiet flex h-11 min-w-11 items-center gap-2 !px-2.5 text-xs text-muted"
+              className="inline-flex h-10 min-w-10 items-center gap-2 rounded-lg border border-border bg-surface px-2.5 text-xs text-muted shadow-xs transition-colors hover:border-border-strong hover:text-text"
               title="Navigasi cepat (Ctrl+K)"
             >
               <IconSearch size={15} aria-hidden />
@@ -386,14 +392,14 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
             </button>
           </div>
         </header>
-        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1240px] px-3 py-4 outline-none sm:px-5 sm:py-5 lg:px-7 lg:py-6">
+        <main id="main-content" tabIndex={-1} className="page-enter mx-auto w-full max-w-[1240px] px-3 py-4 outline-none sm:px-5 sm:py-5 lg:px-7 lg:py-6">
           <Outlet />
         </main>
       </div>
 
       {/* ================= BOTTOM NAV MOBILE ================= */}
       <nav
-        className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-surface lg:hidden"
+        className="topbar-glass safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-border shadow-[0_-8px_24px_-16px_rgba(11,27,51,0.35)] lg:hidden"
         aria-label="Menu utama"
       >
         {MOBILE_NAV.map(item => (
@@ -401,8 +407,10 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 px-1 py-1.5 text-center text-[11px] leading-tight ${
-                isActive ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted'
+              `flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 px-1 py-1.5 text-center text-[11px] leading-tight transition-colors ${
+                isActive
+                  ? 'border-primary bg-primary-soft/60 font-semibold text-primary'
+                  : 'border-transparent text-muted'
               }`
             }
           >
@@ -415,8 +423,10 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
           onClick={() => setMoreOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
-          className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 px-1 py-1.5 text-center text-[11px] leading-tight ${
-            moreActive ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted'
+          className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 border-t-2 px-1 py-1.5 text-center text-[11px] leading-tight transition-colors ${
+            moreActive
+              ? 'border-primary bg-primary-soft/60 font-semibold text-primary'
+              : 'border-transparent text-muted'
           }`}
         >
           <span aria-hidden><IconDots size={20} /></span>

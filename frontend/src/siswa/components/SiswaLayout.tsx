@@ -104,7 +104,7 @@ export function SiswaLayout({
         </div>
       </header>
 
-      <main className={`mx-auto w-full ${max} flex-1 px-4 py-4 pb-10 sm:py-5`}>{children}</main>
+      <main className={`page-enter mx-auto w-full ${max} flex-1 px-4 py-4 pb-10 sm:py-5`}>{children}</main>
 
       <footer className="border-t border-border bg-surface">
         <div className={`mx-auto flex w-full ${max} flex-col gap-1 px-4 py-3 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between`}>

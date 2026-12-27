@@ -52,7 +52,7 @@ export default defineConfig({
         lang: 'id',
         start_url: '/s/login',
         scope: '/s/',
-        theme_color: '#1957bb',
+        theme_color: '#0a1a30',
         background_color: '#f9fafb',
         display: 'standalone',
         orientation: 'portrait',

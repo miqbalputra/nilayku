@@ -32,20 +32,20 @@ export function PageHeader({
   eyebrow?: string
 }) {
   return (
-    <div className="mb-5 flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0 flex items-start gap-3">
+    <div className="mb-6 flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0 flex items-start gap-3.5">
         {icon && (
           <span
             aria-hidden
-            className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-primary"
+            className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-line bg-primary-soft text-primary shadow-xs"
           >
             {icon}
           </span>
         )}
         <div className="min-w-0">
-          {eyebrow && <div className="section-label mb-0.5">{eyebrow}</div>}
-          <h1 className="truncate text-lg font-bold leading-tight tracking-tight sm:text-xl">{title}</h1>
-          {desc && <p className="mt-1 text-sm text-muted">{desc}</p>}
+          {eyebrow && <div className="section-label mb-1 text-primary">{eyebrow}</div>}
+          <h1 className="truncate text-xl font-bold leading-tight tracking-[-0.02em] sm:text-2xl">{title}</h1>
+          {desc && <p className="mt-1 text-[13px] leading-relaxed text-muted">{desc}</p>}
         </div>
       </div>
       {action && (
@@ -143,22 +143,30 @@ export function StatCard({
     warn: 'bg-warn-soft text-warn border-warn-line',
     danger: 'bg-danger-soft text-danger border-danger-line',
   }
+  const accent: Record<string, string> = {
+    default: 'bg-border-strong',
+    primary: 'bg-primary',
+    success: 'bg-success',
+    warn: 'bg-warn',
+    danger: 'bg-danger',
+  }
   return (
-    <div className="card !p-0 overflow-hidden">
-      <div className="flex items-start justify-between gap-2 px-3.5 pt-3">
+    <div className="card relative !p-0 overflow-hidden">
+      <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${accent[tone]}`} />
+      <div className="flex items-start justify-between gap-2 px-4 pt-3.5">
         <div className="section-label leading-tight">{label}</div>
         <div className="flex items-center gap-1.5">
           {action}
           {icon && (
-            <span aria-hidden className={`flex h-7 w-7 items-center justify-center rounded-md border ${tile[tone]}`}>
+            <span aria-hidden className={`flex h-9 w-9 items-center justify-center rounded-xl border ${tile[tone]}`}>
               {icon}
             </span>
           )}
         </div>
       </div>
-      <div className="px-3.5 pb-3 pt-1.5">
-        <div className="mono truncate text-2xl font-bold leading-none tracking-tight">{value}</div>
-        {hint && <div className="mt-1.5 truncate text-xs text-muted">{hint}</div>}
+      <div className="px-4 pb-4 pt-2">
+        <div className="mono truncate text-[28px] font-bold leading-none tracking-[-0.03em]">{value}</div>
+        {hint && <div className="mt-2 truncate text-[11.5px] text-muted">{hint}</div>}
       </div>
     </div>
   )
@@ -169,7 +177,7 @@ export function StatCard({
 export function EmptyState({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2 px-4 py-9 text-center">
-      <div className="mb-0.5 flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-canvas text-muted">
+      <div className="mb-0.5 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-line bg-primary-soft text-primary">
         {icon ?? <IconEmpty size={20} />}
       </div>
       <div className="text-sm font-semibold">{title}</div>
