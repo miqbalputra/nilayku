@@ -11,18 +11,19 @@ import {
   startExam, toEpochMs, verifySupervisorCode, type SupervisorVerification,
 } from '../lib/student-api'
 import { isMobileBrowser, isNativeAndroidApp, openNativeDeviceCheck, readNativeDeviceStatus } from '../lib/device-bridge'
-import { fmtDateTime, genderLabel, getProfile, lastExamToken } from '../lib/util'
+import { fmtDateTime, getProfile, lastExamToken } from '../lib/util'
 import { examErrorCode, examErrorMessage } from '../lib/exam-errors'
 import { studentExamRuleItems as ruleItems } from '../lib/examRules'
 import { preloadStudentMedia } from '../lib/student-media'
 import { SiswaLayout, Panel, MetaRow, TextField } from '../components/SiswaLayout'
+import { ParticipantIdentityCard } from '../components/ParticipantIdentityCard'
 import { toast } from '@/components/toast'
 import { trackEvent } from '@/lib/telemetry'
 import {
   IconAlertCircle, IconCheck, IconClipboard, IconExam, IconInfo, IconKey,
   IconMonitor, IconShield, IconStudents, IconWarn, IconWifi, IconWifiOff,
 } from '@/components/icons'
-import type { AttemptRecord, AttemptPackage, FetchedQuestion } from '../types'
+import type { AttemptRecord, AttemptPackage, FetchedQuestion, StudentProfile } from '../types'
 
 type LoadStage = 'idle' | 'server' | 'save' | 'done'
 const STAGE_PCT: Record<LoadStage, number> = { idle: 0, server: 12, save: 65, done: 100 }
@@ -305,6 +306,20 @@ export default function Start() {
   const examSubject = verification?.exam.subject_name ?? String(detail?.subject_name ?? 'Mata pelajaran')
   const verifying = verifyBusy
   const v = verification
+  const identityProfile: StudentProfile | null = v ? {
+    id: v.student.id,
+    name: v.student.name,
+    username: v.student.username,
+    nis: v.student.nis,
+    student_code: v.student.student_code,
+    gender: v.student.gender,
+    class_id: v.student.class_id,
+    class_name: v.student.class_name,
+    photo_url: v.student.photo_url,
+    birth_place: v.student.birth_place,
+    birth_date: v.student.birth_date,
+    school_name: v.student.school_name,
+  } : null
 
   return (
     <SiswaLayout
@@ -430,29 +445,13 @@ export default function Start() {
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div className="space-y-4">
-            <Panel title="Identitas Peserta" icon={<IconStudents size={15} />}>
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="mono flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary"
-                >
-                  {v.student.name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join('').toUpperCase() || 'S'}
-                </span>
-                <div className="min-w-0">
-                  <h2 className="truncate text-lg font-bold leading-snug">{v.student.name}</h2>
-                  <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-success">
-                    <IconCheck size={13} /> Kode Pengawas terverifikasi
-                  </p>
-                </div>
-              </div>
-              <dl className="mt-3">
-                <MetaRow label="Kode Username" value={v.student.username || '—'} mono />
-                <MetaRow label="NIS" value={v.student.nis || '—'} mono />
-                <MetaRow label="Kode Siswa" value={v.student.student_code || '—'} mono />
-                <MetaRow label="Jenis Kelamin" value={genderLabel(v.student.gender)} />
-                <MetaRow label="Kelas" value={v.student.class_name || '—'} />
-              </dl>
-            </Panel>
+            {identityProfile && (
+              <ParticipantIdentityCard
+                profile={identityProfile}
+                title="Identitas Peserta"
+                badge="Kode Pengawas terverifikasi"
+              />
+            )}
 
             <Panel title="Ujian" icon={<IconClipboard size={15} />}>
               <h2 className="text-base font-bold leading-snug">{v.exam.name}</h2>

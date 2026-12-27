@@ -47,6 +47,10 @@ function AkunForm() {
         gender: r.student?.gender,
         class_id: r.student?.class_id,
         class_name: r.student?.class_name,
+        photo_url: r.student?.photo_url,
+        birth_place: r.student?.birth_place,
+        birth_date: r.student?.birth_date,
+        school_name: r.student?.school_name,
         isGuest: false,
       })
       nav('/s/identity', { replace: true })

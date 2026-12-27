@@ -379,7 +379,9 @@ export default function Done() {
             <dl className="mt-3">
               <MetaRow label={COPY.student.statusTitle} value={studentAnswerLabel(answerState)} />
               <MetaRow label="Peserta" value={profile.name} />
+              {profile.username && <MetaRow label="Kode Username" value={profile.username} mono />}
               {profile.class_name && <MetaRow label="Kelas" value={profile.class_name} />}
+              {profile.school_name && <MetaRow label="Asal Sekolah" value={profile.school_name} />}
               <MetaRow label="Nama ujian" value={examName} />
               <MetaRow label="Kode ujian" value={examCode} mono />
               {res?.submitted_at && <MetaRow label="Waktu dikirim" value={fmtDateTime(res.submitted_at)} />}

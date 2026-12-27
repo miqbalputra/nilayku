@@ -58,10 +58,17 @@ Nilayku mempertahankan brand Slate + Precision Blue dan alur yang sudah ada
 (login username/password → konfirmasi data peserta → daftar ujian → Kode Pengawas →
 identitas & tata tertib → ujian). Pola UT yang diadopsi di seluruh layar siswa:
 
+- **Halaman awal (`/`)**: pemilihan **Portal Siswa** dan **Portal Guru & Admin**,
+  mengikuti semangat halaman awal UO-UT dengan tile menu dan tautan cepat
+  **Simulasi Ujian**, **Panduan & Tata Tertib**, serta **Aplikasi Android**.
+- **Simulasi Ujian (`/simulasi`)**: latihan publik client-side tanpa login/backend
+  dan tanpa pencatatan — intro, timer, soal contoh, navigasi, Riwayat Jawaban,
+  konfirmasi selesai, hasil + pembahasan, dan ulangi simulasi.
 - **Login / AuthPortal**: badge "Portal Ujian Siswa", judul dan petunjuk login,
-  serta tile cepat **Panduan Ujian** dan **Aplikasi Android**.
-- **Konfirmasi Data Peserta (`/s/identity`)**: data diri otomatis dari respons login
-  (nama, username, NIS, kode siswa, jenis kelamin, kelas).
+  serta tile cepat **Simulasi Ujian**, **Panduan Ujian**, dan **Aplikasi Android**.
+- **Konfirmasi Data Peserta (`/s/identity`)**: data diri lengkap otomatis dari
+  respons login + `GET /student/me/profile` (foto, nama, username, NIS, kode siswa,
+  jenis kelamin, tempat/tanggal lahir, kelas, asal sekolah).
 - **Daftar Ujian (`/s/exams`)**: strip identitas peserta + kelas/username/NIS dan
   tautan ke data peserta; ringkasan status dan daftar ujian tetap seperti semula.
 - **Mulai Ujian (`/s/exams/:id/start`)**: stepper dua langkah (Kode Pengawas →

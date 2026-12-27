@@ -1,11 +1,13 @@
 // Router aplikasi. Halaman di-lazy agar bundle awal tidak memuat seluruh area guru/siswa.
 import { lazy, Suspense, useEffect, type ElementType } from 'react'
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeToggle } from './components/ThemeToggle'
 // Layout guru dimuat lazy agar bundel awal/offline siswa tidak membawa
 // shell staf (CommandPalette, bantuan guru, ikon navigasi) — EF-03.
 const ProtectedLayout = lazy(() => import('./guru/layout'))
 
+const PortalHome = lazy(() => import('./pages/PortalHome'))
+const Simulation = lazy(() => import('./siswa/pages/Simulation'))
 const Login = lazy(() => import('./guru/auth/login'))
 const Register = lazy(() => import('./guru/auth/register'))
 const VerifyEmail = lazy(() => import('./guru/auth/verify-email'))
@@ -51,6 +53,8 @@ function page(Component: ElementType) {
 }
 
 const TITLE_RULES: Array<[RegExp, string]> = [
+  [/^\/$/, 'Portal Ujian'],
+  [/^\/simulasi/, 'Simulasi Ujian'],
   [/^\/login/, 'Masuk Guru'],
   [/^\/verify-email/, 'Verifikasi Email'],
   [/^\/register/, 'Daftar Sekolah'],
@@ -151,7 +155,8 @@ export default function App() {
       <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
       <DocumentTitleAndMain />
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={page(PortalHome)} />
+        <Route path="/simulasi" element={page(Simulation)} />
         <Route path="/login" element={page(Login)} />
         <Route path="/verify-email" element={page(VerifyEmail)} />
         <Route path="/register" element={page(Register)} />

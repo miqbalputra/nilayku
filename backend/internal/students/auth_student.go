@@ -37,6 +37,10 @@ type studentLoginRow struct {
 	ClassName    string
 	StudentCode  string
 	PasswordHash string
+	PhotoURL     string
+	BirthPlace   string
+	BirthDate    string
+	SchoolName   string
 }
 
 func (m *Module) studentRTCookie(value string, maxAge int) *http.Cookie {
@@ -119,7 +123,9 @@ func (m *Module) studentLogin(w http.ResponseWriter, r *http.Request) {
 	resp["student"] = map[string]any{
 		"id": s.ID, "name": s.Name, "student_code": s.StudentCode, "nis": s.NIS,
 		"gender": s.Gender, "username": s.Username, "class_id": s.ClassID,
-		"class_name": s.ClassName, "is_guest": false, "tenant_id": s.TenantID,
+		"class_name": s.ClassName, "photo_url": s.PhotoURL, "birth_place": s.BirthPlace,
+		"birth_date": s.BirthDate, "school_name": s.SchoolName,
+		"is_guest": false, "tenant_id": s.TenantID,
 	}
 	m.setStudentRefreshCookie(w, resp)
 	httpx.OK(w, resp)
@@ -130,7 +136,10 @@ func (m *Module) findStudentCandidates(ctx context.Context, ident string) ([]*st
 	rows, err := m.a.DB.Admin.Query(ctx, `
 		SELECT s.id::text, s.tenant_id::text, s.name, COALESCE(s.nis,''), s.gender,
 		  COALESCE(s.username,''), COALESCE(s.class_id::text,''), s.student_code, s.password_hash,
-		  COALESCE((SELECT c.name FROM classes c WHERE c.id = s.class_id),'')
+		  COALESCE((SELECT c.name FROM classes c WHERE c.id = s.class_id),''),
+		  COALESCE(s.photo_url,''), COALESCE(s.birth_place,''),
+		  COALESCE(to_char(s.birth_date,'YYYY-MM-DD'),''),
+		  COALESCE((SELECT t.name FROM tenants t WHERE t.id = s.tenant_id),'')
 		FROM students s
 		WHERE (s.username = lower($1) OR upper(s.student_code) = upper($1) OR (s.nis IS NOT NULL AND s.nis = $1))
 		  AND s.status='active' AND s.is_guest=false AND s.merged_into_id IS NULL
@@ -147,7 +156,8 @@ func (m *Module) findStudentCandidates(ctx context.Context, ident string) ([]*st
 	for rows.Next() {
 		var s studentLoginRow
 		if err := rows.Scan(&s.ID, &s.TenantID, &s.Name, &s.NIS, &s.Gender,
-			&s.Username, &s.ClassID, &s.StudentCode, &s.PasswordHash, &s.ClassName); err != nil {
+			&s.Username, &s.ClassID, &s.StudentCode, &s.PasswordHash, &s.ClassName,
+			&s.PhotoURL, &s.BirthPlace, &s.BirthDate, &s.SchoolName); err != nil {
 			return nil, err
 		}
 		out = append(out, &s)

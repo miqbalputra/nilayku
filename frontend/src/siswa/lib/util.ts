@@ -50,6 +50,10 @@ export function saveLocalProfile(raw: unknown): void {
       gender: text(o.gender) || undefined,
       class_id: text(o.class_id) || text(o.classId) || undefined,
       class_name: text(o.class_name) || text(o.className) || undefined,
+      photo_url: text(o.photo_url) || text(o.photoUrl) || undefined,
+      birth_place: text(o.birth_place) || text(o.birthPlace) || undefined,
+      birth_date: text(o.birth_date) || text(o.birthDate) || undefined,
+      school_name: text(o.school_name) || text(o.schoolName) || undefined,
       isGuest: Boolean(o.isGuest ?? o.is_guest),
       account_id: getStudentAccountId() || undefined,
     }

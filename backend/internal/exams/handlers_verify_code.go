@@ -26,6 +26,10 @@ type verifyStudentView struct {
 	Gender      string `json:"gender"`
 	ClassID     string `json:"class_id"`
 	ClassName   string `json:"class_name"`
+	PhotoURL    string `json:"photo_url"`
+	BirthPlace  string `json:"birth_place"`
+	BirthDate   string `json:"birth_date"`
+	SchoolName  string `json:"school_name"`
 }
 
 type verifyExamView struct {
@@ -124,12 +128,16 @@ func (m *Module) verifySupervisorCode(w http.ResponseWriter, r *http.Request) {
 		if err := tx.QueryRow(ctx, `
 			SELECT s.id::text, s.name, COALESCE(s.nis,''), COALESCE(s.username,''),
 			       s.student_code, s.gender, s.is_guest, s.class_id::text,
-			       COALESCE(c.name,'')
+			       COALESCE(c.name,''), COALESCE(s.photo_url,''),
+			       COALESCE(s.birth_place,''), COALESCE(to_char(s.birth_date,'YYYY-MM-DD'),''),
+			       COALESCE(t.name,'')
 			FROM students s
 			LEFT JOIN classes c ON c.id = s.class_id
+			LEFT JOIN tenants t ON t.id = s.tenant_id
 			WHERE s.id=$1 AND s.status='active'`, sid).
 			Scan(&stu.ID, &stu.Name, &stu.NIS, &stu.Username,
-				&stu.StudentCode, &stu.Gender, &isGuest, &classID, &stu.ClassName); err != nil {
+				&stu.StudentCode, &stu.Gender, &isGuest, &classID, &stu.ClassName,
+				&stu.PhotoURL, &stu.BirthPlace, &stu.BirthDate, &stu.SchoolName); err != nil {
 			if err == pgx.ErrNoRows {
 				return httpx.NewErr(http.StatusForbidden, "FORBIDDEN", "Peserta tidak aktif")
 			}

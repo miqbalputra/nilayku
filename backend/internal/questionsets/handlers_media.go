@@ -317,13 +317,27 @@ FROM media md WHERE md.tenant_id=$4 AND md.path=$5`
 func authorizeStudentMedia(ctx context.Context, tx pgx.Tx, tenant, rel, studentID string) (string, int64, error) {
 	var isGuest bool
 	var classID *string
+	var photoURL string
 	if err := tx.QueryRow(ctx, `
-		SELECT is_guest, class_id::text FROM students
-		WHERE id=$1 AND status='active'`, studentID).Scan(&isGuest, &classID); err != nil {
+		SELECT is_guest, class_id::text, COALESCE(photo_url,'') FROM students
+		WHERE id=$1 AND status='active'`, studentID).Scan(&isGuest, &classID, &photoURL); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return "", 0, httpx.ErrForbidden
 		}
 		return "", 0, err
+	}
+	// Siswa selalu boleh membaca fotonya sendiri (relasi kepemilikan diverifikasi
+	// lewat student aktif di atas, bukan dari input klien).
+	if photoURL != "" && photoURL == "/api/v1/media/"+rel {
+		var contentType string
+		var size int64
+		if err := tx.QueryRow(ctx, mediaStaffAccessSQL, tenant, rel).Scan(&contentType, &size); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return "", 0, httpx.ErrNotFound
+			}
+			return "", 0, err
+		}
+		return contentType, size, nil
 	}
 	var classArg any
 	if classID != nil {

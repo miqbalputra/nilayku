@@ -55,6 +55,10 @@ export interface LoginResponse {
     nis?: string
     student_code?: string
     gender?: string
+    photo_url?: string
+    birth_place?: string
+    birth_date?: string
+    school_name?: string
     is_guest?: boolean
     tenant_id?: string
     exam_id?: string
@@ -121,6 +125,12 @@ export async function guestLogin(input: GuestLoginInput): Promise<LoginResponse>
   })
 }
 
+/** Profil peserta terautentikasi: GET /student/me/profile. */
+export async function getMyProfile(): Promise<Record<string, unknown> | null> {
+  const raw = await studentRequest<unknown>('/student/me/profile', { scope: 'student' })
+  return unwrapData<Record<string, unknown> | null>(raw)
+}
+
 /** Daftar ujian siswa: GET /student/me/exams. */
 export async function myExams(): Promise<MeExams> {
   const raw = await studentRequest<unknown>('/student/me/exams', { scope: 'student' })
@@ -143,6 +153,10 @@ export interface SupervisorVerification {
     gender: string
     class_id: string
     class_name: string
+    photo_url: string
+    birth_place: string
+    birth_date: string
+    school_name: string
   }
   exam: {
     id: string

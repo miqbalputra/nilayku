@@ -89,6 +89,7 @@ func TestAuthorizeStudentMediaLoadsActiveSIDAndScopesObject(t *testing.T) {
 			return mediaAccessFakeRow{scan: func(dest ...any) error {
 				*(dest[0].(*bool)) = true
 				*(dest[1].(**string)) = nil
+				*(dest[2].(*string)) = ""
 				return nil
 			}}
 		case 2:
@@ -144,6 +145,7 @@ func TestAuthorizeStudentMediaRejectsInactiveUnrelatedAndMissingObject(t *testin
 					return mediaAccessFakeRow{scan: func(dest ...any) error {
 						*(dest[0].(*bool)) = false
 						*(dest[1].(**string)) = nil
+						*(dest[2].(*string)) = ""
 						return nil
 					}}
 				}
@@ -162,5 +164,62 @@ func TestAuthorizeStudentMediaRejectsInactiveUnrelatedAndMissingObject(t *testin
 				t.Fatalf("error=%+v, want status %d", apiErr, tc.wantStatus)
 			}
 		})
+	}
+}
+
+func TestAuthorizeStudentMediaAllowsOwnPhoto(t *testing.T) {
+	queries := 0
+	tx := &mediaAccessFakeTx{queryRow: func(sql string, args ...any) pgx.Row {
+		queries++
+		switch queries {
+		case 1:
+			return mediaAccessFakeRow{scan: func(dest ...any) error {
+				*(dest[0].(*bool)) = false
+				*(dest[1].(**string)) = nil
+				*(dest[2].(*string)) = "/api/v1/media/" + mediaTestRel
+				return nil
+			}}
+		case 2:
+			if sql != mediaStaffAccessSQL || len(args) != 2 || args[0] != mediaTestTenantID || args[1] != mediaTestRel {
+				t.Errorf("query foto sendiri salah: %s %#v", sql, args)
+			}
+			return mediaAccessFakeRow{scan: func(dest ...any) error {
+				*(dest[0].(*string)) = "image/png"
+				*(dest[1].(*int64)) = 24
+				return nil
+			}}
+		default:
+			t.Errorf("query tambahan: %s", sql)
+			return mediaAccessFakeRow{}
+		}
+	}}
+	contentType, size, err := authorizeStudentMedia(context.Background(), tx, mediaTestTenantID, mediaTestRel, mediaTestStudentID)
+	if err != nil || contentType != "image/png" || size != 24 || queries != 2 {
+		t.Fatalf("authorize=%q/%d/%v queries=%d", contentType, size, err, queries)
+	}
+}
+
+func TestAuthorizeStudentMediaRejectsOtherStudentPhoto(t *testing.T) {
+	queries := 0
+	tx := &mediaAccessFakeTx{queryRow: func(sql string, args ...any) pgx.Row {
+		queries++
+		if queries == 1 {
+			return mediaAccessFakeRow{scan: func(dest ...any) error {
+				*(dest[0].(*bool)) = false
+				*(dest[1].(**string)) = nil
+				*(dest[2].(*string)) = "/api/v1/media/" + mediaTestTenantID + "/other.png"
+				return nil
+			}}
+		}
+		return mediaAccessFakeRow{scan: func(dest ...any) error {
+			*(dest[0].(*string)) = "image/png"
+			*(dest[1].(*int64)) = 12
+			*(dest[2].(*bool)) = false
+			return nil
+		}}
+	}}
+	_, _, err := authorizeStudentMedia(context.Background(), tx, mediaTestTenantID, mediaTestRel, mediaTestStudentID)
+	if apiErr := mediaAccessAPIError(t, err); apiErr.Status != http.StatusForbidden {
+		t.Fatalf("foto siswa lain harus ditolak, dapat %+v", apiErr)
 	}
 }

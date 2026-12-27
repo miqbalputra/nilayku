@@ -11,6 +11,7 @@ import {
 } from '../lib/sync'
 import { recoverSubmit } from '../lib/submit-recovery'
 import { SiswaLayout, Panel } from '../components/SiswaLayout'
+import { ParticipantIdentityStrip } from '../components/ParticipantIdentityCard'
 import { toast } from '@/components/toast'
 import { IconCheck, IconClipboard, IconFlag, IconWarn, IconWifi, IconWifiOff } from '@/components/icons'
 import type { AttemptRecord, FetchedQuestion } from '../types'
@@ -253,7 +254,6 @@ export default function Review() {
   const total = rec.questions.length
   const pct = total ? Math.round((answered / total) * 100) : 0
   const profile = getProfile()
-  const initials = profile.name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join('').toUpperCase() || 'S'
 
   return (
     <SiswaLayout
@@ -263,29 +263,7 @@ export default function Review() {
       width="md"
     >
       <div className="space-y-4">
-        <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-xs">
-          <span
-            aria-hidden
-            className="mono flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary"
-          >
-            {initials}
-          </span>
-          <div className="min-w-0">
-            <div className="truncate text-sm font-bold leading-tight">{profile.name}</div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted">
-              {profile.isGuest ? (
-                <span>Peserta tamu</span>
-              ) : (
-                <>
-                  {(profile.username || profile.sid) && (
-                    <span>Username <b className="mono text-text">{profile.username || profile.sid}</b></span>
-                  )}
-                  {profile.class_name && <span>Kelas <b className="text-text">{profile.class_name}</b></span>}
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+        <ParticipantIdentityStrip profile={profile} />
 
         <Panel title="Status Pengerjaan" icon={<IconClipboard size={15} />}>
           <div className="grid grid-cols-3 gap-2">

@@ -183,6 +183,13 @@ export function AuthPortal({
 
             <div className="mt-5 grid grid-cols-2 gap-2 animate-rise rise-3">
               <Link
+                to="/simulasi"
+                className="col-span-2 rounded-md border border-primary-line bg-primary-soft px-3 py-2.5 transition-colors hover:bg-primary-soft/80"
+              >
+                <div className="text-[12px] font-semibold text-primary">Simulasi Ujian</div>
+                <div className="mt-0.5 text-[10.5px] leading-snug text-muted">Coba alur ujian tanpa dicatat</div>
+              </Link>
+              <Link
                 to="/help"
                 className="rounded-md border border-border bg-surface px-3 py-2.5 transition-colors hover:bg-canvas"
               >

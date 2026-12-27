@@ -143,6 +143,10 @@ export interface StudentProfile {
   gender?: string
   class_id?: string
   class_name?: string
+  photo_url?: string
+  birth_place?: string
+  birth_date?: string
+  school_name?: string
   isGuest?: boolean
 }
 

@@ -6,6 +6,7 @@ import { errMessage, fmtDateTime, getProfile } from '../lib/util'
 import { myExams } from '../lib/student-api'
 import { useStudentQuery } from '../lib/useStudentData'
 import { SiswaLayout, Panel, EmptyState } from '../components/SiswaLayout'
+import { ParticipantIdentityStrip } from '../components/ParticipantIdentityCard'
 import { Tabs } from '@/guru/ui'
 import {
   IconCheck, IconClock, IconExam, IconPlay, IconRight, IconSearch,
@@ -21,7 +22,6 @@ export default function Dashboard() {
   const [subject, setSubject] = useState('')
   const [tab, setTab] = useState<'all' | 'open' | 'upcoming' | 'done'>('all')
   const profile = getProfile()
-  const initials = profile.name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join('').toUpperCase() || 'S'
   const exams = useStudentQuery(['me', 'exams'], myExams, { staleTime: 15_000, refetchInterval: 30_000 })
   const data: Bucket = exams.data
     ? { open: exams.data.open ?? [], upcoming: exams.data.upcoming ?? [], done: exams.data.done ?? [] }
@@ -52,34 +52,15 @@ export default function Dashboard() {
   return (
     <SiswaLayout title="Ayo Ujian" subtitle="Daftar ujian yang ditugaskan untukmu" width="lg" titleIcon={<IconExam size={17} />}>
       {/* identitas peserta ala portal ujian */}
-      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-border bg-surface p-3 shadow-xs sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <span
-            aria-hidden
-            className="mono flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary"
-          >
-            {initials}
-          </span>
-          <div className="min-w-0">
-            <div className="truncate text-sm font-bold leading-tight">{profile.name}</div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted">
-              {profile.isGuest ? (
-                <span>Peserta tamu</span>
-              ) : (
-                <>
-                  {profile.username && <span>Username <b className="mono text-text">{profile.username}</b></span>}
-                  {profile.nis && profile.nis !== profile.username && <span>NIS <b className="mono text-text">{profile.nis}</b></span>}
-                  {profile.class_name && <span>Kelas <b className="text-text">{profile.class_name}</b></span>}
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-        {!profile.isGuest && (
-          <Link to="/s/identity" className="btn-ghost btn-sm shrink-0 justify-center">
-            <IconStudents size={14} /> Lihat Data Peserta
-          </Link>
-        )}
+      <div className="mb-4">
+        <ParticipantIdentityStrip
+          profile={profile}
+          action={!profile.isGuest ? (
+            <Link to="/s/identity" className="btn-ghost btn-sm justify-center">
+              <IconStudents size={14} /> <span className="hidden sm:inline">Lihat Data Peserta</span>
+            </Link>
+          ) : undefined}
+        />
       </div>
 
       {/* ringkasan status */}

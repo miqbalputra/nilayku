@@ -121,6 +121,7 @@ func (m *Module) Routes(r chi.Router) {
 
 		r.Get("/me/exams", m.myExams)
 		r.Get("/me/history", m.myHistory)
+		r.Get("/me/profile", m.myProfile)
 		r.Post("/device-readiness", m.reportDeviceReadiness)
 		r.Post("/exams/{examID}/verify-supervisor-code", m.verifySupervisorCode)
 		r.Post("/exams/{examID}/start", m.studentStart)
