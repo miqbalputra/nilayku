@@ -212,9 +212,14 @@ export function AuthPortal({
               <p className="mt-5 text-center text-sm text-muted animate-rise rise-3">{footer}</p>
             )}
 
-            <p className="mt-8 flex items-center gap-1.5 text-[11px] text-muted">
-              <IconInfo size={13} />
-              Butuh bantuan? Angkat tangan — pengawas siap membantu.
+            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <IconInfo size={13} />
+                Butuh bantuan? Angkat tangan — pengawas siap membantu.
+              </span>
+              <Link to="/privacy" className="font-medium text-muted hover:text-primary hover:underline">
+                Kebijakan Privasi
+              </Link>
             </p>
           </div>
         </section>

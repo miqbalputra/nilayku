@@ -1,0 +1,74 @@
+groups:
+  - name: nilayku-security
+    rules:
+      - alert: NilaykuAuthFailureSpike
+        expr: sum(rate(nilayku_http_requests_total{status=~"401|403"}[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          service: nilayku-api
+        annotations:
+          summary: "Lonjakan respons 401/403 pada API Nilayku"
+          description: "Rata-rata >1 respons auth gagal/ditolak per detik selama 5 menit. Periksa percobaan login brute force, token tidak valid, atau perubahan izin."
+
+      - alert: NilaykuRateLimitedSpike
+        expr: sum(rate(nilayku_http_requests_total{status="429"}[5m])) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          service: nilayku-api
+        annotations:
+          summary: "Banyak request terkena rate limit"
+          description: "Rata-rata >0.5 respons 429 per detik selama 5 menit. Periksa serangan atau ambang rate limit yang terlalu ketat."
+
+      - alert: NilaykuServerErrorRate
+        expr: sum(rate(nilayku_http_requests_total{status=~"5.."}[5m])) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+          service: nilayku-api
+        annotations:
+          summary: "Error 5xx pada API Nilayku"
+          description: "API mengembalikan error server. Periksa log API, koneksi database, dan kesiapan layanan."
+
+      - alert: NilaykuDBPoolPressure
+        expr: max by (pool) (nilayku_db_pool_acquired_conns / nilayku_db_pool_max_conns) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          service: nilayku-api
+        annotations:
+          summary: "Koneksi pool database hampir penuh"
+          description: "Pemakaian koneksi pool >85% selama 5 menit. Periksa query lambat atau lonjakan trafik."
+
+      - alert: NilaykuDBPoolWait
+        expr: increase(nilayku_db_pool_empty_acquire_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          service: nilayku-api
+        annotations:
+          summary: "Antrean acquire koneksi database meningkat"
+          description: "Lebih dari 10 acquire harus menunggu koneksi kosong dalam 5 menit."
+
+  - name: nilayku-platform
+    rules:
+      - alert: NilaykuServiceDown
+        expr: up{job=~".*nilayku.*"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          service: nilayku
+        annotations:
+          summary: "Target Nilayku tidak dapat di-scrape"
+          description: "Pastikan layanan nilayku-api/webserve/worker berjalan dan endpoint health/ready merespons."
+
+      - alert: NilaykuBackupStale
+        expr: time() - nilayku_backup_last_success_timestamp_seconds > 90000
+        for: 10m
+        labels:
+          severity: critical
+          service: nilayku-backup
+        annotations:
+          summary: "Backup Nilayku tidak sukses >25 jam"
+          description: "Periksa unit nilayku-backup dan log backup; jalankan backup manual bila perlu."

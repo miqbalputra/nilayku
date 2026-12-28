@@ -213,7 +213,10 @@ export default function PortalHome() {
       <footer className="border-t border-border bg-surface/80">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-4 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>Nilayku — Ujian tenang, nilai jelas.</span>
-          <span>Portal Ujian Siswa &amp; Sekolah</span>
+          <span className="flex items-center gap-3">
+            <span>Portal Ujian Siswa &amp; Sekolah</span>
+            <Link to="/privacy" className="font-medium text-muted hover:text-primary hover:underline">Kebijakan Privasi</Link>
+          </span>
         </div>
       </footer>
     </div>

@@ -83,9 +83,28 @@ dan risiko sisa yang harus ditangani operator.
   `401` untuk 20 request pertama lalu `429` untuk sisanya.
 - **Konfigurasi Traefik** disimpan sebagai template di
   `deploy/traefik-nilayku.yaml`.
-- **Alerting & runbook:** lihat `docs/SECURITY_RUNBOOK.md`; pengiriman alert ke
-  kanal nyata (webhook/SIEM) tetap perlu diisi operator karena nilai
-  `WATCH_WEBHOOK_URL`/`METRICS_TOKEN` belum dikonfigurasi di preview.
+- **Alerting & runbook:** `METRICS_TOKEN` sudah dikonfigurasi di API preview
+  (`/metrics` loopback: 401 tanpa token, 200 dengan token), aturan Prometheus
+  tersedia di `deploy/prometheus/nilayku-alerts.yml`, dan runbook ada di
+  `docs/SECURITY_RUNBOOK.md`. Pengiriman alert ke kanal nyata tetap perlu
+  mengisi `WATCH_WEBHOOK_URL`/scraper Prometheus operator.
+- **Backup restore drill:** dump `nilayku-20261227.sql.gz` berhasil direstore
+  ke database terisolasi dan tabel inti terverifikasi; bukti ada di
+  `docs/BACKUP_RESTORE_DRILL_2026-12-28.md`.
+- **Systemd non-root:** layanan preview `nilayku-api`, `nilayku-webserve`, dan
+  `nilayku-worker` dijalankan sebagai user sistem `nilayku` dengan sandbox
+  systemd (`ProtectSystem=strict`, `ProtectHome=true`, `NoNewPrivileges`,
+  `PrivateTmp`, `UMask=0077`).
+- **Privasi & onboarding:** halaman publik Kebijakan Privasi ditambahkan di
+  `/privacy`, tautan consent di registrasi/login/portal, serta panduan
+  onboarding & checklist hari-H di `docs/PANDUAN_ONBOARDING_SEKOLAH.md` dan
+  `docs/CHECKLIST_HARI_H.md`.
+- **Dependabot:** konfigurasi pembaruan otomatis dependency ada di
+  `.github/dependabot.yml`.
+- **Pengingat 2FA admin:** `/auth/me` kini mengembalikan `totp_enabled`; layout
+  guru menampilkan banner peringatan + tautan aktivasi 2FA untuk owner/admin
+  yang belum mengaktifkannya (enforcement login penuh tetap backlog P1 agar
+  proses enrolment tidak terkunci).
 
 ## Risiko sisa yang belum bisa ditutup dari kode saja
 

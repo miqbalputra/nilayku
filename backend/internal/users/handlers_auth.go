@@ -750,12 +750,13 @@ func (m *Module) me(w http.ResponseWriter, r *http.Request) {
 	var id, name, email, phone, role, status string
 	var verifiedAt *time.Time
 	var tenantName, tenantLevel, tz *string
+	var totpEnabled bool
 	err := m.a.DB.Admin.QueryRow(r.Context(), `
 		SELECT u.id, u.name, u.email, COALESCE(u.phone,''), u.role, u.status, u.email_verified_at,
-			t.name, t.school_level, t.timezone
+			u.totp_enabled, t.name, t.school_level, t.timezone
 		FROM users u LEFT JOIN tenants t ON t.id = u.tenant_id
 		WHERE u.id=$1`, c.UserID).
-		Scan(&id, &name, &email, &phone, &role, &status, &verifiedAt, &tenantName, &tenantLevel, &tz)
+		Scan(&id, &name, &email, &phone, &role, &status, &verifiedAt, &totpEnabled, &tenantName, &tenantLevel, &tz)
 	if err != nil {
 		httpx.Error(w, httpx.ErrNotFound)
 		return
@@ -767,6 +768,7 @@ func (m *Module) me(w http.ResponseWriter, r *http.Request) {
 	httpx.OK(w, map[string]any{
 		"id": id, "name": name, "email": email, "phone": phone, "role": role, "status": status,
 		"email_verified": verifiedAt != nil,
+		"totp_enabled":   totpEnabled,
 		"tenant":         map[string]any{"id": c.TenantID, "name": tenantName, "school_level": tenantLevel, "timezone": tz},
 	})
 }

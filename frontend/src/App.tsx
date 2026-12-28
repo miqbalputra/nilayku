@@ -7,6 +7,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 const ProtectedLayout = lazy(() => import('./guru/layout'))
 
 const PortalHome = lazy(() => import('./pages/PortalHome'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Simulation = lazy(() => import('./siswa/pages/Simulation'))
 const Login = lazy(() => import('./guru/auth/login'))
 const Register = lazy(() => import('./guru/auth/register'))
@@ -55,6 +56,7 @@ function page(Component: ElementType) {
 const TITLE_RULES: Array<[RegExp, string]> = [
   [/^\/$/, 'Portal Ujian'],
   [/^\/simulasi/, 'Simulasi Ujian'],
+  [/^\/privacy/, 'Kebijakan Privasi'],
   [/^\/login/, 'Masuk Guru'],
   [/^\/verify-email/, 'Verifikasi Email'],
   [/^\/register/, 'Daftar Sekolah'],
@@ -157,6 +159,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={page(PortalHome)} />
         <Route path="/simulasi" element={page(Simulation)} />
+        <Route path="/privacy" element={page(PrivacyPolicy)} />
         <Route path="/login" element={page(Login)} />
         <Route path="/verify-email" element={page(VerifyEmail)} />
         <Route path="/register" element={page(Register)} />

@@ -93,6 +93,10 @@ export default function Register() {
               value={form.confirm} onChange={set('confirm')} placeholder="ulangi" />
           </div>
         </div>
+        <p className="text-[11.5px] leading-relaxed text-muted">
+          Dengan mendaftar, Anda menyetujui pemrosesan data sesuai{' '}
+          <Link className="font-medium text-primary hover:underline" to="/privacy">Kebijakan Privasi</Link>.
+        </p>
         <button type="submit" className="btn-primary flex h-11 w-full items-center justify-center rounded-lg" disabled={busy}>
           {busy ? 'Mendaftarkan…' : 'Daftar'}
         </button>

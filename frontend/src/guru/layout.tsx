@@ -2,7 +2,7 @@
 // Desktop: sidebar 240px (brand ink + grup navigasi + kartu pengguna),
 // topbar tipis berisi jejak halaman. Mobile: bottom nav 5 slot + sheet.
 import { useEffect, useRef, useState, type ComponentType } from 'react'
-import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
   api, clearStaffSession, getStaffTabBinding, isStaffTabBindingCurrent,
@@ -275,10 +275,15 @@ export default function ProtectedLayout() {
       )}
     </section>
   ) : null
+  const needs2FA = Boolean(
+    meUser &&
+    ['owner', 'superadmin'].includes(String(meUser.role ?? '')) &&
+    meUser.totp_enabled === false,
+  )
   if (stale) return <Navigate to="/login" replace state={{ from: loc.pathname, stale: true }} />
   if (staff) return (
     <>
-      <Shell name={staff.name} role={staff.role} onLogout={() => { void handleLogout(false) }} />
+      <Shell name={staff.name} role={staff.role} needs2FA={needs2FA} onLogout={() => { void handleLogout(false) }} />
       {logoutRecoveryOverlay}
     </>
   )
@@ -287,7 +292,7 @@ export default function ProtectedLayout() {
   return <><SessionBoot />{logoutRecoveryOverlay}</>
 }
 
-function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout: () => void }) {
+function Shell({ name, role, needs2FA = false, onLogout }: { name: string; role?: string; needs2FA?: boolean; onLogout: () => void }) {
   const loc = useLocation()
   const title = titleFor(loc.pathname)
   const [moreOpen, setMoreOpen] = useState(false)
@@ -393,6 +398,17 @@ function Shell({ name, role, onLogout }: { name: string; role?: string; onLogout
           </div>
         </header>
         <main id="main-content" tabIndex={-1} className="page-enter mx-auto w-full max-w-[1240px] px-3 py-4 outline-none sm:px-5 sm:py-5 lg:px-7 lg:py-6">
+          {needs2FA && (
+            <div role="status" className="mb-4 flex flex-col gap-2 rounded-2xl border border-warn-line bg-warn-soft px-4 py-3 text-[12.5px] leading-relaxed text-warn sm:flex-row sm:items-center sm:justify-between">
+              <span className="flex items-start gap-2">
+                <IconShield size={15} className="mt-0.5 shrink-0" aria-hidden />
+                <span>
+                  <b>Amankan akun admin Anda.</b> Verifikasi dua langkah (2FA) belum aktif. Aktifkan agar login admin dilindungi kode authenticator.
+                </span>
+              </span>
+              <Link to="/settings" className="btn-ghost btn-sm shrink-0 justify-center">Aktifkan 2FA</Link>
+            </div>
+          )}
           <Outlet />
         </main>
       </div>
