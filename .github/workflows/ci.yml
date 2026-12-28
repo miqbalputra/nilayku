@@ -855,7 +855,7 @@ jobs:
           export AUDIT_STUDENT_PASSWORD='Siswa#123'
           node frontend/e2e/a11y-audit.mjs | tee "$RUNNER_TEMP/a11y-audit.json"
           node frontend/e2e/keyboard-zoom-audit.mjs | tee "$RUNNER_TEMP/keyboard-zoom-audit.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: frontend-a11y-audit
@@ -895,7 +895,7 @@ jobs:
         run: npm run build
       - name: Laporan anggaran bundel & precache (EF-01)
         run: node ../scripts/frontend-budget.mjs | tee "$RUNNER_TEMP/frontend-budget.txt"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: frontend-budget-report
