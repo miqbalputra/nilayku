@@ -387,14 +387,17 @@ func securityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("X-Frame-Options", "SAMEORIGIN")
+		w.Header().Set("X-Permitted-Cross-Domain-Policies", "none")
+		w.Header().Set("Cross-Origin-Opener-Policy", "same-origin")
+		w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
 		w.Header().Set("Permissions-Policy", "camera=(self), microphone=(), geolocation=()")
 		// Semua skrip berasal dari bundel sendiri. 'unsafe-inline' hanya untuk
 		// atribut style React (lebar progress, warna dinamis), bukan skrip.
 		w.Header().Set("Content-Security-Policy",
 			"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "+
-				"img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self'; "+
-				"connect-src 'self' https:; worker-src 'self' blob:; frame-ancestors 'none'; "+
-				"base-uri 'self'; form-action 'self'")
+				"img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; "+
+				"connect-src 'self'; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; "+
+				"frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
 		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 		next.ServeHTTP(w, r)
 	})

@@ -182,12 +182,16 @@ func SignAccessToken(secret string, c *Claims, ttl time.Duration) (string, error
 }
 
 func VerifyAccessToken(secret, tokenStr string) (*Claims, error) {
+	// Hanya HS256 yang diterima, wajib memiliki issuer nilayku dan exp.
+	// Ini menutup token tanpa kedaluwarsa atau algoritma HMAC lain.
 	tok, err := jwt.ParseWithClaims(tokenStr, &Claims{}, func(t *jwt.Token) (any, error) {
-		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
+		if t.Method != jwt.SigningMethodHS256 {
 			return nil, fmt.Errorf("metode signing tak terduga: %v", t.Header["alg"])
 		}
 		return []byte(secret), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}),
+		jwt.WithIssuer("nilayku"),
+		jwt.WithExpirationRequired())
 	if err != nil {
 		return nil, err
 	}

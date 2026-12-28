@@ -1,0 +1,88 @@
+# Audit Keamanan Nilayku — 2026-12-28
+
+## Ringkasan
+
+Tidak ada aplikasi yang dapat dijamin **100% aman** tanpa audit independen, uji
+penetrasi, dan pemantauan berkelanjutan. Dokumen ini mencatat pemeriksaan yang
+dilakukan pada kode/konfigurasi, hardening yang diterapkan, bukti verifikasi,
+dan risiko sisa yang harus ditangani operator.
+
+## Hardening yang diterapkan pada audit ini
+
+1. **Validasi JWT diperketat** (`backend/internal/auth/auth.go`):
+   - hanya menerima `HS256` (menolak HS384/HS512),
+   - wajib issuer `nilayku`,
+   - wajib memiliki `exp` (token tanpa kedaluwarsa ditolak).
+2. **Header keamanan web diperketat** (`backend/cmd/webserve/main.go`):
+   - tambah `Cross-Origin-Opener-Policy: same-origin`,
+   - tambah `Cross-Origin-Resource-Policy: same-origin`,
+   - tambah `X-Permitted-Cross-Domain-Policies: none`,
+   - CSP: tambah `frame-src 'none'`, `object-src 'none'`; `img-src`/`media-src`
+     dibatasi ke `'self' data: blob:`; `connect-src` dibatasi ke `'self'`.
+3. **Respons API tidak di-cache** (`backend/internal/httpx/httpx.go`):
+   - seluruh respons JSON API memakai `Cache-Control: no-store` (kecuali sudah
+     diset handler lain).
+
+## Kontrol yang sudah ada dan diverifikasi
+
+- Password memakai **Argon2id** dengan batas konkurensi; login staf memakai
+  pembatasan percobaan + lockout sementara, serta rate limit per IP/akun.
+- Login siswa dan tamu memiliki rate limit; refresh token dirotasi dan family
+  dicabut saat reuse terdeteksi.
+- Refresh cookie `HttpOnly`, `SameSite=Lax`, dan `Secure` pada production HTTPS.
+- Logout memakai custom CSRF header (`X-Nilayku-Logout: 1`).
+- CORS production dibatasi ke origin eksplisit; preflight origin asing tidak
+  mendapat `Access-Control-Allow-Origin`.
+- CSP produksi: `script-src 'self'`, `frame-ancestors 'none'`, tanpa inline
+  script; HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`,
+  `Permissions-Policy` terpasang pada halaman dan API.
+- Konfigurasi produksi (`APP_ENV=production`) lolos FailFast: secret JWT/seed,
+  DSN, snapshot key, `PUBLIC_BASE_URL` HTTPS, CORS eksplisit; file env mode
+  `0600` milik root; layanan API/webserve listen loopback di balik proxy.
+- Isolasi tenant memakai RLS + transaksi `WithTenant`; query baru
+  `/student/me/profile` hanya mengembalikan data identitas non-sensitif
+  (tanpa email/HP) dan foto peserta dibatasi hanya untuk pemiliknya.
+- Upload/media: batas ukuran, sniffing MIME, penolakan symlink/traversal, dan
+  otorisasi objek per tenant/siswa.
+- Frontend: sanitasi HTML berlapis untuk konten soal/media, tanpa `eval`/
+  `new Function`; `dangerouslySetInnerHTML` hanya lewat renderer tersanitasi.
+- Android: `usesCleartextTraffic=false`, `networkSecurityConfig` hanya sistem
+  trust anchor, `allowBackup=false`, SSL error dibatalkan, debugging WebView
+  dimatikan, navigasi dibatasi host HTTPS, JavaScript bridge hanya mengekspos
+  status boolean perangkat + aksi cek perangkat.
+- Dependency: `npm audit --omit=dev` di `frontend` = **0 vulnerability** saat
+  audit ini; toolchain Go `1.27.5` dan `golang.org/x/net v0.64.0` sudah memuat
+  perbaikan yang sebelumnya tercatat di dokumen remediasi.
+
+## Bukti verifikasi
+
+- `go vet ./...` — PASS.
+- `go test ./... -count=1` (backend) — PASS seluruh paket.
+- `go test ./internal/auth ./internal/httpmw ./internal/httpx ./internal/api ./cmd/webserve ./internal/users ./internal/students ./internal/exams -count=1` — PASS.
+- `npm run typecheck` & `npm run build` frontend — PASS.
+- `bash scripts/test-frontend.sh` — 222/222 PASS.
+- `npm audit --omit=dev --json` frontend — 0 vulnerability.
+- Verifikasi langsung header produksi preview via HTTPS: CSP baru, COOP/CORP,
+  HSTS, `nosniff`, `X-Permitted-Cross-Domain-Policies`, dan `Cache-Control:
+  no-store` pada respons login API terpasang.
+- Uji browser setelah CSP diperketat: portal, login siswa, identitas, dan
+  simulasi berjalan tanpa console error/CSP violation.
+
+## Risiko sisa yang belum bisa ditutup dari kode saja
+
+1. **Kredensial demo lemah di deployment preview publik** (`siswa2001` /
+   `Siswa#123`, `guru@demo.cbt` / `Guru#12345`, 30 siswa demo memakai password
+   yang sama, token ujian demo `DD6367`). Untuk produksi/nyata: rotasi semua
+   kredensial demo atau nonaktifkan akun demo sebelum dipakai publik.
+2. **Rate limiter in-memory per instance** — hilang saat restart dan tidak
+   terkoordinasi antar-replica; tambahkan rate limit di reverse proxy/WAF untuk
+   deployment multi-instance.
+3. **`style-src 'unsafe-inline'`** masih diperlukan untuk atribut style React
+   dinamis; jangan menambah script inline. Audit XSS tetap wajib setiap ada
+   fitur rich-content baru.
+4. **Belum ada uji penetrasi independen, WAF, SIEM/monitoring alert, dan uji
+   beban adverarial**; audit ini adalah review kode/konfigurasi, bukan jaminan
+   keamanan mutlak.
+5. **Android release signing key, distribusi APK, dan keamanan perangkat
+   pengguna** di luar cakupan audit kode ini; pastikan keystore produksi aman
+   dan APK hanya didistribusikan dari sumber resmi.
