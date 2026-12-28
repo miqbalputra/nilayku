@@ -1,0 +1,58 @@
+http:
+  routers:
+    nilayku-http:
+      entryPoints:
+        - http
+      rule: Host(`nilayku.129.226.92.76.sslip.io`)
+      middlewares:
+        - nilayku-https-redirect
+      service: nilayku
+      priority: 100
+    nilayku-auth:
+      entryPoints:
+        - https
+      rule: Host(`nilayku.129.226.92.76.sslip.io`) && (PathPrefix(`/api/v1/auth/`) || PathPrefix(`/api/v1/student/auth/`))
+      middlewares:
+        - nilayku-auth-rate
+      service: nilayku
+      tls:
+        certResolver: letsencrypt
+      priority: 220
+    nilayku-api:
+      entryPoints:
+        - https
+      rule: Host(`nilayku.129.226.92.76.sslip.io`) && PathPrefix(`/api/`)
+      middlewares:
+        - nilayku-api-rate
+      service: nilayku
+      tls:
+        certResolver: letsencrypt
+      priority: 200
+    nilayku-https:
+      entryPoints:
+        - https
+      rule: Host(`nilayku.129.226.92.76.sslip.io`)
+      service: nilayku
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+  middlewares:
+    nilayku-https-redirect:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    nilayku-auth-rate:
+      rateLimit:
+        average: 30
+        period: 1m
+        burst: 20
+    nilayku-api-rate:
+      rateLimit:
+        average: 300
+        period: 1m
+        burst: 120
+  services:
+    nilayku:
+      loadBalancer:
+        servers:
+          - url: http://10.0.1.1:15174

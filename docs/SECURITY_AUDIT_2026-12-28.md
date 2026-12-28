@@ -68,12 +68,30 @@ dan risiko sisa yang harus ditangani operator.
 - Uji browser setelah CSP diperketat: portal, login siswa, identitas, dan
   simulasi berjalan tanpa console error/CSP violation.
 
+## Tindak lanjut P0 (dikerjakan 2026-12-28)
+
+- **Rotasi kredensial demo:** seluruh 30 akun siswa demo dan akun guru demo
+  telah diberi password acak unik; token ujian `DEMO01` dirotasi; seluruh
+  refresh token lama dicabut. Login dengan kredensial lama (`Siswa#123`,
+  `Guru#12345`, token `DD6367`) sudah terverifikasi gagal `401`. Kredensial
+  baru disimpan privat di `/home/ubuntu/project/Nilayku/demo-seed/creds-demo-rotated.json`
+  (mode `0600`, di luar repo).
+- **Rate limit edge diterapkan:** Traefik preview kini membatasi endpoint auth
+  (30 req/menit, burst 20) dan API umum (300 req/menit, burst 120); template
+  `deploy/nginx.conf` dan `deploy/nginx-host.conf` ikut diperbarui untuk
+  deployment nginx. Uji 30 request beruntun ke `/api/v1/auth/me` menghasilkan
+  `401` untuk 20 request pertama lalu `429` untuk sisanya.
+- **Konfigurasi Traefik** disimpan sebagai template di
+  `deploy/traefik-nilayku.yaml`.
+- **Alerting & runbook:** lihat `docs/SECURITY_RUNBOOK.md`; pengiriman alert ke
+  kanal nyata (webhook/SIEM) tetap perlu diisi operator karena nilai
+  `WATCH_WEBHOOK_URL`/`METRICS_TOKEN` belum dikonfigurasi di preview.
+
 ## Risiko sisa yang belum bisa ditutup dari kode saja
 
-1. **Kredensial demo lemah di deployment preview publik** (`siswa2001` /
-   `Siswa#123`, `guru@demo.cbt` / `Guru#12345`, 30 siswa demo memakai password
-   yang sama, token ujian demo `DD6367`). Untuk produksi/nyata: rotasi semua
-   kredensial demo atau nonaktifkan akun demo sebelum dipakai publik.
+1. **Kredensial demo sudah dirotasi** untuk preview. Untuk produksi/nyata:
+   nonaktifkan akun demo sepenuhnya atau kelola kredensial lewat distribusi
+   kartu peserta resmi; jangan pernah memakai password default.
 2. **Rate limiter in-memory per instance** — hilang saat restart dan tidak
    terkoordinasi antar-replica; tambahkan rate limit di reverse proxy/WAF untuk
    deployment multi-instance.
